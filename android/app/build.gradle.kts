@@ -29,8 +29,8 @@ android {
         applicationId = "com.lordsigfrid.nikodeck"
         minSdk = 21 // Android 5.0; see CONTRIBUTING.md before changing it
         targetSdk = 36
-        versionCode = 94
-        versionName = "0.13.9"
+        versionCode = 95
+        versionName = "1.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

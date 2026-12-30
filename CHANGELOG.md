@@ -1,5 +1,72 @@
 # Changelog
 
+## 1.1.0 — 2026-12-29
+
+NikoDeck on top of [PhoneBox](https://github.com/ersinkoc/phonebox) 0.13.9 (1.0.x came from the code just after
+0.9.29). Everything PhoneBox added, fixed and secured in between is in; its own notes are below, from 0.13.9 down.
+
+**Kept from NikoDeck 1.0.x**
+- The Niko theme (still the default) and the panel motion, now beside PhoneBox's newer themes and page animations.
+- Modo Visor, with the same settings and the same uploaded background.
+- Brazilian Portuguese first, in the panel, the settings page, the tray and the Windows installers.
+- Frame rate (FPS) of the game in front as a metric.
+
+**Changed**
+- **Network speed in megabits** is now PhoneBox's own network speed unit setting; a 1.0.x choice carries over.
+- **Weather by location** now uses PhoneBox's own setting instead of the 1.0.1 one, which is gone; the last place
+  received stays as the city.
+- A Visor background that can't be read for a moment (open in another program) no longer counts as deleted.
+
+## 1.0.3 — 2026-11-24
+
+**Panel**
+- **Settings › Display › Network speed in megabits (Mbps)**: the Network, Download and Upload metrics in bits per
+  second, the unit internet plans are sold in (off by default: MB/s as before).
+- Discord: in a narrow widget the channel name keeps its room, and the buttons move together to a row under it, instead
+  of the name being cut down to its first letter.
+
+## 1.0.2 — 2026-11-24
+
+**Games**
+- Frame rate (FPS) of the game in front, on Windows: the Metric tile, Gauge and Chart widgets have a new **Frame rate
+  (FPS)** choice, with the game's window title underneath. The agent counts the frames that DirectX programs (Direct3D
+  9 to 12) present, through a Windows event trace that runs only while an enabled page shows the frame rate. Vulkan
+  and OpenGL games are not counted yet. Windows allows the trace only to administrators and members of the
+  "Performance Log Users" group; otherwise the tile says it needs permission. See SETUP.md.
+
+**Fixes**
+- Two settings saves within the same tick of the clock could keep the same version, so a panel could miss the second
+  change. A save now always moves the version forward.
+
+## 1.0.1 — 2026-11-24
+
+**Weather**
+- The weather follows the phone: with **Settings › General › Weather › Use the phone's location** (on by default, also
+  for existing settings), the Android app asks for approximate location and sends the place, rounded to about
+  1 km, with the town name from the phone's own Geocoder, to the agent at most every 30 minutes. The agent saves it as
+  the weather location only when it moved 3 km, or 1 km into another town. "Not now" waits a week before asking
+  again, and after Android's "Deny" the app asks again only while Android allows it. Refusing the permission keeps
+  the city you chose; while the option is on, the settings page shows the last place received, read-only. See PRIVACY.md.
+
+## 1.0.0 — 2026-11-24
+
+The first release of NikoDeck, a fork of [PhoneBox](https://github.com/ersinkoc/phonebox) by Ersin Koc: its own
+name, icons and theme, Brazilian Portuguese first, and a Modo Visor widget. This release has Windows and Linux agents
+and the Android app; there are no macOS builds yet.
+
+**NikoDeck**
+- Niko theme, now the default (near-black background, deep blue panels, electric blue and cyan metrics, an orange
+  accent), and panel motion: pages slide in, shortcut tiles press down, numbers count to their new value, gauges and
+  bars move. Nothing moves when the system asks for less motion.
+- Brazilian Portuguese first: the panel, the settings page, the tray and the installers start in pt-BR when no
+  language is chosen; an explicit choice still wins, and **auto** still follows the device.
+- Modo Visor: a widget that fills a page with one big glowing metric (CPU/GPU load or temperature, RAM), a ring that
+  turns orange and red past its limits, and an animated background or a picture, GIF or short video of your own.
+- NikoDeck everywhere: app name, icons, Android app id `com.lordsigfrid.nikodeck` (it installs next to PhoneBox),
+  `NikoDeck.exe`, and downloads and updates from LordSigfrid/NikoDeck. Settings live in their own `NikoDeck` folder;
+  the first run copies an existing PhoneBox settings folder once.
+- The night screen is off by default, so the phone's panel stays lit.
+
 ## 0.13.9 — 2026-12-29
 
 - **Theme: Tiles** ([#2758](https://github.com/ersinkoc/phonebox/issues/2758), [#2779](https://github.com/ersinkoc/phonebox/pull/2779), [#2786](https://github.com/ersinkoc/phonebox/pull/2786), thanks @sammyyakk): Settings › Display › Theme. Flat tiles whose colours all come from your accent colour, with text that stays readable whatever you pick. **Light or dark** below it can follow the phone or the sun. A key's icon wears the key's colour, a key that is on is filled with the accent, and one with a long press fills up while you hold it. Please tell us what you think of it.

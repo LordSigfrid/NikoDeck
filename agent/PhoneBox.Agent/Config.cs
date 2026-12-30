@@ -409,7 +409,6 @@ public sealed class AgentConfig
     public bool AllowKill() => Widgets(enabledPagesOnly: true)
         .Any(w => w.Type == "processes" && (w.Opt("allowKill") is null || w.Bool("allowKill") == true));
 
-    /// <summary>True when an enabled page (including enabled Smart Stack children) shows the quota cost overview card.</summary>
     /// <summary>
     /// True when an enabled page (including enabled Smart Stack children) shows the frame rate: a metric tile or gauge
     /// set to "fps", or a chart with an "fps" series. Only then does the agent run its trace session.
@@ -419,6 +418,7 @@ public sealed class AgentConfig
         || (w.Type == "chart" && w.Opt("metrics") is { ValueKind: JsonValueKind.Array } series
             && series.EnumerateArray().Any(e => e.ValueKind == JsonValueKind.String && e.GetString() == "fps")));
 
+    /// <summary>True when an enabled page (including enabled Smart Stack children) shows the quota cost overview card.</summary>
     public bool ShowQuotaOverview() => Widgets(enabledPagesOnly: true)
         .Any(w => w.Type is "codexbar" or "quotas" && w.Bool("showOverview") == true);
 

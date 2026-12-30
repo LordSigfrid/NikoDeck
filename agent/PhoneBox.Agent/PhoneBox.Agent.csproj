@@ -13,7 +13,7 @@
     <Product>NikoDeck</Product>
     <Company>NikoDeck</Company>
     <Description>NikoDeck desktop agent: feeds the NikoDeck Android desk panel over USB or Wi-Fi.</Description>
-    <Version>0.13.9</Version>
+    <Version>1.1.0</Version>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <!-- a background app on a desktop: the Web SDK's server GC keeps a heap per core, gigabytes on a 10-core Mac (#1048) -->
     <ServerGarbageCollection>false</ServerGarbageCollection>
