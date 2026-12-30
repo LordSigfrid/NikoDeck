@@ -2393,6 +2393,40 @@ public class NikoDeckDefaultsTests : IDisposable
         Assert.Equal((theme, accent), (display.Theme, display.Accent));
     }
 
+    // a NikoDeck 1.0.3 config.json: Portuguese, network speed in megabits, an FPS tile and the automatic weather that
+    // followed the phone's location (gone: upstream's own phone location replaces it)
+    private const string From103 = """
+        { "weather": { "auto": true, "city": "Recife", "lat": -8.05, "lon": -34.9, "unit": "celsius" },
+          "display": { "language": "pt-BR", "netBits": true },
+          "pages": [ { "id": "pc", "title": "PC", "widgets": [ { "id": "f", "type": "stat", "x": 0, "y": 0, "w": 3, "h": 2, "options": { "metric": "fps" } } ] } ] }
+        """;
+
+    [Fact]
+    public void SettingsFromNikoDeck103LoadWithTheRestOfEachSectionKept()
+    {
+        var c = Load(From103);
+        Assert.Equal(("Recife", -8.05, -34.9, "celsius"), (c.Weather.City, c.Weather.Lat, c.Weather.Lon, c.Weather.Unit));
+        Assert.Equal("pt-BR", c.Display.Language);
+        Assert.Equal("fps", Assert.Single(Assert.Single(c.Pages).Widgets).Str("metric"));
+        Assert.True(c.ShowFps());
+    }
+
+    [Fact]
+    public void MegabitsFromNikoDeck103BecomeTheNetworkSpeedUnit()
+    {
+        var path = Path.Combine(_dir.FullName, "config.json");
+        File.WriteAllText(path, From103);
+        var store = new ConfigStore(path);
+        Assert.Equal("bits", store.Get().Display.NetworkSpeedUnit);
+
+        // saved back under upstream's name only, so turning it off in the settings page holds
+        var cfg = store.Get();
+        Assert.Null(store.Save(System.Text.Json.JsonSerializer.Serialize(cfg, ConfigStore.WriteOpts)));
+        Assert.DoesNotContain("netBits", File.ReadAllText(path));
+        Assert.Contains("\"networkSpeedUnit\": \"bits\"", File.ReadAllText(path));
+        Assert.Equal("bytes", Load("""{"display":{"netBits":false}}""").Display.NetworkSpeedUnit);
+    }
+
     [Fact]
     public void TheNightScreenIsOptIn()
     {

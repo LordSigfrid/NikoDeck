@@ -34,6 +34,13 @@ public sealed record DiskInfo(string Name, double UsedGb, double TotalGb,
 
 public sealed record CpuCoreReading(int Number, double? Temperature, double? ClockMhz, double? Load);
 
+/// <summary>
+/// The frame rate of the program in front (Windows). State: "ok", "denied" (the agent may not start a trace session:
+/// the user is neither an administrator nor in "Performance Log Users"), "unsupported" or "error". Value is null when
+/// the program in front showed no frame in the last second.
+/// </summary>
+public sealed record FpsInfo(double? Value, string? App, string State);
+
 public sealed record PcSnapshot(double? Cpu, double? CpuTemp, string CpuName, double RamUsedGb, double RamTotalGb,
     GpuInfo? Gpu, double NetDownBps, double NetUpBps, IReadOnlyList<DiskInfo> Disks, long UptimeSec,
     IReadOnlyList<GpuInfo>? Gpus = null, double? CpuPower = null, long Seq = 0, string? RunId = null,
@@ -41,7 +48,8 @@ public sealed record PcSnapshot(double? Cpu, double? CpuTemp, string CpuName, do
     double? CpuCoreVoltage = null, double? CpuCoresPower = null, double? SwapUsedGb = null, double? SwapTotalGb = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] PcBatteryReading? Battery = null,
     // the LibreHardwareMonitor sensors a widget names (#1345), and no others
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<LhmSensorReading>? Sensors = null);
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<LhmSensorReading>? Sensors = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] FpsInfo? Fps = null);
 
 /// <summary>Samples CPU, RAM, network, disk and GPU metrics once a second.</summary>
 public sealed partial class SystemMonitor(ILogger<SystemMonitor> log, ConfigStore? config = null) : BackgroundService
@@ -62,6 +70,11 @@ public sealed partial class SystemMonitor(ILogger<SystemMonitor> log, ConfigStor
     private IReadOnlyList<LhmSensorReading>? _lhmSensors = null; // the ones widgets show (Windows)
     private double? _appleGpuTemp = null; // macOS: the GPU's temperature from the SMC (stays null on Windows), added to the ioreg GPU
     private IReadOnlyList<DiskInfo> _disks = [];
+#if WINDOWS
+    private volatile FpsInfo? _fps; // only while an enabled page shows the FPS metric
+#else
+    private const FpsInfo? _fps = null; // the trace session is Windows-only
+#endif
     // counts samples, so the panel can tell a new one from the same one sent again (with a media or volume change)
     private long _seq;
     private readonly string _runId = Guid.NewGuid().ToString("N");
@@ -118,6 +131,9 @@ public sealed partial class SystemMonitor(ILogger<SystemMonitor> log, ConfigStor
     {
         _ = Task.Run(() => GpuLoop(ct), ct);
         _ = Task.Run(() => CpuTempLoop(ct), ct);
+#if WINDOWS
+        _ = Task.Run(() => FpsLoop(ct), ct);
+#endif
 
         var (idle0, total0) = CpuTimes();
         var net = new NetworkRateSampler(NetBytes, log);
@@ -165,9 +181,87 @@ public sealed partial class SystemMonitor(ILogger<SystemMonitor> log, ConfigStor
                 SwapUsedGb: SwapGb(swapUsed, swapTotal).Used,
                 SwapTotalGb: SwapGb(swapUsed, swapTotal).Total,
                 Battery: PcBatteryIfShown(),
-                Sensors: PanelReading ? _lhmSensors : null));
+                Sensors: PanelReading ? _lhmSensors : null,
+                Fps: _fps));
         }
     }
+
+    /// <summary>
+    /// The frames whose time stamps fall in the second that ends at the latest one (the stamps are in time order, as
+    /// the trace delivers them; <paramref name="second"/> is one second in their unit).
+    /// </summary>
+    internal static int FramesInLastSecond(IReadOnlyCollection<long> stamps, long second)
+    {
+        if (stamps.Count == 0) return 0;
+        var latest = stamps.Last();
+        return stamps.Count(t => t > latest - second);
+    }
+
+    /// <summary>
+    /// The frame rate of the program in front. A program in front that showed no frame lately (a desktop app sitting
+    /// still, or a Vulkan / OpenGL game) has no value, and its name is left out.
+    /// </summary>
+    internal static FpsInfo PickFps(int? frames, uint foreground, string? app) =>
+        foreground == 0 || frames is not > 0
+            ? new FpsInfo(null, null, "ok")
+            : new FpsInfo(frames, string.IsNullOrWhiteSpace(app) ? null : app.Trim(), "ok");
+
+#if WINDOWS
+    // The trace session runs only while an enabled page shows the FPS metric: it costs a little for every frame any
+    // program draws. A session Windows refused (no permission) is tried again every 30 seconds.
+    private async Task FpsLoop(CancellationToken ct)
+    {
+        FrameCounter? counter = null;
+        long retryAt = 0;
+        string? reported = null;
+        try
+        {
+            while (!ct.IsCancellationRequested)
+            {
+                await Task.Delay(1000, ct);
+                if (config?.Get().ShowFps() != true)
+                {
+                    counter?.Dispose();
+                    counter = null;
+                    _fps = null;
+                    retryAt = 0;
+                    continue;
+                }
+                if (counter is { Running: false })
+                {
+                    counter.Dispose();
+                    counter = null;
+                    _fps = new FpsInfo(null, null, "error");
+                    retryAt = Environment.TickCount64 + 30_000;
+                }
+                if (counter is null)
+                {
+                    if (Environment.TickCount64 < retryAt) continue;
+                    var c = new FrameCounter();
+                    var state = c.Start();
+                    if (state != "ok")
+                    {
+                        c.Dispose();
+                        _fps = new FpsInfo(null, null, state);
+                        retryAt = Environment.TickCount64 + 30_000;
+                        if (reported != state) log.LogWarning("fps: trace session not started ({State})", state);
+                        reported = state;
+                        continue;
+                    }
+                    if (reported is not null) log.LogInformation("fps: trace session started");
+                    reported = null;
+                    counter = c;
+                    continue;
+                }
+                var (pid, title) = FrameCounter.Foreground();
+                _fps = PickFps(pid == 0 ? null : counter.FramesPerSecond(pid), pid, title);
+            }
+        }
+        catch (OperationCanceledException) { }
+        catch (Exception ex) { log.LogWarning("fps: {Msg}", ex.Message); }
+        finally { counter?.Dispose(); }
+    }
+#endif
 
     /// <summary>Swap in GB for the panel, or nulls without swap. Checked before rounding and rounded to 0.01 GB, with at
     /// least 0.01 GB in total, so a small swap (32 MiB) is not "No swap" and a 0.5 GB one doesn't move in 20 % steps.</summary>

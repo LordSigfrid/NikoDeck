@@ -410,6 +410,15 @@ public sealed class AgentConfig
         .Any(w => w.Type == "processes" && (w.Opt("allowKill") is null || w.Bool("allowKill") == true));
 
     /// <summary>True when an enabled page (including enabled Smart Stack children) shows the quota cost overview card.</summary>
+    /// <summary>
+    /// True when an enabled page (including enabled Smart Stack children) shows the frame rate: a metric tile or gauge
+    /// set to "fps", or a chart with an "fps" series. Only then does the agent run its trace session.
+    /// </summary>
+    public bool ShowFps() => Widgets(enabledPagesOnly: true).Any(w =>
+        (w.Type is "stat" or "gauge" && w.Str("metric") == "fps")
+        || (w.Type == "chart" && w.Opt("metrics") is { ValueKind: JsonValueKind.Array } series
+            && series.EnumerateArray().Any(e => e.ValueKind == JsonValueKind.String && e.GetString() == "fps")));
+
     public bool ShowQuotaOverview() => Widgets(enabledPagesOnly: true)
         .Any(w => w.Type is "codexbar" or "quotas" && w.Bool("showOverview") == true);
 
@@ -763,6 +772,10 @@ public sealed class DisplayConfig
     /// <summary>Display unit for network rates: bytes or bits per second.</summary>
     [JsonConverter(typeof(LenientStringJsonConverter))]
     public string NetworkSpeedUnit { get; set; } = "bytes";
+    /// <summary>NikoDeck 1.0.x's "Network speed in megabits": read once into <see cref="NetworkSpeedUnit"/>, never
+    /// written back.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? NetBits { get; set; }
     /// <summary>false ("14:05", default), true ("2:05 PM") or "auto" (follow the phone).</summary>
     [JsonConverter(typeof(Hour12JsonConverter))]
     public string Hour12 { get; set; } = "false";
@@ -3028,6 +3041,8 @@ public sealed partial class ConfigStore(string path)
         c.Display.ArtTint = ArtTintJsonConverter.Normalize(c.Display.ArtTint);
         c.Display.WeekStart = c.Display.WeekStart is "auto" or "sunday" ? c.Display.WeekStart : "monday";
         c.Display.SensorTemperatureUnit = c.Display.SensorTemperatureUnit is "celsius" or "fahrenheit" ? c.Display.SensorTemperatureUnit : "weather";
+        if (c.Display.NetBits == true) c.Display.NetworkSpeedUnit = "bits"; // a NikoDeck 1.0.x file
+        c.Display.NetBits = null;
         c.Display.NetworkSpeedUnit = c.Display.NetworkSpeedUnit is "bits" ? "bits" : "bytes";
         c.Display.PageBar = c.Display.PageBar is "dots" or "auto" or "bar" or "hidden" ? c.Display.PageBar : "dots";
         c.Display.PageBarSide = c.Display.PageBarSide is "bottom" or "left" or "right" ? c.Display.PageBarSide : "bottom";

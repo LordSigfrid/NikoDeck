@@ -28,6 +28,7 @@ body.e-ink-contrast[data-theme="white"] {
   --gpuclock: #7a14b0;
   --cputemp: #c4001a;
   --cpupower: #0047c2;
+  --fps: #006b3c;
 }
 
 /* ---------- page ---------- plain white: the soft colours behind the cards would be dithered (a wallpaper is the user's) */

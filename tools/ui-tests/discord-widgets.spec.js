@@ -409,3 +409,21 @@ test('both widgets stay within their bounds at compact sizes', async ({ page }) 
     expect(box.width).toBeGreaterThan(100);
   }
 });
+
+test('a narrow Discord widget keeps the channel name whole, with the buttons together on a row below it', async ({ page }) => {
+  await page.setViewportSize({ width: 780, height: 360 });
+  await page.goto('/panel/style.css');
+  await page.evaluate(() => {
+    localStorage.clear();
+    localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, rules: [], shortcuts: [],
+      pages: [{ id: 'dc', title: 'Discord', enabled: true, widgets: [{ id: 'd', type: 'discord', x: 0, y: 0, w: 3, h: 6, options: { control: true } }] }] }));
+  });
+  await page.goto('/panel/');
+  const name = page.locator('.w-discord .dc-where');
+  await expect(name).toHaveText('Game night');
+  expect(await name.evaluate((e) => e.scrollWidth <= e.clientWidth)).toBe(true);
+  const buttons = await page.locator('.w-discord .dc-top .dc-btn').evaluateAll((all) => all.map((b) => Math.round(b.getBoundingClientRect().top)));
+  expect(buttons.length).toBeGreaterThan(2);
+  expect(new Set(buttons).size).toBe(1);
+  expect(buttons[0]).toBeGreaterThan(Math.round((await name.boundingBox()).y));
+});
