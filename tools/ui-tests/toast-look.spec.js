@@ -94,9 +94,11 @@ test('a larger text size wraps a long message, up to three lines', async ({ page
   const line = page.locator('#toast > span');
   expect(await lines(line)).toBe(3);
   expect(await line.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
-  const box = await page.locator('#toast').boundingBox();
-  expect(Math.round(box.width)).toBe(1024);
-  expect(Math.round(box.x)).toBe(128);
+  // the banner grows from 97 % while it drops in: read its place once it is at rest
+  await expect.poll(async () => {
+    const box = await page.locator('#toast').boundingBox();
+    return [Math.round(box.width), Math.round(box.x)];
+  }).toEqual([1024, 128]);
 });
 
 test('a short message at a larger text size stays on one line and hugs its text', async ({ page }) => {
