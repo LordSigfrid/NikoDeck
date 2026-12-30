@@ -375,8 +375,8 @@ function Install-NikoDeck {
         throw 'Run setup from a normal PowerShell window, not "Run as administrator". NikoDeck runs as you and needs no administrator rights; as administrator it would start with full rights, or install for the administrator account instead of yours.'
     }
     $scoop = if ($env:SCOOP) { $env:SCOOP } else { Join-Path $HOME 'scoop' }
-    if (Test-Path (Join-Path $scoop 'apps\phonebox')) {
-        throw 'NikoDeck is installed with Scoop. Update it with "scoop update phonebox". To switch to this setup instead, run "scoop uninstall phonebox" first (your settings stay) and then setup again; two copies would fight over the same port.'
+    if (Test-Path (Join-Path $scoop 'apps\nikodeck')) {
+        throw 'NikoDeck is installed with Scoop. Update it with "scoop update nikodeck". To switch to this setup instead, run "scoop uninstall nikodeck" first (your settings stay) and then setup again; two copies would fight over the same port.'
     }
     $app = Join-Path $env:LOCALAPPDATA 'NikoDeck\app'
     $exe = Join-Path $app 'NikoDeck.exe'
