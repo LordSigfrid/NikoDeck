@@ -43,8 +43,8 @@ services:
     restart: unless-stopped
     volumes:
       # The parent folder, not .../app: setup.sh renames app to app.old while it installs
-      - /volume1/docker/phonebox/share:/home/phonebox/.local/share/PhoneBox
-      - /volume1/docker/phonebox/config:/home/phonebox/.config/PhoneBox
+      - /volume1/docker/phonebox/share:/home/phonebox/.local/share/NikoDeck
+      - /volume1/docker/phonebox/config:/home/phonebox/.config/NikoDeck
       # Docker widget only. Gives the agent root-equivalent access to the NAS: read docs/SYNOLOGY.md first
       # - /var/run/docker.sock:/var/run/docker.sock
     command:
@@ -59,14 +59,14 @@ services:
         fi
         # setup.sh refuses to run as root, so setup and the agent run as the user phonebox
         id -u phonebox >/dev/null 2>&1 || useradd -m -s /bin/bash phonebox
-        mkdir -p /home/phonebox/.local/share/PhoneBox /home/phonebox/.config/PhoneBox
+        mkdir -p /home/phonebox/.local/share/NikoDeck /home/phonebox/.config/NikoDeck
         chown -R phonebox:phonebox /home/phonebox
-        BIN=/home/phonebox/.local/share/PhoneBox/app/PhoneBoxAgent
+        BIN=/home/phonebox/.local/share/NikoDeck/app/NikoDeck
         if [ ! -x "$$BIN" ]; then
           su - phonebox -c 'curl -fsSL https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.sh | bash -s -- --yes --no-phone --no-autostart --no-extras --no-start'
         fi
         if [ ! -x "$$BIN" ]; then
-          echo "PhoneBoxAgent was not installed in /home/phonebox/.local/share/PhoneBox/app; see the setup output above." >&2
+          echo "NikoDeck was not installed in /home/phonebox/.local/share/NikoDeck/app; see the setup output above." >&2
           exit 1
         fi
         exec su - phonebox -c "exec $$BIN"
@@ -155,7 +155,7 @@ are listed in [PRIVACY.md](../PRIVACY.md).
 ## Troubleshooting
 
 - **The container stops at once or restarts again and again:** read its log in Container Manager (select the container
-  and open **Log**). Setup needs the internet on the first start; `PhoneBoxAgent was not installed` means `setup.sh`
+  and open **Log**). Setup needs the internet on the first start; `NikoDeck was not installed` means `setup.sh`
   failed.
 - **`ssh -L` connects, but the page does not load** (`channel … open failed: administratively prohibited`): the NAS's
   SSH server does not allow port forwarding. Some DSM versions turn it off; the setting belongs to DSM, not PhoneBox.

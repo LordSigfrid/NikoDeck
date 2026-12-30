@@ -88,7 +88,7 @@ esac''')
         # lsof -nP +c 0 -iTCP:<port> -sTCP:LISTEN -Fc: the program listening on the port, as setup names it
         stub('lsof', '''for a in "$@"; do case "$a" in -iTCP:*) p="${a#-iTCP:}" ;; esac; done
 case " $PHONEBOX_TEST_OTHER " in *" $p "*) printf 'p1\ncnginx\n'; exit 0 ;; esac
-case " $PHONEBOX_TEST_UP " in *" $p "*) printf 'p1\ncPhoneBoxAgent\n'; exit 0 ;; esac
+case " $PHONEBOX_TEST_UP " in *" $p "*) printf 'p1\ncNikoDeck\n'; exit 0 ;; esac
 exit 1''')
         stub('nohup', 'touch "$PHONEBOX_TEST_ROOT/agent-started"')
         for name in ('gh', 'systemctl', 'pgrep', 'ldd'):

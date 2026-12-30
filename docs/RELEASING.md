@@ -24,14 +24,14 @@ throwaway certificate on every change. The DMG is not notarized (that needs an A
 is blocked the first time and needs System Settings > Privacy & Security > Open Anyway (right-click > Open only works up to macOS 14).
 
 The Windows x64 leg also builds `PhoneBox-<version>-win-x64-setup.exe` (Inno Setup, `packaging/windows/PhoneBox.iss`,
-`tools/make-windows-installer.ps1`) around the same `PhoneBoxAgent.exe` the zip has, signed or not as the zip's is.
+`tools/make-windows-installer.ps1`) around the same `NikoDeck.exe` the zip has, signed or not as the zip's is.
 `tools/test-windows-installer.ps1` installs it silently on the runner, runs the installed agent through `smoke-agent.py`,
 upgrades over it while the agent runs, checks the Startup shortcut follows the autostart task, and uninstalls it; `build.yml` runs
 the same on every change. It installs into `%LOCALAPPDATA%\PhoneBox\app`, so the agent's self-update keeps working. The `AppId`
 in the `.iss` must never change. Inno Setup is pinned in `tools/install-inno-setup.ps1`: bump it there and the next run tests it.
-The installer file itself is not Authenticode-signed (SignPath signs `PhoneBoxAgent.exe`).
+The installer file itself is not Authenticode-signed (SignPath signs `NikoDeck.exe`).
 
-Each Linux leg also packs the same files as its zip into `PhoneBoxAgent-<version>-<rid>.tar.gz` with `tar`, which keeps
+Each Linux leg also packs the same files as its zip into `NikoDeck-<version>-<rid>.tar.gz` with `tar`, which keeps
 the agent's run bit (`Compress-Archive` stores no Unix permissions), and checks that it did. The zip stays: the agent updates
 itself from it, never from the tarball. Both are in `SHA256SUMS-<version>.txt` and the attestation.
 
@@ -72,7 +72,7 @@ the Accessibility permission across updates. Keep the certificate: a new one, a 
 (library validation would refuse the native libraries next to the agent) makes every Mac user grant it again. The
 build workflow runs the same signing step with a throwaway certificate on every change.
 
-`PhoneBoxAgent.exe` in the Windows zip is Authenticode-signed through [SignPath Foundation](https://signpath.org)
+`NikoDeck.exe` in the Windows zip is Authenticode-signed through [SignPath Foundation](https://signpath.org)
 while the repository variable `SIGNPATH_SIGNING_POLICY` is `release-signing` (the API token is the
 `SIGNPATH_API_TOKEN` secret). The release then waits, up to an hour, for the signing request to be approved in
 SignPath; the signature is checked on Windows before the smoke test, and the zip, checksums, attestation and package
