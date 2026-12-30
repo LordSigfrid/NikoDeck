@@ -4,6 +4,7 @@
 import { designGrid, gridForViewport, hasUprightLayout, landscapePlace, placeWidget, portraitLayout, uprightPlace, UPRIGHT_COLS, UPRIGHT_ROWS, widgetsOnGrid } from './grid.js';
 import { W, widgetDef, typeClass } from './registry.js';
 import './appearance.js';
+import { pageIn, setEInk, setShownPage } from './motion.js';
 import { depthMotion } from './theme-depth.js';
 import { setLiquidGlassMotion } from './theme-liquid-glass.js';
 import { TILES_ACCENT, sunIsUp, tileInk, tilesPalette, wearPalette } from './theme-engine.js';
@@ -132,7 +133,7 @@ export const FALLBACK_PAGES = [{
 export const DEFAULT_CFG = {
   weather: { city: 'Tallinn', lat: 59.437, lon: 24.745, unit: 'celsius', model: '' },
   night: { enabled: false, start: '00:30', end: '07:30', brightness: 0.02 },
-  display: { showSeconds: true, computerTimeZone: false, idleReturnSec: 90, vibrate: true, confirmHighRiskSecondTap: true, finishToast: true, finishToastSec: 3, finishStyle: 'banner', finishSound: false, approvalSound: false, notifySound: false, notifySpeak: false, tapSound: false, minimizeButton: false, finishTone: 'rising', approvalTone: 'beeps', notifyTone: 'beeps', notifyWith: 'both', finishSoundVolume: 70, volumeKeys: true, vibratePageWrap: true, otherPcsAsking: false, nightWhenUnreachable: false, unreachableNightDelayMin: 5, controlsSide: 'none', pageBar: 'dots', pageBarSide: 'bottom' },
+  display: { theme: 'niko', showSeconds: true, computerTimeZone: false, idleReturnSec: 90, vibrate: true, confirmHighRiskSecondTap: true, finishToast: true, finishToastSec: 3, finishStyle: 'banner', finishSound: false, approvalSound: false, notifySound: false, notifySpeak: false, tapSound: false, minimizeButton: false, finishTone: 'rising', approvalTone: 'beeps', notifyTone: 'beeps', notifyWith: 'both', finishSoundVolume: 70, volumeKeys: true, vibratePageWrap: true, otherPcsAsking: false, nightWhenUnreachable: false, unreachableNightDelayMin: 5, controlsSide: 'none', pageBar: 'dots', pageBarSide: 'bottom' },
   opencode: { alwaysCountdownSec: 10 },
   workBuddy: { alwaysCountdownSec: 10 },
   pages: FALLBACK_PAGES,
@@ -3861,6 +3862,7 @@ function glideCards(before) {
 /** still: the first settings of a computer, which replace the cached ones, put the cards in place without gliding. */
 export function buildLayout(still = false) {
   const places = cardPlaces(), before = still ? null : places;
+  setEInk(cfg.display?.eInk === true); // before the widgets draw
   const theme = applyTheme();
   const enabled = (cfg.pages || []).filter((p) => p.enabled !== false && Array.isArray(p.widgets));
   const ordered = orderPages(enabled.length ? enabled : FALLBACK_PAGES);
@@ -4510,7 +4512,11 @@ const pageAnimation = () => {
   const mode = cfg.display?.pageAnimation;
   return mode === 'fade' || mode === 'zoom' ? mode : 'slide';
 };
-export function goPage(i, instant = false, raw = false, auto = false) {
+// The page a jump lands on plays its entrance (motion.js): jumpDir is the side it slides in from, 0 where the move has
+// a transition of its own (Page animation's fade or zoom, the wrap's slide, a swipe's landing).
+let jumped = false, jumpDir = 0;
+/** dir: the way the jump looks to the user, where it differs from the indexes (a volume key wrapping past an end). */
+export function goPage(i, instant = false, raw = false, auto = false, dir = 0) {
   const pausedAtStart = pagePaused;   // for an automatic move: a pause started during its fade drops it (softGo's guard)
   i = Math.max(0, Math.min(pages.length - 1, i));
   // a sub page lies over the ordinary pages instead of beside them, so there is nothing to slide past
@@ -4533,7 +4539,10 @@ export function goPage(i, instant = false, raw = false, auto = false) {
     document.body.classList.toggle('on-sub-page', sub);
     [...pager.children].forEach((sec, n) => sec.classList.toggle('sub-on', n === subOpen));
     pager.scrollLeft = sub ? 0 : slotOf(i) * pageWidth();
+    jumped = true;
+    jumpDir = raw || sub || curPage < 0 || curPage >= mainCount || pageAnimation() !== 'slide' ? 0 : dir || Math.sign(i - curPage);
     onScroll();   // turns the page, and ringSettle() inside it re-centres the ring if the page sits in an end slot
+    jumped = false;
     applyPageBar();
     clearTimeout(snapTimer);
     snapTimer = setTimeout(() => (pager.style.scrollSnapType = ''), 120);
@@ -4939,9 +4948,11 @@ export function onScroll() {
   // Pages stay mounted beside one another. Close fullscreen and release its video only when another page lands.
   if (prev >= 0) leaveFullscreenPage(pager.children[prev], pager.children[p]);
   closeDiscordMore();
+  const drawn = activeSet(); // the pages already drawn (and, for the neighbours, partly seen in a swipe)
   if (prev >= 0 && prev !== p) mirrorOpen = null; // LCD image retention counts from here
   if (prev >= 0) stopGlides(); // nobody sees them any more
   curPage = p;
+  setShownPage(pager.children[p]);
   // a smooth goPage() over several pages passes the ones between: they are still its move, until it lands or runs out
   const going = !!goingTo && Date.now() < goingTo.until;
   if (!going || goingTo.page === p) goingTo = null;
@@ -4952,6 +4963,9 @@ export function onScroll() {
   updateDots();
   flashTitle();
   setActive();
+  // after setActive, so the entrance plays on what the widgets have just drawn. Only for a jump or a page that was not
+  // drawn yet: a swipe reaches the neighbour halfway through, already on screen, which must not empty and refill.
+  if (prev >= 0 && (jumped || !drawn.has(p))) pageIn(pager.children[p], jumpDir);
   syncArtTint(); // a page may have its own album art tint
   if (sheet) closeSheet();
   closeFolder();
@@ -5584,8 +5598,8 @@ const turnPage = (k) => {
   if (curPage >= mainCount) { if (k === 'next' || k === 'prev') leaveSubPage(); }
   else {
     const base = navBase() < mainCount ? navBase() : curPage;
-    if (k === 'next') goPage(base + 1 >= mainCount ? 0 : base + 1, true);
-    else if (k === 'prev') goPage(base - 1 < 0 ? mainCount - 1 : base - 1, true);
+    if (k === 'next') goPage(base + 1 >= mainCount ? 0 : base + 1, true, false, false, 1);
+    else if (k === 'prev') goPage(base - 1 < 0 ? mainCount - 1 : base - 1, true, false, false, -1);
   }
 };
 // A volume key, from the app: it already follows the screen's rotation (#1319). A screen that never turns and has its

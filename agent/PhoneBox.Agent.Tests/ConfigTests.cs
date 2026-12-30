@@ -2149,6 +2149,7 @@ public class DisplayThemeConfigTests
 
     [Theory]
     [InlineData("""{"display":{"theme":"white"}}""", "white")]
+    [InlineData("""{"display":{"theme":"niko"}}""", "niko")]
     [InlineData("""{"display":{"theme":"graphite"}}""", "graphite")]
     [InlineData("""{"display":{"theme":"instrument"}}""", "instrument")]
     [InlineData("""{"display":{"theme":"terminal"}}""", "terminal")]
@@ -2374,6 +2375,24 @@ public class NikoDeckDefaultsTests : IDisposable
         Assert.Equal("someone/their-fork", Load("""{ "updates": { "repo": "someone/their-fork" } }""").Updates.Repo);
 
     [Fact]
+    public void NikoIsTheThemeOfANewInstall()
+    {
+        Assert.Equal("niko", Load("{}").Display.Theme);
+        // Niko's blue comes from themes.js, so the stored accent stays stock and every other theme keeps its own
+        Assert.Equal("#2dd4bf", Load("{}").Display.Accent);
+    }
+
+    [Theory]
+    [InlineData("niko", "#00afff")]
+    [InlineData("default", "#00afff")]
+    [InlineData("midnight", "#ff0000")]
+    public void SettingsFromNikoDeck10KeepTheirLook(string theme, string accent)
+    {
+        var display = Load($$$"""{"display":{"theme":"{{{theme}}}","accent":"{{{accent}}}"}}""").Display;
+        Assert.Equal((theme, accent), (display.Theme, display.Accent));
+    }
+
+    [Fact]
     public void TheNightScreenIsOptIn()
     {
         Assert.False(Load("{}").Night.Enabled);
@@ -2387,6 +2406,8 @@ public class NikoDeckDefaultsTests : IDisposable
     public void TheShippedSettingsKeepTheScreenLit(string name)
     {
         using var stream = typeof(AppPaths).Assembly.GetManifestResourceStream(name)!;
-        Assert.False(Load(new StreamReader(stream).ReadToEnd()).Night.Enabled);
+        var shipped = Load(new StreamReader(stream).ReadToEnd());
+        Assert.False(shipped.Night.Enabled);
+        Assert.Equal("niko", shipped.Display.Theme);
     }
 }

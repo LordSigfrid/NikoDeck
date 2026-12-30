@@ -873,8 +873,8 @@ public sealed class DisplayConfig
     /// </summary>
     [JsonConverter(typeof(OptInBoolJsonConverter))]
     public bool PhoneCardEdit { get; set; }
-    /// <summary>A theme of the panel's themes.js (<see cref="Catalog.Themes"/>) or system (white in a light system theme, default in a dark one).</summary>
-    public string Theme { get; set; } = "default";
+    /// <summary>A theme of the panel's themes.js (<see cref="Catalog.Themes"/>) or system (white in a light system theme, default in a dark one). A new install wears Niko.</summary>
+    public string Theme { get; set; } = "niko";
     /// <summary>The Tiles theme's side: "dark" (the default), "light", "system" (as the phone's own setting) or "sun" (light
     /// while the sun is up at the weather location; the phone works it out, nothing is asked over the network).</summary>
     [JsonConverter(typeof(LenientStringJsonConverter))]

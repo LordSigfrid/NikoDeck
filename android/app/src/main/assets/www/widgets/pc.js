@@ -1,5 +1,6 @@
 import { $, API, BROWSER, D, setText, degText, pcDeg, cpuModel, curPage, pages, PANEL_HEADERS, PREVIEW, LOCALE, Q_STYLE, providerLogo, agentClock, ago, api, openOnPc, bridge, cfg, cfgVersion, configMark, configReadSince, localWriteStored, loadConfig, loadPanelPicture, ringSvg, noteFrameTouch, frameSwipe, online, wakeComputer, color, cssVar, rulesPaused, toggleRulesPause, fillIcon, fmtDur, fmtHM, fmtMem, fmtReset, gotoPageRef, gpuMem, gpusOf, h, en, haptic, icon, openSheet, paceInfo, pad, pairedPcs, quotaProviders, r1, shortDur, shortGpu, store, switchPc, t, tick, toast, transport, emo, labelled, rich, tp, tpv, quotaText, clockNow, wallNow, wallTime } from '../main.js';
 import { W } from '../registry.js';
+import { barWidths, carryBars, tweenText } from '../motion.js';
 import { batteryStep, batteryTime } from './battery-pace.js';
 import { bindCpuDetails } from './basic.js';
 import { canKillAnywhere, dialEl, emptyHider, every } from './helpers.js';
@@ -3388,6 +3389,7 @@ W.gpu = {
     box.style.setProperty('--c', cssVar('--gpu'));
     const label = h('span', 's-label', 'GPU'), name = h('span', 's-name');
     const big = h('div', 'gd-big'), rows = h('div', 'meters gd-rows'), chips = h('div', 'chips gd-chips');
+    const load = h('b'); // kept across updates, so the number can count to its new value
     box.append(h('div', 's-head', label, name), big, rows, chips);
     const meter = hwMeter, heat = hwHeat;
     return {
@@ -3414,7 +3416,8 @@ W.gpu = {
         const watts = (mem || shared) && g.power != null ? `${Math.round(g.power)} ${tp('W')}` : null;
         const summary = [temps[0], watts].filter(Boolean);
         const readings = values => values.map(t => h('span', null, t));
-        big.replaceChildren(h('b', null, g.util != null ? String(Math.round(g.util)) : '—'),
+        tweenText(load, g.util != null ? String(Math.round(g.util)) : '—', '%');
+        big.replaceChildren(load,
           h('small', 'gd-full', tp('% load')), h('small', 'gd-compact', '%'),
           h('span', 'gd-temp gd-full', readings(temps)),
           h('span', 'gd-temp gd-compact', g.temp != null ? summary.join(' · ') : readings(summary)));
@@ -3431,7 +3434,9 @@ W.gpu = {
           const max = g.tempMax || (g.hotSpot != null ? 110 : 100);
           list.push(meter(tp('Temperature'), `${pcDeg(hottest)} / ${degText(max)}`, (hottest / max) * 100, heat(hottest, max)));
         }
+        const before = barWidths(rows);
         rows.replaceChildren(...list);
+        carryBars(rows, before);
 
         chips.replaceChildren(...[
           g.clock != null ? tpv('Core {n} MHz', { n: Math.round(g.clock) }) : null,

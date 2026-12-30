@@ -4931,3 +4931,27 @@ body.controls-top #minBtn { bottom: auto; top: max(28px, calc(env(safe-area-inse
 .md blockquote { padding-inline-start: 8px; border-inline-start: 2px solid var(--line); color: var(--muted); }
 .md table { display: block; overflow-x: auto; border-collapse: collapse; margin: 0 0 6px; }
 .md th, .md td { border: 1px solid var(--line); padding: 3px 6px; text-align: start; }
+
+/* ---------- motion: short one-off animations (motion.js plays the page entrance, gauges, bars and numbers) ----------
+   Only transform and opacity move, and nothing repeats: each runs once and then costs no more frames. */
+.track > i { transform-origin: left center; } /* the bars grow with scaleX from their start (tracks stay left to right) */
+.w-stat canvas, .w-chart canvas { transform-origin: 50% 100%; } /* the charts rise from their base */
+/* A press goes down at once and eases back without overshooting (above 1 the border would clip); its highlight
+   fades out. A key's filter keeps its .2s both ways: a toggle key's on/off brightness uses the same transition. */
+.key { transition: transform .24s cubic-bezier(.25, 1, .5, 1), filter .2s; }
+.key:active { transition-duration: .07s, .2s; }
+.ic { transition: transform .24s cubic-bezier(.25, 1, .5, 1), background .4s ease-out; }
+.ic:active { transition-duration: .07s, 0s; }
+.pb, .ov-tile { transition: transform .24s cubic-bezier(.25, 1, .5, 1), filter .4s ease-out; }
+.pb:active, .ov-tile:active { filter: brightness(1.25); transition-duration: .07s, 0s; }
+/* A toast drops in from just above its place and fades out where it stands: its transform resets only after the fade. */
+.toast { transform: translate(-50%, -14px) scale(.97); transition: opacity .3s ease, transform 0s .3s; }
+.toast.on { transform: translate(-50%, 0); transition: opacity .2s ease-out, transform .32s cubic-bezier(.2, .8, .2, 1); }
+/* Less motion asked for, or e-ink: no movement, only what says something happened (motion.js checks the same two). */
+body.e-ink .key, body.e-ink .ic, body.e-ink .pb, body.e-ink .ov-tile, body.e-ink .toast { transition: none; }
+body.e-ink .toast { transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) {
+  .key:active, .ic:active, .pb:active, .ov-tile:active { transform: none; }
+  .toast, .toast.on { transform: translate(-50%, 0); transition: opacity .15s; }
+  .g-dial .fg, .q-dial .fg, .track i { transition: none; }
+}

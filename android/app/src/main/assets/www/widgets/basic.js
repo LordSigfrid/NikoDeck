@@ -1,5 +1,6 @@
 import { $, dayReady, dayTime, dayToday, API, D, LEVEL_COLOR, alarmWake, isWorkBuddyApproval, approvals, lightOf, phoneMediaArt, phoneMediaControl, phoneMediaPlayers, phoneMediaPlayerIcon, selectPhoneMediaPlayer, openPhoneMediaPlayer, setPhoneMediaPlayerOrder, phoneAudio, phoneMute, phoneVolume, resolveMedia, setMediaChoice, LOCALE, mediaHtml, METRICS, metricOf, PANEL_HEADERS, PREVIEW, Q_STYLE, providerLogo, S_ORDER, scrollBehavior, agentClock, ago, api, bridge, averageColor, buildLayout, buzz, cfg, chime, cfgVersion, chart, whiteChartDash, color, cssVar, currentProcessesSort, emit, fillIcon, fmtClock, clockPeriod, fmtDur, fmtHM, fmtMem, fmtReset, fmtTime, fmtValue, gotoProcesses, gpuMem, gpusOf, h, en, haptic, hasProcessesPage, hist, hour12, icon, idle, keyButton, setKeyFace, labelled, levelOf, linkGitHubPullRequest, mediaPosMs, metricText, online, openSheet, paceInfo, pad, prRow, pushIsOn, pushView, quotaProviders, quotaWanted, hiddenAccountsFor, r1, swapGb, registerProcessesSorter, renderStatus, ringSvg, setArtColor, releaseArt, configMark, configReadSince, loadConfig, localWriteStored, setMediaState, setVolDragging, shortDur, shortGpu, cpuModel, cpuSensors, degText, gpuFan, gpuPower, store, t, tick, toast, toolTitle, volDragging, wxBlock, wxDeg, wxIcon, emo, rich, tp, tpv, quotaText, providersFor, pages, curPage, mainCount, gotoPageRef, tapPlayPause, endPlayHold, seekMedia, notePic, wallNow, clockNow, noteColour, noteTellers, notesChanged, markNotesRead, nightOn, dimmed, setText, boxOf, refreshQuotas, openOnPc } from '../main.js';
 import { W } from '../registry.js';
+import { barWidths, carryBars, carryRing, tweenText } from '../motion.js';
 import { markdown } from './markdown.js';
 import { weatherCity } from '../main.js';
 import { weekStartDay } from './time.js';
@@ -1050,7 +1051,7 @@ W.stat = {
         if (!s) return;
         const load = m.pct?.(s);
         const [v, u] = ram ? [load == null ? '—' : String(Math.round(load)), tp('%')] : metricText(m, s);
-        setText(val, v);
+        tweenText(val, v, u);
         setText(unit, u);
         if (o.metric === 'swap') setText(lbl, load == null ? tp(m.label) : `${tp(m.label)} (${Math.round(load)}%)`);
         else if (['disk', 'diskread', 'diskwrite', 'disktemp'].includes(o.metric)) { const name = m.title(s); setText(lbl, name ? `${tp(m.label)} · ${name}` : tp(m.label)); }
@@ -1096,6 +1097,7 @@ W.gauge = {
     if (o.metric === 'cpu') bindCpuDetails(box);
     else if (o.metric === 'ram') bindProcessLink(box, 'mem');
     let svg = null, ring = '';
+    const num = document.createTextNode(''); // kept across updates, so the number can count to its new value
     return {
       theme() { box.style.setProperty('--q', color(m.color)); },
       update() {
@@ -1108,13 +1110,20 @@ W.gauge = {
         // the ring is rebuilt only when it changes: a state frame arrives every second, and most leave it as it was
         const next = ringSvg(p);
         if (next !== ring) {
-          if (svg) svg.remove();
+          const old = svg;
           dial.insertAdjacentHTML('afterbegin', next);
           svg = dial.firstElementChild;
+          carryRing(old, svg); // while the old ring is still in place, so a carry running on it can be read
+          old?.remove();
           ring = next;
         }
         const [v, u] = metricText(m, s);
-        if (pct.pbText !== v + '|' + u) { pct.pbText = v + '|' + u; pct.replaceChildren(v, h('small', null, u)); if (o.metric === 'sensor') pct.classList.toggle('g-long', (v + u).length > 5); }
+        if (pct.pbText !== v + '|' + u) {
+          pct.pbText = v + '|' + u;
+          tweenText(num, v, u);
+          pct.replaceChildren(num, h('small', null, u));
+          if (o.metric === 'sensor') pct.classList.toggle('g-long', (v + u).length > 5);
+        }
         if (o.metric === 'disk' || o.metric === 'disktemp') { const name = m.title(s); setText(lbl, name ? `${tp(m.label)} · ${name}` : tp(m.label)); }
         else if (o.metric === 'sensor') setText(lbl, m.title(s) || tp(m.label));
         setBdi(sub, m.sub?.(s) || '');
@@ -1149,6 +1158,7 @@ W.chart = {
     const head = hideTitle ? null : h('div', 's-head', h('span', 's-label', label), h('span', 's-name', ''));
     const main = h('div', 's-main');
     const canvas = h('canvas');
+    const num = h('b'); // kept across updates, so the number can count to its new value
     if (head) box.append(head, main, canvas);
     else box.append(main, canvas);
     if (missing) {
@@ -1166,7 +1176,8 @@ W.chart = {
         if (!s) return;
         if (single) {
           const [v, u] = metricText(single, s);
-          main.replaceChildren(h('b', null, v), h('small', null, u), h('span', 'chips', single.sub?.(s) ? h('span', 'chip', h('bdi', null, single.sub(s))) : ''));
+          tweenText(num, v, u);
+          main.replaceChildren(num, h('small', null, u), h('span', 'chips', single.sub?.(s) ? h('span', 'chip', h('bdi', null, single.sub(s))) : ''));
           if (head) head.lastChild.textContent = single.title?.(s) || '';
         } else {
           const white = document.body.dataset.theme === 'white';
@@ -1265,7 +1276,12 @@ W.meters = {
           `${r1(gpuMemory.used)} / ${Math.round(gpuMemory.total)} ${tp('GB')}`, (gpuMemory.used / gpuMemory.total) * 100, cssVar('--gpu')));
         const disks = h('div', 'disks', ...(pc.disks || []).map((dk) => meter(dk.name === '/' ? tp('DISK') : dk.name, Math.round((dk.usedGb / dk.totalGb) * 100) + '%', (dk.usedGb / dk.totalGb) * 100, '#94a3b8')));
         const next = [...rows, disks], mark = next.map((e) => e.outerHTML).join('');
-        if (mark !== drawn) { drawn = mark; list.replaceChildren(...next); }
+        if (mark !== drawn) {
+          drawn = mark;
+          const before = barWidths(list);
+          list.replaceChildren(...next);
+          carryBars(list, before);
+        }
     };
     return {
       theme() { box.style.setProperty('--c', cssVar('--ram')); },

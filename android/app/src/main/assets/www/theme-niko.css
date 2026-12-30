@@ -1,0 +1,24 @@
+/* Niko, NikoDeck's default: near black with electric blue panels and a cyan glow. Its colours sit on <html>, which the
+   widgets read the metric colours (--cpu, --ram…) from. The cards stay translucent so the wallpaper and the album-art
+   tint show through; over --bg they come out as #07182a and #0b2238. Every glow is a static shadow: nothing animates
+   it. The accent (0, 175, 255) is in themes.js. */
+:root[data-theme="niko"] {
+  --bg: #03070d; --card-rgb: 14, 48, 84; --card-alpha: .42; --card-hi: rgba(18, 56, 92, 0.6); --line: rgba(0, 175, 255, 0.22);
+  --text: #eaf6ff; --muted: #8db4d6; --dim: #6a8aa8;
+  --cpu: #00e5ff; --gpu: #00afff; --ram: #7b8cff; --net: #ffc247; --up: #4c9bff; --gputemp: #ff8a1e; --cputemp: #ffc247;
+  --ok: #00e6a0; --err: #ff365d;
+}
+:root[data-theme="niko"] #dots i.on { box-shadow: 0 0 6px rgba(0, 229, 255, 0.6); }
+:root[data-theme="niko"] #dots.paused { border-color: rgba(255, 138, 30, 0.55); }
+:root[data-theme="niko"] #dots.paused i.on { background: #ff8a1e; box-shadow: none; }
+:root[data-theme="niko"] .s-main b, :root[data-theme="niko"] .g-val { text-shadow: 0 0 14px rgba(0, 229, 255, 0.3); }
+:root[data-theme="niko"] .w-stat .t-val { text-shadow: 0 1px 6px rgba(0, 0, 0, .9), 0 0 14px rgba(0, 229, 255, 0.3); }
+:root[data-theme="niko"] .key:active, :root[data-theme="niko"] .ov-tile:active, :root[data-theme="niko"] .ap-tile:active,
+:root[data-theme="niko"] .ha-tile.can:active, :root[data-theme="niko"] .pb:active { box-shadow: 0 0 0 1px #00afff, 0 0 12px rgba(0, 229, 255, 0.35); }
+/* every shortcut tile in the one Niko blue: the theme wins over each shortcut's own colour (main.js sets --k inline) */
+:root[data-theme="niko"] .key { --k: #00afff !important; }
+:root[data-theme="niko"] .sess.busy .st { background: #ffc247; box-shadow: 0 0 8px #ffc247; }
+:root[data-theme="niko"] .sess.waiting { border-color: rgba(255, 138, 30, 0.5); background: rgba(255, 138, 30, 0.1); }
+:root[data-theme="niko"] .sess.waiting .st { background: #ff8a1e; box-shadow: 0 0 10px #ff8a1e; }
+:root[data-theme="niko"] .sess.waiting .ds { color: #ffc247; }
+:root[data-theme="niko"] .toast.warn { border-color: rgba(255, 138, 30, .5); color: #ffc247; }

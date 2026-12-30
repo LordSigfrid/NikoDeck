@@ -4,7 +4,7 @@ const { test, expect } = require('@playwright/test');
 const TEAL = 'rgb(45, 212, 191)';
 // display.theme, data-theme, data-palette, the accent while the one in Settings is the stock teal
 const THEMES = [
-  ['default', 'default', '', TEAL], ['amoled', 'amoled', '', TEAL], ['midnight', 'midnight', '', TEAL], ['warm', 'warm', '', TEAL],
+  ['default', 'default', '', TEAL], ['niko', 'niko', '', 'rgb(0, 175, 255)'], ['amoled', 'amoled', '', TEAL], ['midnight', 'midnight', '', TEAL], ['warm', 'warm', '', TEAL],
   ['graphite', 'graphite', '', TEAL], ['white', 'white', '', TEAL], ['instrument', 'instrument', '', 'rgb(255, 106, 43)'],
   ['terminal', 'terminal', '', 'rgb(51, 255, 102)'], ['neumorphism', 'neumorphism', '', TEAL], ['depth', 'depth', '', TEAL],
   ['liquid-glass', 'liquid-glass', '', 'rgb(56, 152, 255)'], ['umber', 'umber', '', 'rgb(214, 160, 110)'],
@@ -35,8 +35,21 @@ test('a colour chosen by the user wins over the accent of the theme', async ({ p
 test('Settings offers every theme by name, and shows the one in use', async ({ page }) => {
   await page.goto('/settings/#general');
   const select = page.locator('[data-bind="display.theme"]');
-  await expect(select.locator('option')).toHaveText(['Default', 'Follow system', 'AMOLED black', 'Midnight blue', 'Warm', 'Graphite',
+  await expect(select.locator('option')).toHaveText(['Default', 'Follow system', 'Niko', 'AMOLED black', 'Midnight blue', 'Warm', 'Graphite',
     'White', 'Instrument', 'Terminal', 'Neumorphism', 'Depth', 'Liquid Glass', 'Umber', 'Slate', 'Paper', 'Tiles']);
   expect(await select.locator('option').evaluateAll((all) => all.map((o) => o.value))).toEqual(['default', 'system', ...THEMES.slice(1, -1).map((t) => t[0]), 'tiles']);
   await expect(select).toHaveValue('default');
+});
+
+test('Niko: near-black, its own metric colours, and every shortcut tile in its blue', async ({ page }) => {
+  await page.goto('/panel/style.css');
+  await page.evaluate(() => localStorage.setItem('pb-demo-config', JSON.stringify({ night: { enabled: false }, rules: [],
+    display: { idleReturnSec: 0, theme: 'niko', accent: '#00afff' }, shortcuts: [{ id: 'k', label: 'K', cmd: 'x', color: '#ff0000' }],
+    pages: [{ id: 'p', title: 'P', enabled: true, widgets: [{ id: 'w0', type: 'button', x: 0, y: 0, w: 3, h: 3, options: { id: 'k' } }] }] })));
+  await page.goto('/panel/');
+  const key = page.locator('.key[data-id="k"]');
+  await expect(key).toBeVisible();
+  expect(await key.evaluate((el) => getComputedStyle(el).getPropertyValue('--k').trim())).toBe('#00afff');
+  expect(await page.evaluate(() => ['--bg', '--card-rgb', '--gputemp', '--cputemp']
+    .map((v) => getComputedStyle(document.body).getPropertyValue(v).trim()))).toEqual(['#03070d', '14, 48, 84', '#ff8a1e', '#ffc247']);
 });

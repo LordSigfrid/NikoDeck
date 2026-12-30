@@ -9,6 +9,7 @@
 //   pagerFadeMs  how long its CSS fades the pages, where that is not 320 ms
 window.PhoneBoxThemes = [
   { "id": "default", "label": "s.display.theme.default" },
+  { "id": "niko", "label": "s.display.theme.niko", "css": ["theme-niko.css"], "accent": "0, 175, 255" },
   { "id": "amoled", "label": "s.display.theme.amoled" },
   { "id": "midnight", "label": "s.display.theme.midnight" },
   { "id": "warm", "label": "s.display.theme.warm" },
