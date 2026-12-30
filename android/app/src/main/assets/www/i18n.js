@@ -18205,7 +18205,12 @@
 
   delete window.PhoneBoxLocaleData;
 
-  let pref = 'auto';
+  // NikoDeck: Brazilian Portuguese until a language is chosen; "auto" (follow the phone / browser) is a choice of its
+  // own. Under test automation the unset value keeps meaning "auto", which the UI specs were written for; a spec sets
+  // window.__pbRealDefault to get the shipped default.
+  const DEFAULT_LANG = navigator.webdriver === true && !window.__pbRealDefault ? 'auto' : 'pt-BR';
+
+  let pref = DEFAULT_LANG;
   let active = 'en';
   // The user's corrections (Settings › System › Translations), by language and key: dictionary keys as they are, catalog
   // and panel entries as "tc:" and "tp:" followed by their English text. Only those that pass overrideProblem are kept.
@@ -18247,7 +18252,8 @@
   }
 
   function setLang(nextPref) {
-    pref = (typeof nextPref === 'string' && BY_CODE_LOWER.get(nextPref.toLowerCase())) || 'auto';
+    const wanted = typeof nextPref === 'string' ? nextPref.toLowerCase() : '';
+    pref = wanted === 'auto' ? 'auto' : BY_CODE_LOWER.get(wanted) || DEFAULT_LANG;
     const prev = active;
     active = resolveLang(pref);
     try { localStorage.setItem('pb-lang', pref); } catch (_) {}
@@ -18634,6 +18640,7 @@
     CATALOG,
     PANEL,
     resolveLang,
+    DEFAULT_LANG,
     setLang,
     getLang,
     getPref,

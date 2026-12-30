@@ -237,7 +237,7 @@
 
   // Clock seconds, return to the first page after N idle seconds (0 = never), vibrate on session events, a message when a session finishes,
   // switch pages with the phone's volume keys
-  "display": { "eInk": false, "eInkContrast": false, "themeMode": "dark", "fontStyle": "system", "noShadows": false, "thickSliders": false, "widgetFill": 100, "approvalTextSize": 100, "toastTextSize": 100, "toastSize": 100, "toastBackground": "", "toastTextColor": "", "showSeconds": true, "computerTimeZone": false, "newYearShow": true, "weekStart": "monday", "networkSpeedUnit": "bytes", "idleReturnSec": 90, "vibrate": true, "confirmHighRiskSecondTap": true, "otherPcsAsking": false, "finishVibrationPattern": "default", "finishVibrationStrength": "default", "finishToast": true, "finishToastSec": 3, "finishStyle": "banner", "sessionTap": false, "finishSound": false, "approvalSound": false, "notifySound": false, "notifySpeak": false, "tapSound": false, "finishTone": "rising", "approvalTone": "beeps", "notifyTone": "beeps", "notifyWith": "both", "finishSoundVolume": 70, "volumeKeys": true, "volumeKeysSwap": false, "pixelShift": false, "pixelShiftDistance": 2, "lcdRetention": false, "controlsTop": false, "minimizeButton": false, "controlsSide": "none", "tabletRows": false, "phoneCardEdit": false, "pageBar": "dots", "pageBarSide": "bottom", "pageAnimation": "slide", "pageSwipe": "normal", "ringPages": false, "vibratePageWrap": true, "pageEdgesCutout": false, "idleDimMin": 0, "nightWhenUnreachable": false, "unreachableNightDelayMin": 5, "wakeOnUnlock": false, "callScreen": false, "lockPhoneWithShortcut": false, "language": "auto", "wallpaper": { "dim": 45, "blur": 0 }, "customFontWeights": null, "standby": "off", "standbyGraceSec": 30, "rotationEnabled": false, "rotationSec": 15, "rotationPages": null, "rotationPageSec": null },
+  "display": { "eInk": false, "eInkContrast": false, "themeMode": "dark", "fontStyle": "system", "noShadows": false, "thickSliders": false, "widgetFill": 100, "approvalTextSize": 100, "toastTextSize": 100, "toastSize": 100, "toastBackground": "", "toastTextColor": "", "showSeconds": true, "computerTimeZone": false, "newYearShow": true, "weekStart": "monday", "networkSpeedUnit": "bytes", "idleReturnSec": 90, "vibrate": true, "confirmHighRiskSecondTap": true, "otherPcsAsking": false, "finishVibrationPattern": "default", "finishVibrationStrength": "default", "finishToast": true, "finishToastSec": 3, "finishStyle": "banner", "sessionTap": false, "finishSound": false, "approvalSound": false, "notifySound": false, "notifySpeak": false, "tapSound": false, "finishTone": "rising", "approvalTone": "beeps", "notifyTone": "beeps", "notifyWith": "both", "finishSoundVolume": 70, "volumeKeys": true, "volumeKeysSwap": false, "pixelShift": false, "pixelShiftDistance": 2, "lcdRetention": false, "controlsTop": false, "minimizeButton": false, "controlsSide": "none", "tabletRows": false, "phoneCardEdit": false, "pageBar": "dots", "pageBarSide": "bottom", "pageAnimation": "slide", "pageSwipe": "normal", "ringPages": false, "vibratePageWrap": true, "pageEdgesCutout": false, "idleDimMin": 0, "nightWhenUnreachable": false, "unreachableNightDelayMin": 5, "wakeOnUnlock": false, "callScreen": false, "lockPhoneWithShortcut": false, "language": "pt-BR", "wallpaper": { "dim": 45, "blur": 0 }, "customFontWeights": null, "standby": "off", "standbyGraceSec": 30, "rotationEnabled": false, "rotationSec": 15, "rotationPages": null, "rotationPageSec": null },
 
   // Plex music control (Caldera Amp or another Plex Companion player): the server address and token, and the player address.
   // None of these go to the phone; the token is sent only to the server, never to the player.
@@ -278,15 +278,15 @@
   // cmd: a program, a URL, or builtin:lock | builtin:monitor-off | builtin:mute
   "shortcuts": [
     { "id": "terminal", "label": "Terminal", "icon": "\u2328\ufe0f", "color": "#4b5563", "cmd": "x-terminal-emulator" },
-    { "id": "files", "label": "Files", "icon": "\ud83d\udcc1", "color": "#e5b84b", "cmd": "xdg-open", "args": "~" },
+    { "id": "files", "label": "Arquivos", "icon": "\ud83d\udcc1", "color": "#e5b84b", "cmd": "xdg-open", "args": "~" },
     { "id": "vscode", "label": "VS Code", "icon": "\ud83d\udcdd", "color": "#2f80ed", "cmd": "code" },
-    { "id": "browser", "label": "Browser", "icon": "\ud83c\udf10", "color": "#0ea5e9", "cmd": "https://github.com" },
+    { "id": "browser", "label": "Navegador", "icon": "\ud83c\udf10", "color": "#0ea5e9", "cmd": "https://github.com" },
     { "id": "spotify", "label": "Spotify", "icon": "\ud83c\udfa7", "color": "#1db954", "cmd": "spotify" },
-    { "id": "calc", "label": "Calculator", "icon": "\ud83e\uddee", "color": "#64748b", "cmd": "gnome-calculator" },
-    { "id": "settings", "label": "Settings", "icon": "\u2699\ufe0f", "color": "#94a3b8", "cmd": "gnome-control-center" },
-    { "id": "monitor", "label": "System Monitor", "icon": "\ud83d\udcca", "color": "#22c55e", "cmd": "gnome-system-monitor" },
-    { "id": "mute", "label": "Mute", "icon": "\ud83d\udd07", "color": "#f59e0b", "cmd": "builtin:mute" },
-    { "id": "monitoroff", "label": "Screen Off", "icon": "\ud83c\udf19", "color": "#6366f1", "cmd": "builtin:monitor-off" },
-    { "id": "lock", "label": "Lock", "icon": "\ud83d\udd12", "color": "#ef4444", "cmd": "builtin:lock" }
+    { "id": "calc", "label": "Calculadora", "icon": "\ud83e\uddee", "color": "#64748b", "cmd": "gnome-calculator" },
+    { "id": "settings", "label": "Configurações", "icon": "\u2699\ufe0f", "color": "#94a3b8", "cmd": "gnome-control-center" },
+    { "id": "monitor", "label": "Monitor do sistema", "icon": "\ud83d\udcca", "color": "#22c55e", "cmd": "gnome-system-monitor" },
+    { "id": "mute", "label": "Mudo", "icon": "\ud83d\udd07", "color": "#f59e0b", "cmd": "builtin:mute" },
+    { "id": "monitoroff", "label": "Desligar tela", "icon": "\ud83c\udf19", "color": "#6366f1", "cmd": "builtin:monitor-off" },
+    { "id": "lock", "label": "Bloquear", "icon": "\ud83d\udd12", "color": "#ef4444", "cmd": "builtin:lock" }
   ]
 }

@@ -1,4 +1,5 @@
-// NikoDeck's own interface text (the Niko theme's name).
+// NikoDeck's own interface text: the Niko theme's name, and "Clássico" for the default theme in Brazilian Portuguese,
+// the name it had in NikoDeck 1.0.x.
 // Loads after locale-zz-theme-tiles.js; see docs/DEVELOPMENT.md for the locale checks.
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
   "en": { "strings": { "s.display.theme.niko": "Niko" } },
@@ -8,7 +9,7 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
   "es": { "strings": { "s.display.theme.niko": "Niko" } },
   "it": { "strings": { "s.display.theme.niko": "Niko" } },
   "pt": { "strings": { "s.display.theme.niko": "Niko" } },
-  "pt-BR": { "strings": { "s.display.theme.niko": "Niko" } },
+  "pt-BR": { "strings": { "s.display.theme.niko": "Niko", "s.display.theme.default": "Clássico" } },
   "ro": { "strings": { "s.display.theme.niko": "Niko" } },
   "nl": { "strings": { "s.display.theme.niko": "Niko" } },
   "pl": { "strings": { "s.display.theme.niko": "Niko" } },

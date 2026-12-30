@@ -10585,7 +10585,7 @@ function localizeCatalog() {
 function applyLanguageUi(langPref) {
   const I18n = window.PhoneBoxI18n;
   if (!I18n) return;
-  I18n.setLang(langPref || 'auto');
+  I18n.setLang(langPref); // nothing chosen yet: i18n.js uses its default (pt-BR)
   localizeCatalog();
   I18n.populateSelect($('langSel'), true);
   I18n.populateSelect($('displayLangSel'), true);
@@ -10627,11 +10627,11 @@ function bindColorScheme() {
 function bindLanguage() {
   const I18n = window.PhoneBoxI18n;
   if (!I18n) return;
-  const pref = cfg.display?.language || 'auto';
+  const pref = cfg.display?.language || I18n.DEFAULT_LANG;
   applyLanguageUi(pref);
   const onPick = (val) => {
     cfg.display ??= {};
-    cfg.display.language = val || 'auto';
+    cfg.display.language = val || I18n.DEFAULT_LANG;
     applyLanguageUi(cfg.display.language);
     // every section holds localized strings: rebuild them all, not only the pages editor
     renderAppearanceSettings();
@@ -11327,7 +11327,7 @@ function fillDefaults() {
   if (typeof cfg.copilot.shareSessionTitles !== 'boolean') cfg.copilot.shareSessionTitles = false;
   cfg.codexBar ??= { providers: DEFAULT_PROVIDERS, rotate: true, pageSize: 2, rotateInterval: 8 }; cfg.codexBar.extraCodexHomes ??= [];
   cfg.codexBar.activeHours = { ...DEFAULT_ACTIVE_HOURS, ...cfg.codexBar.activeHours };
-  for (const [k, v] of Object.entries({ language: 'auto', hour12: false, idleReturnSec: 90, switchCountdownSec: 3, touchGraceSec: 20, minDwellSec: 15, holdMaxMin: 30, keepAwake: true, openOnConnect: true,
+  for (const [k, v] of Object.entries({ language: window.PhoneBoxI18n?.DEFAULT_LANG || 'pt-BR', hour12: false, idleReturnSec: 90, switchCountdownSec: 3, touchGraceSec: 20, minDwellSec: 15, holdMaxMin: 30, keepAwake: true, openOnConnect: true,
     finishVibrationPattern: 'default', finishVibrationStrength: 'default',
     showSeconds: true, computerTimeZone: false, newYearShow: true, weekStart: 'monday', vibrate: true, finishToast: true, finishToastSec: 3, finishStyle: 'banner', sessionTap: false, finishSound: false, approvalSound: false, notifySound: false, notifySpeak: false, tapSound: false, minimizeButton: false, finishTone: 'rising', approvalTone: 'beeps', notifyTone: 'beeps', notifyWith: 'both', finishSoundVolume: 70, volumeKeys: true, vibratePageWrap: true, artTint: true, nightWhenUnreachable: false, unreachableNightDelayMin: 5, proximityWake: true, orientation: 'landscape', tabletRows: false, phoneCardEdit: false, theme: 'niko', accent: '#2dd4bf' })) cfg.display[k] ??= v;
   cfg.display.vibratePageWrap = cfg.display.vibratePageWrap !== false; // on unless a real false
@@ -11631,7 +11631,7 @@ function renderSettings() {
   fillDefaults();
   // the saved language must be active before the first render: the settings page is built in JavaScript, so a browser
   // in English that has display.language = "vi" would otherwise render every editor in English and never rebuild them
-  if (window.PhoneBoxI18n) applyLanguageUi(cfg.display?.language || 'auto');
+  if (window.PhoneBoxI18n) applyLanguageUi(cfg.display?.language);
   else localizeCatalog();
   renderPages(); renderDeck(); renderRules(); renderCalendars(); renderFeeds(); renderMediaApps(); loadMediaApps(); renderCameras(); renderConsole(); renderNetAdapters(); renderCharge(); bindForm();
 }
@@ -13784,7 +13784,7 @@ if (location.hash === '#resume=pair') {
   guideResumePending = true; guideResumeSince = Date.now(); guideLatched = true; guideWay = 'wifi';
 }
 bindIndex();
-applyLanguageUi(window.PhoneBoxI18n?.getPref() || 'auto');
+applyLanguageUi(window.PhoneBoxI18n?.getPref());
 buildIndex();
 route();
 measureHeader();

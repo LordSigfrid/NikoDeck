@@ -6444,7 +6444,7 @@ export function applyDisplay() {
   const d = cfg.display || {};
   // the user's corrections of the interface text (Settings › System › Translations); i18n.js checks each one again
   const textChanged = I18n?.setOverrides ? I18n.setOverrides(cfg.translations) : false;
-  const langChanged = (I18n ? I18n.setLang(d.language || 'auto') : false) || textChanged;
+  const langChanged = (I18n ? I18n.setLang(d.language) : false) || textChanged;
   LOCALE = I18n ? I18n.getLocale() : 'en-GB';
   I18n?.applyDom();
   if (langChanged) renderAppVersion(); // the words of an open overview's "App · Agent" line follow the language
