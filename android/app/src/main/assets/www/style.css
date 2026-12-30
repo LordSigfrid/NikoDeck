@@ -1703,8 +1703,9 @@ html.beat-3 .sess.busy .st, html.beat-4 .sess.shell .st, html.beat-2 .sess.waiti
 /* ---------------------------------------------------------------- Visor (widgets/visor.js)
    A page-sized LCD: the number in the middle of a ring, the background behind. --vz-c is the level's colour: the theme's
    (or the widget's accent) while cool, orange when warm, red when hot. The background effects only move transform and
-   opacity, and only while the widget has .vz-run (on screen, no reduced motion); otherwise they stand still. */
-.w-visor { --vz-cool: var(--cpu); --vz-c: var(--vz-cool); background: #02050a; border-radius: 14px; border-radius: clamp(10px, 4cqmin, 20px); cursor: pointer;
+   opacity, and only while the widget has .vz-run (on screen, no reduced motion); otherwise they stand still.
+   The LCD is dark in every theme, so its text colours are its own: a light theme's would be unreadable on it. */
+.w-visor { --text: #eaf6ff; --muted: #8db4d6; --vz-cool: var(--cpu); --vz-c: var(--vz-cool); background: #02050a; border-radius: 14px; border-radius: clamp(10px, 4cqmin, 20px); cursor: pointer;
   display: flex; align-items: center; justify-content: center; isolation: isolate; }
 .w-visor[data-level="warm"] { --vz-c: #ff8a1e; }
 .w-visor[data-level="hot"] { --vz-c: #ff365d; }

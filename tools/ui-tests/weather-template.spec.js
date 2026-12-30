@@ -3,6 +3,7 @@
 const { test, expect } = require('@playwright/test');
 
 test('the Weather template makes a page with five widgets in their places', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' }); // places are measured at rest, not while the page slides in
   await page.goto('/settings/#pages');
   await page.getByRole('button', { name: /New page$/ }).click();
   await page.getByRole('button', { name: /^Weather Current weather/ }).click();
