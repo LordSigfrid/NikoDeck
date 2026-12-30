@@ -46,7 +46,7 @@ internal static partial class WifiAdb
         ["connectFailed"] = "ADB connection failed. Check the address and port on the main Wireless debugging screen.",
         ["qrNoPort"] = "Paired, but the phone's connection port was not found. Enter the address on the main Wireless debugging screen and connect.",
         ["identityMismatch"] = "Another device answered at the remembered address. Connect to the phone again.",
-        ["saveFailed"] = "The change could not be saved, so nothing changed. Check that the PhoneBox settings folder can be written.",
+        ["saveFailed"] = "The change could not be saved, so nothing changed. Check that the NikoDeck settings folder can be written.",
     };
 
     /// <summary>

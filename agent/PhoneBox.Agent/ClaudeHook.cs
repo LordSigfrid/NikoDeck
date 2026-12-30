@@ -196,7 +196,7 @@ public static partial class ClaudeHook
                 // "always" (Allow always, an OpenCode answer) has no Claude Code equivalent and allows once like "allow"
                 decision = decision is "allow" or "always"
                     ? (object)new { behavior = "allow" }
-                    : new { behavior = "deny", message = "Denied from the PhoneBox panel." },
+                    : new { behavior = "deny", message = "Denied from the NikoDeck panel." },
             },
         };
     }
@@ -544,7 +544,7 @@ public static partial class ClaudeHook
         ConfigureEvent(hooks, ev, ContinuedEndpoint, install, new JsonObject
         {
             ["type"] = "command",
-            // "|| exit 0": with PhoneBox closed curl fails (exit 7) after every tool call, and Claude Code would show
+            // "|| exit 0": with NikoDeck closed curl fails (exit 7) after every tool call, and Claude Code would show
             // that as a hook error; a missed withdrawal only leaves the card until the request ends. The same text
             // works in sh, bash and cmd.
             ["command"] = HookCommand(port, ContinuedEndpoint, windows).Replace("--max-time 3600", "--max-time 3") + " || exit 0",
@@ -733,7 +733,7 @@ public static partial class ClaudeHook
         && groups.Any(g => g is JsonObject go && go["hooks"] is JsonArray hs && hs.Any(h => IsOurs(h, endpoint)));
 
     /// <summary>
-    /// Adds (or, with install = false, removes) the PhoneBox hooks in ~/.claude, in each extra config folder and, with
+    /// Adds (or, with install = false, removes) the NikoDeck hooks in ~/.claude, in each extra config folder and, with
     /// WSL watching on, in the running distros where Claude Code has been used. Removing also takes them from every
     /// distro they were installed in, with WSL watching off now too. Keeps everything else and a backup; returns the
     /// first error, or null. With <paramref name="only"/> an install writes only the files it accepts (see
@@ -760,7 +760,7 @@ public static partial class ClaudeHook
     /// Adds (or removes) the hooks in one settings.json. <paramref name="windows"/> picks curl.exe or curl (the system's
     /// own when not given). With <paramref name="reachable"/> (a distro's home), a missing file counts as nothing to
     /// remove only while that folder can be read: a share that stopped answering could still hold the hooks. Removing
-    /// from a file that has none of PhoneBox's entries leaves it as it is. <paramref name="wrote"/> gets each file
+    /// from a file that has none of NikoDeck's entries leaves it as it is. <paramref name="wrote"/> gets each file
     /// written: the backup, then the file itself.
     /// </summary>
     internal static string? Configure(bool install, int port, int timeoutSec, string path, string endpoint, bool? windows = null,
@@ -789,7 +789,7 @@ public static partial class ClaudeHook
                 {
                     root = JsonNode.Parse(text, documentOptions: new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true }) as JsonObject
                            ?? throw new InvalidDataException("settings.json is not a JSON object");
-                    // nothing of PhoneBox's to remove: the file stays as the user wrote it (comments, layout, mode). A hooks
+                    // nothing of NikoDeck's to remove: the file stays as the user wrote it (comments, layout, mode). A hooks
                     // section of another shape still gets its error below.
                     if (!install && WellFormed(root) && !HasOurs(root, endpoint)) return null;
                     // owner-only like the replacement below: the file can hold API keys (its "env" section)
@@ -862,7 +862,7 @@ public static partial class ClaudeHook
     private static bool WellFormed(JsonObject root) =>
         root["hooks"] is null || (root["hooks"] is JsonObject hooks && hooks["PermissionRequest"] is null or JsonArray);
 
-    // any PhoneBox entry for this endpoint (and, for Claude Code's own hook, the withdrawal and reply hooks), in a
+    // any NikoDeck entry for this endpoint (and, for Claude Code's own hook, the withdrawal and reply hooks), in a
     // hooks section of any shape
     private static bool HasOurs(JsonObject root, string endpoint)
     {

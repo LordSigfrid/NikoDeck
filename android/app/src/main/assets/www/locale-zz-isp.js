@@ -1,5 +1,5 @@
 'use strict';
-// PhoneBox interface translations for the Internet box widget and its settings, the Freebox's among them (docs/FREEBOX.md). See
+// NikoDeck interface translations for the Internet box widget and its settings, the Freebox's among them (docs/FREEBOX.md). See
 // docs/DEVELOPMENT.md for the locale checks.
 // Loads after locale-zz-night.js and uses its deep merge (check-release.py parses the literal below).
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
@@ -7,7 +7,7 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     "strings": {
       "s.isp.title": "Internet box",
       "s.freebox.enable": "Read a Freebox",
-      "s.freebox.hint": "Read-only, for a Freebox from Free (France) on this computer's network. The box asks you once, on its own front, to accept PhoneBox. The access it grants stays on this computer and never reaches the phone; to withdraw it, remove PhoneBox in Freebox OS › Access management › Applications. The box is asked only while an enabled page shows the widget. See docs/FREEBOX.md.",
+      "s.freebox.hint": "Read-only, for a Freebox from Free (France) on this computer's network. The box asks you once, on its own front, to accept NikoDeck. The access it grants stays on this computer and never reaches the phone; to withdraw it, remove NikoDeck in Freebox OS › Access management › Applications. The box is asked only while an enabled page shows the widget. See docs/FREEBOX.md.",
       "s.freebox.connect": "Connect the Freebox",
       "s.freebox.accept": "Accept the request on the Freebox itself",
       "s.freebox.denied": "The request was refused on the Freebox",
@@ -43,7 +43,7 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     "strings": {
       "s.isp.title": "İnternet modemi",
       "s.freebox.enable": "Bir Freebox'ı oku",
-      "s.freebox.hint": "Salt okunur; bu bilgisayarın ağındaki, Free'nin (Fransa) Freebox'ı içindir. Cihaz, ön yüzünde PhoneBox'ı kabul etmenizi yalnızca bir kez ister. Verilen erişim bu bilgisayarda kalır ve telefona asla gitmez; geri almak için Freebox OS › Gestion des accès › Applications bölümünde PhoneBox'ı kaldırın. Cihaza yalnızca etkin bir sayfa widget'ı gösterirken sorulur. Bkz. docs/FREEBOX.md.",
+      "s.freebox.hint": "Salt okunur; bu bilgisayarın ağındaki, Free'nin (Fransa) Freebox'ı içindir. Cihaz, ön yüzünde NikoDeck'ı kabul etmenizi yalnızca bir kez ister. Verilen erişim bu bilgisayarda kalır ve telefona asla gitmez; geri almak için Freebox OS › Gestion des accès › Applications bölümünde NikoDeck'ı kaldırın. Cihaza yalnızca etkin bir sayfa widget'ı gösterirken sorulur. Bkz. docs/FREEBOX.md.",
       "s.freebox.connect": "Freebox'ı bağla",
       "s.freebox.accept": "İsteği Freebox'ın üzerinde kabul edin",
       "s.freebox.denied": "İstek Freebox'ta reddedildi",
@@ -97,7 +97,7 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     "strings": {
       "s.isp.title": "Internet-Router",
       "s.freebox.enable": "Eine Freebox auslesen",
-      "s.freebox.hint": "Nur lesend, für eine Freebox von Free (Frankreich) im Netzwerk dieses Computers. Die Box fragt einmal an ihrer Vorderseite, ob PhoneBox zugelassen wird. Der gewährte Zugriff bleibt auf diesem Computer und erreicht nie das Telefon; zum Widerrufen PhoneBox in Freebox OS › Gestion des accès › Applications entfernen. Die Box wird nur gefragt, solange eine aktivierte Seite das Widget zeigt. Siehe docs/FREEBOX.md.",
+      "s.freebox.hint": "Nur lesend, für eine Freebox von Free (Frankreich) im Netzwerk dieses Computers. Die Box fragt einmal an ihrer Vorderseite, ob NikoDeck zugelassen wird. Der gewährte Zugriff bleibt auf diesem Computer und erreicht nie das Telefon; zum Widerrufen NikoDeck in Freebox OS › Gestion des accès › Applications entfernen. Die Box wird nur gefragt, solange eine aktivierte Seite das Widget zeigt. Siehe docs/FREEBOX.md.",
       "s.freebox.connect": "Freebox verbinden",
       "s.freebox.accept": "Bestätige die Anfrage direkt an der Freebox",
       "s.freebox.denied": "Die Anfrage wurde an der Freebox abgelehnt",
@@ -151,7 +151,7 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     "strings": {
       "s.isp.title": "Box Internet",
       "s.freebox.enable": "Lire une Freebox",
-      "s.freebox.hint": "Lecture seule, pour une Freebox de Free sur le réseau de cet ordinateur. La box vous demande une seule fois, sur sa façade, d'accepter PhoneBox. L'accès accordé reste sur cet ordinateur et n'arrive jamais sur le téléphone ; pour le retirer, supprimez PhoneBox dans Freebox OS › Gestion des accès › Applications. La box n'est interrogée que lorsqu'une page activée affiche le widget. Voir docs/FREEBOX.md.",
+      "s.freebox.hint": "Lecture seule, pour une Freebox de Free sur le réseau de cet ordinateur. La box vous demande une seule fois, sur sa façade, d'accepter NikoDeck. L'accès accordé reste sur cet ordinateur et n'arrive jamais sur le téléphone ; pour le retirer, supprimez NikoDeck dans Freebox OS › Gestion des accès › Applications. La box n'est interrogée que lorsqu'une page activée affiche le widget. Voir docs/FREEBOX.md.",
       "s.freebox.connect": "Connecter la Freebox",
       "s.freebox.accept": "Acceptez la demande sur la Freebox elle-même",
       "s.freebox.denied": "La demande a été refusée sur la Freebox",
@@ -205,7 +205,7 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     "strings": {
       "s.isp.title": "Router de Internet",
       "s.freebox.enable": "Leer una Freebox",
-      "s.freebox.hint": "Solo lectura, para una Freebox de Free (Francia) en la red de este ordenador. La caja te pide una sola vez, en su frontal, que aceptes PhoneBox. El acceso concedido se queda en este ordenador y nunca llega al teléfono; para retirarlo, elimina PhoneBox en Freebox OS › Gestion des accès › Applications. Solo se consulta la caja mientras una página activada muestra el widget. Consulta docs/FREEBOX.md.",
+      "s.freebox.hint": "Solo lectura, para una Freebox de Free (Francia) en la red de este ordenador. La caja te pide una sola vez, en su frontal, que aceptes NikoDeck. El acceso concedido se queda en este ordenador y nunca llega al teléfono; para retirarlo, elimina NikoDeck en Freebox OS › Gestion des accès › Applications. Solo se consulta la caja mientras una página activada muestra el widget. Consulta docs/FREEBOX.md.",
       "s.freebox.connect": "Conectar la Freebox",
       "s.freebox.accept": "Acepta la solicitud en la propia Freebox",
       "s.freebox.denied": "La solicitud se rechazó en la Freebox",
@@ -259,7 +259,7 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     "strings": {
       "s.isp.title": "Router Internet",
       "s.freebox.enable": "Leggi una Freebox",
-      "s.freebox.hint": "Sola lettura, per una Freebox di Free (Francia) sulla rete di questo computer. Il box chiede una sola volta, sul frontale, di accettare PhoneBox. L'accesso concesso resta su questo computer e non arriva mai al telefono; per revocarlo, rimuovi PhoneBox in Freebox OS › Gestion des accès › Applications. Il box viene interrogato solo mentre una pagina attiva mostra il widget. Vedi docs/FREEBOX.md.",
+      "s.freebox.hint": "Sola lettura, per una Freebox di Free (Francia) sulla rete di questo computer. Il box chiede una sola volta, sul frontale, di accettare NikoDeck. L'accesso concesso resta su questo computer e non arriva mai al telefono; per revocarlo, rimuovi NikoDeck in Freebox OS › Gestion des accès › Applications. Il box viene interrogato solo mentre una pagina attiva mostra il widget. Vedi docs/FREEBOX.md.",
       "s.freebox.connect": "Collega la Freebox",
       "s.freebox.accept": "Accetta la richiesta sulla Freebox stessa",
       "s.freebox.denied": "La richiesta è stata rifiutata sulla Freebox",
@@ -313,7 +313,7 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     "strings": {
       "s.isp.title": "Router de Internet",
       "s.freebox.enable": "Ler uma Freebox",
-      "s.freebox.hint": "Só leitura, para uma Freebox da Free (França) na rede deste computador. A box pede uma única vez, no painel frontal, que aceite o PhoneBox. O acesso concedido fica neste computador e nunca chega ao telemóvel; para o retirar, remova o PhoneBox em Freebox OS › Gestion des accès › Applications. A box só é consultada enquanto uma página ativada mostra o widget. Consulte docs/FREEBOX.md.",
+      "s.freebox.hint": "Só leitura, para uma Freebox da Free (França) na rede deste computador. A box pede uma única vez, no painel frontal, que aceite o NikoDeck. O acesso concedido fica neste computador e nunca chega ao telemóvel; para o retirar, remova o NikoDeck em Freebox OS › Gestion des accès › Applications. A box só é consultada enquanto uma página ativada mostra o widget. Consulte docs/FREEBOX.md.",
       "s.freebox.connect": "Ligar a Freebox",
       "s.freebox.accept": "Aceite o pedido na própria Freebox",
       "s.freebox.denied": "O pedido foi recusado na Freebox",
@@ -367,7 +367,7 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     "strings": {
       "s.isp.title": "Roteador de internet",
       "s.freebox.enable": "Ler uma Freebox",
-      "s.freebox.hint": "Somente leitura, para uma Freebox da Free (França) na rede deste computador. A box pede uma única vez, no painel frontal, que você aceite o PhoneBox. O acesso concedido fica neste computador e nunca chega ao celular; para retirá-lo, remova o PhoneBox em Freebox OS › Gestion des accès › Applications. A box só é consultada enquanto uma página ativada mostra o widget. Veja docs/FREEBOX.md.",
+      "s.freebox.hint": "Somente leitura, para uma Freebox da Free (França) na rede deste computador. A box pede uma única vez, no painel frontal, que você aceite o NikoDeck. O acesso concedido fica neste computador e nunca chega ao celular; para retirá-lo, remova o NikoDeck em Freebox OS › Gestion des accès › Applications. A box só é consultada enquanto uma página ativada mostra o widget. Veja docs/FREEBOX.md.",
       "s.freebox.connect": "Conectar a Freebox",
       "s.freebox.accept": "Aceite o pedido na própria Freebox",
       "s.freebox.denied": "O pedido foi recusado na Freebox",
@@ -421,7 +421,7 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     "strings": {
       "s.isp.title": "Router de internet",
       "s.freebox.enable": "Citește un Freebox",
-      "s.freebox.hint": "Doar citire, pentru un Freebox de la Free (Franța) din rețeaua acestui computer. Echipamentul cere o singură dată, pe panoul frontal, să accepți PhoneBox. Accesul acordat rămâne pe acest computer și nu ajunge niciodată la telefon; pentru a-l retrage, elimină PhoneBox din Freebox OS › Gestion des accès › Applications. Echipamentul este interogat doar cât timp o pagină activată afișează widgetul. Vezi docs/FREEBOX.md.",
+      "s.freebox.hint": "Doar citire, pentru un Freebox de la Free (Franța) din rețeaua acestui computer. Echipamentul cere o singură dată, pe panoul frontal, să accepți NikoDeck. Accesul acordat rămâne pe acest computer și nu ajunge niciodată la telefon; pentru a-l retrage, elimină NikoDeck din Freebox OS › Gestion des accès › Applications. Echipamentul este interogat doar cât timp o pagină activată afișează widgetul. Vezi docs/FREEBOX.md.",
       "s.freebox.connect": "Conectează Freebox",
       "s.freebox.accept": "Acceptă cererea chiar pe Freebox",
       "s.freebox.denied": "Cererea a fost refuzată pe Freebox",
@@ -475,7 +475,7 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     "strings": {
       "s.isp.title": "Internetrouter",
       "s.freebox.enable": "Een Freebox uitlezen",
-      "s.freebox.hint": "Alleen lezen, voor een Freebox van Free (Frankrijk) op het netwerk van deze computer. De box vraagt één keer, op de voorkant, om PhoneBox toe te laten. De verleende toegang blijft op deze computer en bereikt nooit de telefoon; verwijder PhoneBox in Freebox OS › Gestion des accès › Applications om die in te trekken. De box wordt alleen gevraagd zolang een ingeschakelde pagina de widget toont. Zie docs/FREEBOX.md.",
+      "s.freebox.hint": "Alleen lezen, voor een Freebox van Free (Frankrijk) op het netwerk van deze computer. De box vraagt één keer, op de voorkant, om NikoDeck toe te laten. De verleende toegang blijft op deze computer en bereikt nooit de telefoon; verwijder NikoDeck in Freebox OS › Gestion des accès › Applications om die in te trekken. De box wordt alleen gevraagd zolang een ingeschakelde pagina de widget toont. Zie docs/FREEBOX.md.",
       "s.freebox.connect": "De Freebox verbinden",
       "s.freebox.accept": "Accepteer het verzoek op de Freebox zelf",
       "s.freebox.denied": "Het verzoek is geweigerd op de Freebox",
@@ -529,7 +529,7 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     "strings": {
       "s.isp.title": "Router internetowy",
       "s.freebox.enable": "Odczytuj Freeboxa",
-      "s.freebox.hint": "Tylko do odczytu, dla Freeboxa od Free (Francja) w sieci tego komputera. Urządzenie raz prosi na przednim panelu o zaakceptowanie PhoneBox. Przyznany dostęp zostaje na tym komputerze i nigdy nie trafia do telefonu; aby go cofnąć, usuń PhoneBox w Freebox OS › Gestion des accès › Applications. Urządzenie jest odpytywane tylko wtedy, gdy włączona strona pokazuje widżet. Zobacz docs/FREEBOX.md.",
+      "s.freebox.hint": "Tylko do odczytu, dla Freeboxa od Free (Francja) w sieci tego komputera. Urządzenie raz prosi na przednim panelu o zaakceptowanie NikoDeck. Przyznany dostęp zostaje na tym komputerze i nigdy nie trafia do telefonu; aby go cofnąć, usuń NikoDeck w Freebox OS › Gestion des accès › Applications. Urządzenie jest odpytywane tylko wtedy, gdy włączona strona pokazuje widżet. Zobacz docs/FREEBOX.md.",
       "s.freebox.connect": "Połącz Freeboxa",
       "s.freebox.accept": "Zaakceptuj prośbę na samym Freeboxie",
       "s.freebox.denied": "Prośba została odrzucona na Freeboxie",
@@ -583,7 +583,7 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     "strings": {
       "s.isp.title": "Интернет-роутер",
       "s.freebox.enable": "Читать Freebox",
-      "s.freebox.hint": "Только чтение, для Freebox от Free (Франция) в сети этого компьютера. Устройство один раз просит на передней панели разрешить PhoneBox. Выданный доступ остаётся на этом компьютере и никогда не попадает на телефон; чтобы отозвать его, удалите PhoneBox в Freebox OS › Gestion des accès › Applications. Устройство опрашивается, только пока включённая страница показывает виджет. См. docs/FREEBOX.md.",
+      "s.freebox.hint": "Только чтение, для Freebox от Free (Франция) в сети этого компьютера. Устройство один раз просит на передней панели разрешить NikoDeck. Выданный доступ остаётся на этом компьютере и никогда не попадает на телефон; чтобы отозвать его, удалите NikoDeck в Freebox OS › Gestion des accès › Applications. Устройство опрашивается, только пока включённая страница показывает виджет. См. docs/FREEBOX.md.",
       "s.freebox.connect": "Подключить Freebox",
       "s.freebox.accept": "Подтвердите запрос на самом Freebox",
       "s.freebox.denied": "Запрос отклонён на Freebox",
@@ -637,7 +637,7 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     "strings": {
       "s.isp.title": "Δρομολογητής Internet",
       "s.freebox.enable": "Ανάγνωση ενός Freebox",
-      "s.freebox.hint": "Μόνο ανάγνωση, για Freebox της Free (Γαλλία) στο δίκτυο αυτού του υπολογιστή. Η συσκευή ζητά μία φορά, στην πρόσοψή της, να αποδεχτείτε το PhoneBox. Η πρόσβαση που δίνει μένει σε αυτόν τον υπολογιστή και δεν φτάνει ποτέ στο τηλέφωνο· για να την ανακαλέσετε, αφαιρέστε το PhoneBox στο Freebox OS › Gestion des accès › Applications. Η συσκευή ερωτάται μόνο όσο μια ενεργή σελίδα δείχνει το widget. Δείτε docs/FREEBOX.md.",
+      "s.freebox.hint": "Μόνο ανάγνωση, για Freebox της Free (Γαλλία) στο δίκτυο αυτού του υπολογιστή. Η συσκευή ζητά μία φορά, στην πρόσοψή της, να αποδεχτείτε το NikoDeck. Η πρόσβαση που δίνει μένει σε αυτόν τον υπολογιστή και δεν φτάνει ποτέ στο τηλέφωνο· για να την ανακαλέσετε, αφαιρέστε το NikoDeck στο Freebox OS › Gestion des accès › Applications. Η συσκευή ερωτάται μόνο όσο μια ενεργή σελίδα δείχνει το widget. Δείτε docs/FREEBOX.md.",
       "s.freebox.connect": "Σύνδεση του Freebox",
       "s.freebox.accept": "Αποδεχτείτε το αίτημα στο ίδιο το Freebox",
       "s.freebox.denied": "Το αίτημα απορρίφθηκε στο Freebox",
@@ -691,7 +691,7 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     "strings": {
       "s.isp.title": "Bộ định tuyến Internet",
       "s.freebox.enable": "Đọc một Freebox",
-      "s.freebox.hint": "Chỉ đọc, dành cho Freebox của Free (Pháp) trong mạng của máy tính này. Thiết bị chỉ hỏi một lần, ngay trên mặt trước, để bạn chấp nhận PhoneBox. Quyền truy cập được cấp nằm lại trên máy tính này và không bao giờ đến điện thoại; để thu hồi, hãy xóa PhoneBox trong Freebox OS › Gestion des accès › Applications. Thiết bị chỉ được hỏi khi một trang đang bật hiển thị widget. Xem docs/FREEBOX.md.",
+      "s.freebox.hint": "Chỉ đọc, dành cho Freebox của Free (Pháp) trong mạng của máy tính này. Thiết bị chỉ hỏi một lần, ngay trên mặt trước, để bạn chấp nhận NikoDeck. Quyền truy cập được cấp nằm lại trên máy tính này và không bao giờ đến điện thoại; để thu hồi, hãy xóa NikoDeck trong Freebox OS › Gestion des accès › Applications. Thiết bị chỉ được hỏi khi một trang đang bật hiển thị widget. Xem docs/FREEBOX.md.",
       "s.freebox.connect": "Kết nối Freebox",
       "s.freebox.accept": "Chấp nhận yêu cầu ngay trên Freebox",
       "s.freebox.denied": "Yêu cầu đã bị từ chối trên Freebox",
@@ -745,7 +745,7 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     "strings": {
       "s.isp.title": "宽带路由器",
       "s.freebox.enable": "读取 Freebox",
-      "s.freebox.hint": "只读，适用于此电脑所在网络中 Free（法国）的 Freebox。设备只会在其正面询问一次是否接受 PhoneBox。授予的访问权限留在此电脑上，绝不会传到手机；要撤销，请在 Freebox OS › Gestion des accès › Applications 中移除 PhoneBox。只有已启用的页面显示该小组件时才会查询设备。参见 docs/FREEBOX.md。",
+      "s.freebox.hint": "只读，适用于此电脑所在网络中 Free（法国）的 Freebox。设备只会在其正面询问一次是否接受 NikoDeck。授予的访问权限留在此电脑上，绝不会传到手机；要撤销，请在 Freebox OS › Gestion des accès › Applications 中移除 NikoDeck。只有已启用的页面显示该小组件时才会查询设备。参见 docs/FREEBOX.md。",
       "s.freebox.connect": "连接 Freebox",
       "s.freebox.accept": "请在 Freebox 上接受请求",
       "s.freebox.denied": "请求在 Freebox 上被拒绝",
@@ -799,7 +799,7 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     "strings": {
       "s.isp.title": "インターネットルーター",
       "s.freebox.enable": "Freebox を読み取る",
-      "s.freebox.hint": "読み取り専用です。このコンピューターのネットワークにある Free（フランス）の Freebox が対象です。本体の前面で一度だけ PhoneBox の許可を求められます。許可されたアクセスはこのコンピューターに保存され、スマートフォンには送られません。取り消すには Freebox OS › Gestion des accès › Applications で PhoneBox を削除してください。有効なページがウィジェットを表示している間だけ問い合わせます。docs/FREEBOX.md を参照してください。",
+      "s.freebox.hint": "読み取り専用です。このコンピューターのネットワークにある Free（フランス）の Freebox が対象です。本体の前面で一度だけ NikoDeck の許可を求められます。許可されたアクセスはこのコンピューターに保存され、スマートフォンには送られません。取り消すには Freebox OS › Gestion des accès › Applications で NikoDeck を削除してください。有効なページがウィジェットを表示している間だけ問い合わせます。docs/FREEBOX.md を参照してください。",
       "s.freebox.connect": "Freebox を接続",
       "s.freebox.accept": "Freebox 本体でリクエストを許可してください",
       "s.freebox.denied": "Freebox でリクエストが拒否されました",
@@ -853,7 +853,7 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     "strings": {
       "s.isp.title": "인터넷 공유기",
       "s.freebox.enable": "Freebox 읽기",
-      "s.freebox.hint": "읽기 전용이며, 이 컴퓨터의 네트워크에 있는 Free(프랑스)의 Freebox용입니다. 기기 전면에서 PhoneBox를 수락할지 한 번만 묻습니다. 부여된 접근 권한은 이 컴퓨터에만 남고 핸드폰으로는 전달되지 않습니다. 철회하려면 Freebox OS › Gestion des accès › Applications에서 PhoneBox를 제거하세요. 활성화된 페이지가 위젯을 표시하는 동안에만 기기에 요청합니다. docs/FREEBOX.md를 참조하세요.",
+      "s.freebox.hint": "읽기 전용이며, 이 컴퓨터의 네트워크에 있는 Free(프랑스)의 Freebox용입니다. 기기 전면에서 NikoDeck를 수락할지 한 번만 묻습니다. 부여된 접근 권한은 이 컴퓨터에만 남고 핸드폰으로는 전달되지 않습니다. 철회하려면 Freebox OS › Gestion des accès › Applications에서 NikoDeck를 제거하세요. 활성화된 페이지가 위젯을 표시하는 동안에만 기기에 요청합니다. docs/FREEBOX.md를 참조하세요.",
       "s.freebox.connect": "Freebox 연결",
       "s.freebox.accept": "Freebox에서 직접 요청을 수락하세요",
       "s.freebox.denied": "Freebox에서 요청이 거부되었습니다",
@@ -907,7 +907,7 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     "strings": {
       "s.isp.title": "Router internet",
       "s.freebox.enable": "Baca Freebox",
-      "s.freebox.hint": "Hanya baca, untuk Freebox dari Free (Prancis) di jaringan komputer ini. Perangkat meminta sekali saja, di panel depannya, agar Anda menerima PhoneBox. Akses yang diberikan tetap di komputer ini dan tidak pernah sampai ke ponsel; untuk mencabutnya, hapus PhoneBox di Freebox OS › Gestion des accès › Applications. Perangkat hanya ditanya selama halaman aktif menampilkan widget. Lihat docs/FREEBOX.md.",
+      "s.freebox.hint": "Hanya baca, untuk Freebox dari Free (Prancis) di jaringan komputer ini. Perangkat meminta sekali saja, di panel depannya, agar Anda menerima NikoDeck. Akses yang diberikan tetap di komputer ini dan tidak pernah sampai ke ponsel; untuk mencabutnya, hapus NikoDeck di Freebox OS › Gestion des accès › Applications. Perangkat hanya ditanya selama halaman aktif menampilkan widget. Lihat docs/FREEBOX.md.",
       "s.freebox.connect": "Hubungkan Freebox",
       "s.freebox.accept": "Terima permintaan di Freebox itu sendiri",
       "s.freebox.denied": "Permintaan ditolak di Freebox",
@@ -961,7 +961,7 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     "strings": {
       "s.isp.title": "เราเตอร์อินเทอร์เน็ต",
       "s.freebox.enable": "อ่าน Freebox",
-      "s.freebox.hint": "อ่านอย่างเดียว สำหรับ Freebox ของ Free (ฝรั่งเศส) ในเครือข่ายของคอมพิวเตอร์เครื่องนี้ อุปกรณ์จะถามเพียงครั้งเดียวที่แผงด้านหน้าให้ยอมรับ PhoneBox สิทธิ์ที่ได้รับจะอยู่ในคอมพิวเตอร์เครื่องนี้และไม่ถูกส่งไปยังโทรศัพท์ หากต้องการถอนสิทธิ์ ให้ลบ PhoneBox ใน Freebox OS › Gestion des accès › Applications ระบบจะสอบถามอุปกรณ์เฉพาะเมื่อหน้าที่เปิดใช้งานแสดงวิดเจ็ต ดู docs/FREEBOX.md",
+      "s.freebox.hint": "อ่านอย่างเดียว สำหรับ Freebox ของ Free (ฝรั่งเศส) ในเครือข่ายของคอมพิวเตอร์เครื่องนี้ อุปกรณ์จะถามเพียงครั้งเดียวที่แผงด้านหน้าให้ยอมรับ NikoDeck สิทธิ์ที่ได้รับจะอยู่ในคอมพิวเตอร์เครื่องนี้และไม่ถูกส่งไปยังโทรศัพท์ หากต้องการถอนสิทธิ์ ให้ลบ NikoDeck ใน Freebox OS › Gestion des accès › Applications ระบบจะสอบถามอุปกรณ์เฉพาะเมื่อหน้าที่เปิดใช้งานแสดงวิดเจ็ต ดู docs/FREEBOX.md",
       "s.freebox.connect": "เชื่อมต่อ Freebox",
       "s.freebox.accept": "ยอมรับคำขอที่ตัว Freebox",
       "s.freebox.denied": "คำขอถูกปฏิเสธที่ Freebox",
@@ -1015,7 +1015,7 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     "strings": {
       "s.isp.title": "Інтернет-роутер",
       "s.freebox.enable": "Читати Freebox",
-      "s.freebox.hint": "Лише читання, для Freebox від Free (Франція) у мережі цього комп'ютера. Пристрій один раз просить на передній панелі дозволити PhoneBox. Наданий доступ залишається на цьому комп'ютері й ніколи не потрапляє на телефон; щоб відкликати його, видаліть PhoneBox у Freebox OS › Gestion des accès › Applications. Пристрій опитується, лише поки ввімкнена сторінка показує віджет. Див. docs/FREEBOX.md.",
+      "s.freebox.hint": "Лише читання, для Freebox від Free (Франція) у мережі цього комп'ютера. Пристрій один раз просить на передній панелі дозволити NikoDeck. Наданий доступ залишається на цьому комп'ютері й ніколи не потрапляє на телефон; щоб відкликати його, видаліть NikoDeck у Freebox OS › Gestion des accès › Applications. Пристрій опитується, лише поки ввімкнена сторінка показує віджет. Див. docs/FREEBOX.md.",
       "s.freebox.connect": "Підключити Freebox",
       "s.freebox.accept": "Підтвердьте запит на самому Freebox",
       "s.freebox.denied": "Запит відхилено на Freebox",
@@ -1069,7 +1069,7 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     "strings": {
       "s.isp.title": "इंटरनेट राउटर",
       "s.freebox.enable": "Freebox पढ़ें",
-      "s.freebox.hint": "केवल पढ़ने के लिए, इस कंप्यूटर के नेटवर्क पर Free (फ़्रांस) के Freebox के लिए। बॉक्स अपने सामने के पैनल पर एक बार PhoneBox को स्वीकार करने के लिए पूछता है। दी गई पहुँच इसी कंप्यूटर पर रहती है और फ़ोन तक कभी नहीं जाती; इसे वापस लेने के लिए Freebox OS › Gestion des accès › Applications में PhoneBox हटाएँ। बॉक्स से केवल तब पूछा जाता है जब कोई चालू पेज विजेट दिखाता है। docs/FREEBOX.md देखें।",
+      "s.freebox.hint": "केवल पढ़ने के लिए, इस कंप्यूटर के नेटवर्क पर Free (फ़्रांस) के Freebox के लिए। बॉक्स अपने सामने के पैनल पर एक बार NikoDeck को स्वीकार करने के लिए पूछता है। दी गई पहुँच इसी कंप्यूटर पर रहती है और फ़ोन तक कभी नहीं जाती; इसे वापस लेने के लिए Freebox OS › Gestion des accès › Applications में NikoDeck हटाएँ। बॉक्स से केवल तब पूछा जाता है जब कोई चालू पेज विजेट दिखाता है। docs/FREEBOX.md देखें।",
       "s.freebox.connect": "Freebox कनेक्ट करें",
       "s.freebox.accept": "Freebox पर ही अनुरोध स्वीकार करें",
       "s.freebox.denied": "Freebox पर अनुरोध अस्वीकार किया गया",
@@ -1123,7 +1123,7 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     "strings": {
       "s.isp.title": "Internetový router",
       "s.freebox.enable": "Číst Freebox",
-      "s.freebox.hint": "Jen pro čtení, pro Freebox od Free (Francie) v síti tohoto počítače. Zařízení se jednou na předním panelu zeptá, zda PhoneBox přijmout. Udělený přístup zůstává v tomto počítači a nikdy se nedostane do telefonu; chcete-li ho odvolat, odeberte PhoneBox ve Freebox OS › Gestion des accès › Applications. Zařízení se dotazuje, jen dokud zapnutá stránka zobrazuje widget. Viz docs/FREEBOX.md.",
+      "s.freebox.hint": "Jen pro čtení, pro Freebox od Free (Francie) v síti tohoto počítače. Zařízení se jednou na předním panelu zeptá, zda NikoDeck přijmout. Udělený přístup zůstává v tomto počítači a nikdy se nedostane do telefonu; chcete-li ho odvolat, odeberte NikoDeck ve Freebox OS › Gestion des accès › Applications. Zařízení se dotazuje, jen dokud zapnutá stránka zobrazuje widget. Viz docs/FREEBOX.md.",
       "s.freebox.connect": "Připojit Freebox",
       "s.freebox.accept": "Přijměte žádost přímo na Freeboxu",
       "s.freebox.denied": "Žádost byla na Freeboxu odmítnuta",
@@ -1177,7 +1177,7 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     "strings": {
       "s.isp.title": "جهاز توجيه الإنترنت",
       "s.freebox.enable": "قراءة جهاز Freebox",
-      "s.freebox.hint": "للقراءة فقط، لجهاز Freebox من Free (فرنسا) على شبكة هذا الكمبيوتر. يطلب الجهاز مرة واحدة على واجهته الأمامية قبول PhoneBox. يبقى الإذن الممنوح على هذا الكمبيوتر ولا يصل إلى الهاتف أبدًا؛ لسحبه أزل PhoneBox من Freebox OS › Gestion des accès › Applications. لا يُسأل الجهاز إلا أثناء عرض الأداة في صفحة مفعّلة. راجع docs/FREEBOX.md.",
+      "s.freebox.hint": "للقراءة فقط، لجهاز Freebox من Free (فرنسا) على شبكة هذا الكمبيوتر. يطلب الجهاز مرة واحدة على واجهته الأمامية قبول NikoDeck. يبقى الإذن الممنوح على هذا الكمبيوتر ولا يصل إلى الهاتف أبدًا؛ لسحبه أزل NikoDeck من Freebox OS › Gestion des accès › Applications. لا يُسأل الجهاز إلا أثناء عرض الأداة في صفحة مفعّلة. راجع docs/FREEBOX.md.",
       "s.freebox.connect": "توصيل Freebox",
       "s.freebox.accept": "اقبل الطلب على جهاز Freebox نفسه",
       "s.freebox.denied": "رُفض الطلب على Freebox",
@@ -1231,7 +1231,7 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     "strings": {
       "s.isp.title": "寬頻路由器",
       "s.freebox.enable": "讀取 Freebox",
-      "s.freebox.hint": "唯讀，適用於此電腦所在網路中 Free（法國）的 Freebox。裝置只會在其正面詢問一次是否接受 PhoneBox。授予的存取權限留在此電腦上，絕不會傳到手機；若要撤銷，請在 Freebox OS › Gestion des accès › Applications 中移除 PhoneBox。只有已啟用的頁面顯示該小工具時才會查詢裝置。請參閱 docs/FREEBOX.md。",
+      "s.freebox.hint": "唯讀，適用於此電腦所在網路中 Free（法國）的 Freebox。裝置只會在其正面詢問一次是否接受 NikoDeck。授予的存取權限留在此電腦上，絕不會傳到手機；若要撤銷，請在 Freebox OS › Gestion des accès › Applications 中移除 NikoDeck。只有已啟用的頁面顯示該小工具時才會查詢裝置。請參閱 docs/FREEBOX.md。",
       "s.freebox.connect": "連接 Freebox",
       "s.freebox.accept": "請在 Freebox 上接受要求",
       "s.freebox.denied": "要求在 Freebox 上遭到拒絕",
@@ -1285,7 +1285,7 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
     "strings": {
       "s.isp.title": "مودم اینترنت",
       "s.freebox.enable": "خواندن یک Freebox",
-      "s.freebox.hint": "فقط خواندنی، برای Freebox شرکت Free (فرانسه) در شبکهٔ این رایانه. دستگاه فقط یک بار روی پنل جلویی خود می‌پرسد که PhoneBox را بپذیرید. دسترسی داده‌شده روی همین رایانه می‌ماند و هرگز به تلفن نمی‌رسد؛ برای پس گرفتن آن، PhoneBox را در Freebox OS › Gestion des accès › Applications حذف کنید. از دستگاه فقط هنگامی پرسیده می‌شود که صفحه‌ای فعال ابزارک را نشان دهد. docs/FREEBOX.md را ببینید.",
+      "s.freebox.hint": "فقط خواندنی، برای Freebox شرکت Free (فرانسه) در شبکهٔ این رایانه. دستگاه فقط یک بار روی پنل جلویی خود می‌پرسد که NikoDeck را بپذیرید. دسترسی داده‌شده روی همین رایانه می‌ماند و هرگز به تلفن نمی‌رسد؛ برای پس گرفتن آن، NikoDeck را در Freebox OS › Gestion des accès › Applications حذف کنید. از دستگاه فقط هنگامی پرسیده می‌شود که صفحه‌ای فعال ابزارک را نشان دهد. docs/FREEBOX.md را ببینید.",
       "s.freebox.connect": "اتصال Freebox",
       "s.freebox.accept": "درخواست را روی خود Freebox بپذیرید",
       "s.freebox.denied": "درخواست روی Freebox رد شد",

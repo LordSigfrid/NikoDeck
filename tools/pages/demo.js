@@ -1,4 +1,4 @@
-// PhoneBox web demo: answers the panel's and the settings page's API calls in the browser with made-up data,
+// NikoDeck web demo: answers the panel's and the settings page's API calls in the browser with made-up data,
 // so both run on a static site (GitHub Pages) without a phone or an agent. Load it before app.js / the settings script.
 // The panel and the settings page talk through a BroadcastChannel: layout changes and test notifications show up live.
 (() => {
@@ -75,7 +75,7 @@
         artTint: true, autoBrightness: false, nightWhenDark: false, nightWhenUnreachable: false, unreachableNightDelayMin: 5, proximityWake: true, pin: false, homeScreen: false, keepAwake: true, openOnConnect: true, followComputerLock: false,
         homePage: null, switchCountdownSec: 3, touchGraceSec: 20, minDwellSec: 15, holdMaxMin: 30 },
       lan: { enabled: true, port: 8766, token: 'demo', webhookToken: 'demo-webhook-key' },
-      updates: { auto: true, repo: 'ersinkoc/phonebox' },
+      updates: { auto: true, repo: 'LordSigfrid/NikoDeck' },
       claude: { phoneApprovals: true, timeoutSec: 90, onlyWhenAway: false },
       antigravity: { sessions: false, shareSessionTitles: false },
        hermes: { sessions: false, shareSessionTitles: false, office: true, shareTaskTitles: true },
@@ -979,7 +979,7 @@
     else if (kind === 'mics-on') {
       // ControlDeck.MicsOn: only the microphones panic or "Mics off" closed
       const mics = deckDevices().filter((d) => d.direction === 'input' && deckReopen.has(d.id));
-      if (!mics.length || basicDeckAudio()) return { ok: false, error: 'No microphone muted by PhoneBox to unmute', mics: 'none' };
+      if (!mics.length || basicDeckAudio()) return { ok: false, error: 'No microphone muted by NikoDeck to unmute', mics: 'none' };
       mics.forEach((d) => { d.muted = false; deckReopen.delete(d.id); });
       return { ok: true, mics: 'unmuted' };
     }
@@ -1427,7 +1427,7 @@
         if (i >= 8) return { repo, stars: null, today: null, week: null, weekDays: null, error: 'tooMany', updated: null };
         if (/missing/i.test(repo)) return { repo, stars: null, today: null, week: null, weekDays: null, error: 'notFound', updated: now() - 60000 };
         const h = hash(repo.toLowerCase()), fresh = /new/i.test(repo);
-        const stars = repo.toLowerCase() === 'ersinkoc/phonebox' ? 10234 : 50 + h % 40000;
+        const stars = repo.toLowerCase() === 'LordSigfrid/NikoDeck' ? 10234 : 50 + h % 40000;
         return { repo, stars, today: fresh ? null : 3 + h % 60, week: fresh ? null : 20 + h % 400, weekDays: fresh ? null : 7, error: null, updated: now() - 120000 };
       }) });
     }
@@ -1644,11 +1644,11 @@
       if (!g.enabled) return json({ enabled: false, snapshot: null }); // the agent answers like this when Gitea is off
       const pr = (repo, number, title, author, ci) => ({ repo, number, title, author, draft: number === 4, ci: ci || null, updated: now() - 3_600_000 * number });
       return json({ enabled: true, snapshot: { user: 'vadim', notifications: 3, updatedAt: now() - 60_000, error: null,
-        reviewRequests: [pr('ersinkoc/phonebox', 1514, 'Stabilize the audio meter browser fixture', 'someone', null),
-          pr('ersinkoc/phonebox', 1523, 'Add the Gitea widget', 'contributor', null)],
+        reviewRequests: [pr('LordSigfrid/NikoDeck', 1514, 'Stabilize the audio meter browser fixture', 'someone', null),
+          pr('LordSigfrid/NikoDeck', 1523, 'Add the Gitea widget', 'contributor', null)],
         myPrs: [pr('GooDAnDReaDY/phonebox', 1, 'Gitea: read the pull requests of your own server', 'vadim', 'SUCCESS'),
           pr('GooDAnDReaDY/phonebox', 2, 'Document the Gitea access token', 'vadim', 'PENDING')],
-        notificationItems: [{ repo: 'ersinkoc/phonebox', title: 'Issue #42: the demo server is slow', type: 'Issue', updated: now() - 1_800_000 },
+        notificationItems: [{ repo: 'LordSigfrid/NikoDeck', title: 'Issue #42: the demo server is slow', type: 'Issue', updated: now() - 1_800_000 },
           { repo: 'GooDAnDReaDY/phonebox', title: 'Release v0.11.1 is out', type: 'Release', updated: now() - 7_200_000 }] } });
     }
     // Mail: made-up unread counts for the accounts in the config (never a server or a user name)
@@ -2203,7 +2203,7 @@
       // runs the rule's action once, like the agent's Test button
       const r = parse(body) || {};
       if (r.then === 'goto' && r.page) emit('goto', { page: r.page, rule: r.id || 'test', name: r.name || null, priority: r.priority ?? 5, countdown: r.countdownSec ?? null, hold: false });
-      else if (r.then === 'notify') emit('notify', { title: r.name || 'PhoneBox', text: (r.text || 'test').replace('{detail}', 'test'), level: r.level || 'info', sound: r.sound === true ? true : null });
+      else if (r.then === 'notify') emit('notify', { title: r.name || 'NikoDeck', text: (r.text || 'test').replace('{detail}', 'test'), level: r.level || 'info', sound: r.sound === true ? true : null });
       else if (r.then === 'push' && r.key) {
         const value = r.pushValue ?? true;
         setPush(r.key, value);
@@ -2303,18 +2303,18 @@
         [0, 22].flatMap((x) => [0, 22].filter((y) => !(x === 22 && y === 22)).map((y) => `<rect x="${x}" y="${y}" width="7" height="7" fill="#000"/><rect x="${x + 1}" y="${y + 1}" width="5" height="5" fill="#fff"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3" fill="#000"/>`)).join('')
       }<text x="14.5" y="16" font-size="3" text-anchor="middle" font-family="sans-serif">${label}</text></svg>`;
       return json({ enabled: true, pc: 'DEMO-PC', hosts: ['192.168.1.20', '100.101.102.103'], port: 8766, expiresAt: now() + 300e3, claims: 0, attempt: 1, check: 'DE40 0001',
-        link: 'https://ersinkoc.github.io/phonebox/pair/#v=1&pc=DEMO-PC&fp=demo&port=8766&h=192.168.1.20&c=demo',
-        qr: box('demo pairing'), app: 'https://github.com/ersinkoc/phonebox/releases/latest', appQr: box('demo app') });
+        link: 'https://lordsigfrid.github.io/NikoDeck/pair/#v=1&pc=DEMO-PC&fp=demo&port=8766&h=192.168.1.20&c=demo',
+        qr: box('demo pairing'), app: 'https://github.com/LordSigfrid/NikoDeck/releases/latest', appQr: box('demo app') });
     }
     if (path === '/api/pair/status') return json({ claims: 0 });
     if (path === '/api/pair/cancel' && method === 'POST') return json({});
     if (path === '/api/lan') return json({ configured: true, active: true, port: 8766, restartNeeded: false, hosts: ['192.168.1.20', '100.101.102.103'], fingerprint: 'demo' });
-    if (path === '/api/update') return json({ status: { agentVersion: VERSION, appVersion: VERSION, latest: VERSION, releaseUrl: 'https://github.com/ersinkoc/phonebox/releases/latest', agentUpdate: false, appUpdate: false,
+    if (path === '/api/update') return json({ status: { agentVersion: VERSION, appVersion: VERSION, latest: VERSION, releaseUrl: 'https://github.com/LordSigfrid/NikoDeck/releases/latest', agentUpdate: false, appUpdate: false,
       lastCheck: now() - 3600e3, state: 'idle', error: null }, auto: (await config()).updates?.auto !== false, installed: true, managedBy: null });
     if (path === '/api/update/changelog') return json({ from: '0.10.6', latest: '0.10.8', releases: [
-      { version: '0.10.8', date: '2026-06-02', url: 'https://github.com/ersinkoc/phonebox/releases/tag/v0.10.8',
+      { version: '0.10.8', date: '2026-06-02', url: 'https://github.com/LordSigfrid/NikoDeck/releases/tag/v0.10.8',
         notes: '- Calendar widget: **‹ and ›** next to the month show the previous and next months.\n- Docker widget: Podman containers show again when `docker ps` finds none (report by [a user](https://github.com/ersinkoc/phonebox/issues)).' },
-      { version: '0.10.7', date: '2026-05-20', url: 'https://github.com/ersinkoc/phonebox/releases/tag/v0.10.7',
+      { version: '0.10.7', date: '2026-05-20', url: 'https://github.com/LordSigfrid/NikoDeck/releases/tag/v0.10.7',
         notes: '- Night screen: a *flashlight* option lights the phone\'s flash\n  or a white screen for a few minutes.' },
     ] });
     if (path === '/api/stocks') return json({ quotes: [
@@ -2356,7 +2356,7 @@
         if (!profiles.includes(requested)) return json({ error: 'unknown profile' }, 404);
         store.set('pb-demo-dsh-' + requested, method === 'POST');
       }
-      return json({ home: '~/.dsh', bundlePath: 'C:/Users/me/AppData/Local/PhoneBox/dsh-plugin', bundleReady: true, targets: profiles.map((profile) => ({
+      return json({ home: '~/.dsh', bundlePath: 'C:/Users/me/AppData/Local/NikoDeck/dsh-plugin', bundleReady: true, targets: profiles.map((profile) => ({
         profile, kind: profile === 'desktop' ? 'desktop' : 'cli',
         cli: profile === 'desktop' ? 'C:/Program Files/DeepSeek Harness/resources/runtime/cli/bin/dsh.cmd' : '/usr/local/bin/dsh',
         installed: store.get('pb-demo-dsh-' + profile, false),

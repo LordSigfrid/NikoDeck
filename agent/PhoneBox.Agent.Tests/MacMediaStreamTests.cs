@@ -59,22 +59,22 @@ public sealed class MacMediaStreamTests
         {
             "/usr/bin/perl",
             "/var/folders/pb/native/libPhoneBoxMedia.dylib",
-            "/app/PhoneBox/libPhoneBoxMedia.dylib",
+            "/app/NikoDeck/libPhoneBoxMedia.dylib",
         };
 
         Assert.Equal(
             "/var/folders/pb/native/libPhoneBoxMedia.dylib",
-            MacMediaStream.ResolveDylibPath("/missing:/var/folders/pb/native/:/other", "/app/PhoneBox/", files.Contains));
+            MacMediaStream.ResolveDylibPath("/missing:/var/folders/pb/native/:/other", "/app/NikoDeck/", files.Contains));
         Assert.Equal(
-            "/app/PhoneBox/libPhoneBoxMedia.dylib",
-            MacMediaStream.ResolveDylibPath("/missing", "/app/PhoneBox/", files.Contains));
+            "/app/NikoDeck/libPhoneBoxMedia.dylib",
+            MacMediaStream.ResolveDylibPath("/missing", "/app/NikoDeck/", files.Contains));
         Assert.Equal(
             "/var/folders/pb/native/libPhoneBoxMedia.dylib",
             MacMediaStream.ResolveDylibPath("", "/missing", files.Contains, () => "/var/folders/pb/native/libPhoneBoxMedia.dylib"));
         Assert.Null(MacMediaStream.ResolveDylibPath("", null, _ => true, () => "/var/folders/../libPhoneBoxMedia.dylib"));
         Assert.Null(MacMediaStream.ResolveDylibPath("relative/dir:/app/../etc:/bad\\dir", "./local", _ => true));
 
-        var start = MacMediaStream.StartInfo("/var/folders/pb/native/", "/app/PhoneBox/", files.Contains, isMacOS: true);
+        var start = MacMediaStream.StartInfo("/var/folders/pb/native/", "/app/NikoDeck/", files.Contains, isMacOS: true);
         Assert.NotNull(start);
         Assert.Equal("/usr/bin/perl", start!.FileName);
         Assert.Equal("-MDynaLoader", start.ArgumentList[0]);
@@ -86,8 +86,8 @@ public sealed class MacMediaStreamTests
         Assert.Empty(start.StandardInputEncoding!.GetPreamble());
         Assert.Empty(start.StandardOutputEncoding!.GetPreamble());
 
-        Assert.Null(MacMediaStream.StartInfo("/var/folders/pb/native/", "/app/PhoneBox/", p => p != "/usr/bin/perl", isMacOS: true));
-        Assert.Null(MacMediaStream.StartInfo("/var/folders/pb/native/", "/app/PhoneBox/", files.Contains, isMacOS: false));
+        Assert.Null(MacMediaStream.StartInfo("/var/folders/pb/native/", "/app/NikoDeck/", p => p != "/usr/bin/perl", isMacOS: true));
+        Assert.Null(MacMediaStream.StartInfo("/var/folders/pb/native/", "/app/NikoDeck/", files.Contains, isMacOS: false));
     }
 
     [Fact]

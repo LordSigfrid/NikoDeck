@@ -1,5 +1,5 @@
 'use strict';
-// PhoneBox interface translations for "Hold to activate" on Emergency mute and Mics off, camera off (#2686).
+// NikoDeck interface translations for "Hold to activate" on Emergency mute and Mics off, camera off (#2686).
 // Loads after locale-zz-night.js and uses its deep merge (check-release.py parses the literal below).
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
   "tr": {"catalog":{"Hold to activate":"Etkinleştirmek için basılı tutun"},"panel":{"Hold to activate":"Etkinleştirmek için basılı tutun"}},

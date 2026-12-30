@@ -110,7 +110,7 @@ public sealed class DshHookTests
         Assert.True(f.Approvals.Decide(approval.Id, "deny"));
         var output = JsonSerializer.Serialize(await pending);
         Assert.Contains("\"behavior\":\"deny\"", output);
-        Assert.Contains("Denied from the PhoneBox panel.", output);
+        Assert.Contains("Denied from the NikoDeck panel.", output);
     }
 
     [Fact]

@@ -30,7 +30,7 @@ public static class AntigravityHook
         if (ClaudeHook.TooLongForPhone(request))
         {
             approvals.Skipped("Antigravity", "the request is too long for the phone's card; Antigravity asks");
-            return new { decision = "force_ask", reason = "PhoneBox: this request is too long to be shown whole on the phone." };
+            return new { decision = "force_ask", reason = "NikoDeck: this request is too long to be shown whole on the phone." };
         }
         var decision = await ClaudeHook.DecideAsync(request, cfg, approvals, sessions, aborted, "Antigravity", "antigravity:", allowQuestions: false);
         return Output(decision);
@@ -49,7 +49,7 @@ public static class AntigravityHook
         "deny" => new
         {
             decision = "deny",
-            reason = "Denied from the PhoneBox panel.",
+            reason = "Denied from the NikoDeck panel.",
         },
         _ => null,
     };
@@ -148,7 +148,7 @@ public static class AntigravityHook
 
     /// <summary>
     /// Antigravity executes command hooks via sh on macOS/Linux and cmd.exe on Windows. Both exit 0 with empty stdout
-    /// when PhoneBox is closed or unreachable so Antigravity fails open without logging a hook failure.
+    /// when NikoDeck is closed or unreachable so Antigravity fails open without logging a hook failure.
     /// </summary>
     internal static string HookCommand(int port, bool windows) => windows
         ? $"curl.exe -s --noproxy 127.0.0.1 --max-time 3600 -X POST http://127.0.0.1:{port}{Endpoint} -H \"Content-Type: application/json\" --data-binary \"@-\" || exit /b 0"
@@ -191,7 +191,7 @@ public static class AntigravityHook
         Configure(install, port, timeoutSec, HooksPath, OperatingSystem.IsWindows());
 
     /// <summary>
-    /// Installs or removes the PhoneBox PreToolUse hook entry (<see cref="HookKey"/>) in ~/.gemini/config/hooks.json,
+    /// Installs or removes the NikoDeck PreToolUse hook entry (<see cref="HookKey"/>) in ~/.gemini/config/hooks.json,
     /// preserving every other hook and writing a .phonebox.bak backup first. Returns an error message, or null on success.
     /// </summary>
     internal static string? Configure(bool install, int port, int timeoutSec, string path, bool windows)
@@ -218,7 +218,7 @@ public static class AntigravityHook
             }
             else root = new JsonObject();
 
-            // Remove any existing PhoneBox hook entry (ours by key or any handler posting to our endpoint).
+            // Remove any existing NikoDeck hook entry (ours by key or any handler posting to our endpoint).
             root.Remove(HookKey);
             foreach (var key in root.Select(kv => kv.Key).ToList())
             {

@@ -81,7 +81,7 @@ public sealed class BasaltMonitor(ConfigStore config, ILogger<BasaltMonitor> log
         var owner = handler is null ? new SocketsHttpHandler { AllowAutoRedirect = false } : null;
         var http = new HttpClient(handler ?? owner!) { Timeout = MaxRestCall };
         http.MaxResponseContentBufferSize = MaxBodyBytes;
-        http.DefaultRequestHeaders.UserAgent.ParseAdd("PhoneBox/" + AppPaths.Version);
+        http.DefaultRequestHeaders.UserAgent.ParseAdd("NikoDeck/" + AppPaths.Version);
         return http;
     }
 

@@ -58,7 +58,7 @@ public sealed record AgentEndpoint(int Port = AgentEndpoint.DefaultPort, bool Fr
     /// <paramref name="ours"/> (the one the agent runs on, the one already saved, and its Wi-Fi and USB listeners': USB
     /// takes another one at the restart, and a Wi-Fi port the save keeps is refused by the caller), must be one the agent
     /// can open at its restart: one another program holds, or the system reserves, is refused while the page can still
-    /// say so. Afterwards it could not: the page has no way to tell another program on that port from PhoneBox (other
+    /// say so. Afterwards it could not: the page has no way to tell another program on that port from NikoDeck (other
     /// ports get only page loads from it, see BrowserGuard), and the agent stops with the message of #710.
     /// </summary>
     internal static string? SaveError(string json, IReadOnlyCollection<int> ours, Func<int, string?> problem, Func<int, string?> program)

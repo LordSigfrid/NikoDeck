@@ -444,7 +444,7 @@ public class PluginStoreTests
 
     public static TheoryData<string> Refusals => new()
     {
-        "id=weather-station&v={rev}&lang=xx",          // a language PhoneBox does not have
+        "id=weather-station&v={rev}&lang=xx",          // a language NikoDeck does not have
         "id=weather-station&v=0123456789abcdef",       // another revision
         "id=weather-station&v={REV}",                  // upper case
         "id=weather-station",                          // no revision

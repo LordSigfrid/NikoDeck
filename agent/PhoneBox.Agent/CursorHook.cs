@@ -47,8 +47,8 @@ public static class CursorHook
         "deny" => new
         {
             permission = "deny",
-            user_message = "Denied from the PhoneBox panel.",
-            agent_message = "The user denied this from the PhoneBox panel on their phone.",
+            user_message = "Denied from the NikoDeck panel.",
+            agent_message = "The user denied this from the NikoDeck panel on their phone.",
         },
         _ => null,
     };
@@ -114,7 +114,7 @@ public static class CursorHook
     /// beforeShellExecution and beforeMCPExecution "invalid JSON or a response that doesn't match the hook's schema
     /// blocks the action", while "no output" is a hook failure, which fails open by default ("hook failures (crash,
     /// timeout, non-zero exit code, no output) block the action instead of allowing it through" only with failClosed,
-    /// which PhoneBox never sets). The schema's permission values are allow, deny and ask, none of which means "no
+    /// which NikoDeck never sets). The schema's permission values are allow, deny and ask, none of which means "no
     /// opinion" (ask would prompt even for a command Cursor runs by itself), so when there is no decision (the agent
     /// answers with an empty body, or cannot be reached) the hook prints nothing and Cursor goes on as it would without
     /// it. Hence the progress stream (which Windows PowerShell writes out as CLIXML when its output is redirected) is
@@ -149,7 +149,7 @@ public static class CursorHook
 
     internal static object Status(bool wsl, string native, Func<IReadOnlyList<WslHomes.Entry>> running, string installsPath)
     {
-        // "installed" = any PhoneBox entry is there, also a partial one (one event kept by hand): it still asks the
+        // "installed" = any NikoDeck entry is there, also a partial one (one event kept by hand): it still asks the
         // phone, so the page must offer to remove it. A running distro's file is listed only if it has one.
         var remembered = Remembered(installsPath);
         var (inWsl, stopped) = WslHookInstalls.Targets(wsl, running, remembered, ".cursor", "hooks.json");
@@ -205,13 +205,13 @@ public static class CursorHook
         return error;
     }
 
-    /// <summary>Both events carry the PhoneBox hook.</summary>
+    /// <summary>Both events carry the NikoDeck hook.</summary>
     internal static bool Installed(string path) => Count(path) == Events.Length;
 
-    /// <summary>At least one event carries the PhoneBox hook.</summary>
+    /// <summary>At least one event carries the NikoDeck hook.</summary>
     internal static bool HasAny(string path) => Count(path) > 0;
 
-    // how many of the events carry the PhoneBox hook
+    // how many of the events carry the NikoDeck hook
     private static int Count(string path)
     {
         try
@@ -226,14 +226,14 @@ public static class CursorHook
     }
 
     /// <summary>
-    /// A PhoneBox hook: a command posting to 127.0.0.1:&lt;any port&gt;<see cref="Endpoint"/>, as for Claude Code's
+    /// A NikoDeck hook: a command posting to 127.0.0.1:&lt;any port&gt;<see cref="Endpoint"/>, as for Claude Code's
     /// (<see cref="ClaudeHook.IsOurs"/>). The endpoint, not the command text, identifies it, so a hook written by an
     /// earlier release with another command is still found (no second hook on reinstall, and Remove takes it off).
     /// </summary>
     internal static bool IsOurs(JsonNode? hook) => ClaudeHook.IsOurs(hook, Endpoint);
 
     /// <summary>
-    /// Adds (or, with install = false, removes) the PhoneBox hooks, keeping everything else and a backup. With
+    /// Adds (or, with install = false, removes) the NikoDeck hooks, keeping everything else and a backup. With
     /// <paramref name="reachable"/> (a distro's home), a missing file counts as nothing to remove only while that folder
     /// can be read: a share that stopped answering could still hold the hook.
     /// </summary>
@@ -259,7 +259,7 @@ public static class CursorHook
                 {
                     root = JsonNode.Parse(text, documentOptions: new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true }) as JsonObject
                            ?? throw new InvalidDataException("hooks.json is not a JSON object");
-                    // nothing of PhoneBox's to remove: the file stays as the user wrote it (comments, layout, mode)
+                    // nothing of NikoDeck's to remove: the file stays as the user wrote it (comments, layout, mode)
                     // A hooks section of another shape still gets its error below.
                     if (!install && (root["hooks"] is null || (root["hooks"] is JsonObject wf && Events.All(ev => wf[ev] is null or JsonArray)))
                         && !(root["hooks"] is JsonObject hs && hs.Any(ev => ev.Value is JsonArray l && l.Any(IsOurs)))) return null;

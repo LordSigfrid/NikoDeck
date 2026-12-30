@@ -51,7 +51,7 @@ public class AppApkOverLinkTests
           "tag_name": "v{{ver}}",
           "html_url": "https://example.invalid/release",
           "assets": [
-            { "name": "PhoneBox-{{ver}}.apk", "browser_download_url": "https://example.invalid/PhoneBox-{{ver}}.apk" }
+            { "name": "NikoDeck-{{ver}}.apk", "browser_download_url": "https://example.invalid/NikoDeck-{{ver}}.apk" }
             {{(sums ? $$""", { "name": "SHA256SUMS-{{ver}}.txt", "browser_download_url": "https://example.invalid/SHA256SUMS-{{ver}}.txt" }""" : "")}}
           ]
         }
@@ -101,7 +101,7 @@ public class AppApkOverLinkTests
         {
             var ver = AppPaths.Version;
             var apk = "apk-over-wifi"u8.ToArray();
-            var sums = $"{Convert.ToHexStringLower(SHA256.HashData(apk))}  PhoneBox-{ver}.apk\n";
+            var sums = $"{Convert.ToHexStringLower(SHA256.HashData(apk))}  NikoDeck-{ver}.apk\n";
             var svc = await Service(dir, Release(ver, sums: true), apk, sums);
             Assert.True(svc.WifiApk);
 
@@ -113,7 +113,7 @@ public class AppApkOverLinkTests
             var file = Assert.IsType<PhysicalFileHttpResult>(UpdateService.PhoneApkResult(Phone("0.0.1"), svc));
             Assert.Equal(apk, File.ReadAllBytes(file.FileName));
             Assert.Equal("application/vnd.android.package-archive", file.ContentType);
-            Assert.Equal($"PhoneBox-{ver}.apk", file.FileDownloadName);
+            Assert.Equal($"NikoDeck-{ver}.apk", file.FileDownloadName);
 
             Assert.IsType<NotFound>(UpdateService.PhoneApkResult(Phone(ver), svc));           // already current
             Assert.IsType<NotFound>(UpdateService.PhoneApkResult(Phone(null), svc));          // not the app
@@ -139,7 +139,7 @@ public class AppApkOverLinkTests
         {
             var ver = AppPaths.Version;
             var apk = "apk-over-wifi"u8.ToArray();
-            var sums = $"{Convert.ToHexStringLower(SHA256.HashData(apk))}  PhoneBox-{ver}.apk\n";
+            var sums = $"{Convert.ToHexStringLower(SHA256.HashData(apk))}  NikoDeck-{ver}.apk\n";
             var svc = await Service(dir, Release(ver, sums: true), apk, sums);
             var gate = (SemaphoreSlim)typeof(UpdateService).GetField("_gate", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(svc)!;
             await gate.WaitAsync();
@@ -176,11 +176,11 @@ public class AppApkOverLinkTests
             Assert.IsType<NotFound>(UpdateService.PhoneApkResult(Phone("0.0.1"), noSums));
 
             // a download that does not match the listed checksum is refused (and not kept)
-            var wrong = $"{Convert.ToHexStringLower(SHA256.HashData("something else"u8.ToArray()))}  PhoneBox-{ver}.apk\n";
+            var wrong = $"{Convert.ToHexStringLower(SHA256.HashData("something else"u8.ToArray()))}  NikoDeck-{ver}.apk\n";
             var downloads = 0;
             var bad = await Service(Path.Combine(dir, "b"), Release(ver, sums: true), apk, wrong, () => Interlocked.Increment(ref downloads));
             await bad.PrefetchPhoneApkAsync();
-            Assert.False(File.Exists(Path.Combine(dir, "b", "dl", $"PhoneBox-{ver}.apk")));
+            Assert.False(File.Exists(Path.Combine(dir, "b", "dl", $"NikoDeck-{ver}.apk")));
             Assert.Equal(2, downloads);                                // the download and its one retry
 
             // ... and the same release is not downloaded again every minute, nor on each tap, until the wait is over
@@ -191,7 +191,7 @@ public class AppApkOverLinkTests
             Assert.Contains("\"preparing\":false", JsonSerializer.Serialize(refusal.GetType().GetProperty("Value")!.GetValue(refusal)));
             await Task.Delay(200);
             Assert.Equal(2, downloads);
-            Assert.False(File.Exists(Path.Combine(dir, "b", "dl", $"PhoneBox-{ver}.apk")));
+            Assert.False(File.Exists(Path.Combine(dir, "b", "dl", $"NikoDeck-{ver}.apk")));
         }
         finally { try { Directory.Delete(dir, true); } catch { } }
     }
@@ -214,7 +214,7 @@ public class AppApkOverLinkTests
         {
             var ver = AppPaths.Version;
             var apk = "apk-over-wifi"u8.ToArray();
-            var sums = $"{Convert.ToHexStringLower(SHA256.HashData(apk))}  PhoneBox-{ver}.apk\n";
+            var sums = $"{Convert.ToHexStringLower(SHA256.HashData(apk))}  NikoDeck-{ver}.apk\n";
             var svc = await Service(dir, new StallingApkHandler(Release(ver, sums: true), sums));
             svc.PhoneApkDeadline = TimeSpan.FromMilliseconds(300);
             var prefetch = svc.PrefetchPhoneApkAsync();

@@ -1,5 +1,5 @@
 'use strict';
-// PhoneBox interface translations for a shortcut's Icon style (Plain / Tile). Loads after locale-zz-night.js and uses its deep merge.
+// NikoDeck interface translations for a shortcut's Icon style (Plain / Tile). Loads after locale-zz-night.js and uses its deep merge.
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
   "en": {"catalog":{"Icon style": "Icon style", "Plain": "Plain", "Tile": "Tile", "Tile draws the icon in a rounded square in the key colour. Pictures you upload and program icons are shown as they are.": "Tile draws the icon in a rounded square in the key colour. Pictures you upload and program icons are shown as they are."}},
   "tr": {"catalog":{"Icon style": "Simge stili", "Plain": "Düz", "Tile": "Karo", "Tile draws the icon in a rounded square in the key colour. Pictures you upload and program icons are shown as they are.": "Karo, simgeyi tuş renginde yuvarlatılmış bir karenin içinde çizer. Yüklediğiniz resimler ve program simgeleri olduğu gibi gösterilir."}},

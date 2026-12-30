@@ -27,7 +27,7 @@ test('Wi-Fi pairing expiry stops polling even when /api/pair/status is slow (#16
       if (u === '/api/pair/start') {
         return Promise.resolve(new Response(JSON.stringify({
           enabled: true, pc: 'Desk', qr: '<svg></svg>', appQr: '<svg></svg>', check: '42',
-          hosts: ['192.0.2.1'], port: 8767, link: 'phonebox://pair', attempt: 1, claims: 0,
+          hosts: ['192.0.2.1'], port: 8767, link: 'nikodeck://pair', attempt: 1, claims: 0,
           expiresAt: Date.now() + 2500,
         }), { headers: { 'Content-Type': 'application/json' } }));
       }
@@ -55,7 +55,7 @@ const pairing = (page, ms, claimed) => page.evaluate(([ms, claimed]) => {
   window.__cancelled = [];
   window.fetch = (url, init) => {
     const u = String(url);
-    if (u === '/api/pair/start') return json({ enabled: true, pc: 'Desk', qr: '<svg></svg>', appQr: '<svg></svg>', check: '42', hosts: ['192.0.2.1'], port: 8767, link: 'phonebox://pair', attempt: ++attempt, claims: 0, expiresAt });
+    if (u === '/api/pair/start') return json({ enabled: true, pc: 'Desk', qr: '<svg></svg>', appQr: '<svg></svg>', check: '42', hosts: ['192.0.2.1'], port: 8767, link: 'nikodeck://pair', attempt: ++attempt, claims: 0, expiresAt });
     if (u === '/api/pair/status') return json({ claims: claimed && Date.now() > expiresAt - 200 ? 1 : 0 });
     if (u.startsWith('/api/pair/cancel')) { window.__cancelled.push(u.split('=')[1]); return json({}); }
     return real(url, init);

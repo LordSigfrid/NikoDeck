@@ -30,7 +30,7 @@ class StoreTest {
     @Test
     fun canUpdateItself() {
         assertFalse(BuildConfig.FROM_PLAY)
-        assertEquals("net.oxog.phonebox.deskpanel", context.packageName)
+        assertEquals("com.lordsigfrid.nikodeck", context.packageName)
         assertTrue(Manifest.permission.REQUEST_INSTALL_PACKAGES in permissions())
         assertTrue(hasUpdateReceiver())
     }

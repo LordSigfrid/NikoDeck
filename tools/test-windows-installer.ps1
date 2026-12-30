@@ -1,8 +1,8 @@
 <#
 .SYNOPSIS
-  Installs PhoneBox-<version>-win-x64-setup.exe silently, checks the result, runs the installed agent, upgrades over it and
-  uninstalls. It changes the current user's real PhoneBox install (%LOCALAPPDATA%\PhoneBox\app), so it is for CI runners and
-  throwaway machines. Settings (%APPDATA%\PhoneBox) are not touched.
+  Installs NikoDeck-<version>-win-x64-setup.exe silently, checks the result, runs the installed agent, upgrades over it and
+  uninstalls. It changes the current user's real NikoDeck install (%LOCALAPPDATA%\NikoDeck\app), so it is for CI runners and
+  throwaway machines. Settings (%APPDATA%\NikoDeck) are not touched.
 #>
 param(
     [Parameter(Mandatory)][string]$Setup,
@@ -11,11 +11,11 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 $setup = (Resolve-Path -LiteralPath $Setup).Path
-$app = Join-Path $env:LOCALAPPDATA 'PhoneBox\app'
-$exe = Join-Path $app 'PhoneBoxAgent.exe'
-$programs = Join-Path ([Environment]::GetFolderPath('Programs')) 'PhoneBox.lnk'
-$startup = Join-Path ([Environment]::GetFolderPath('Startup')) 'PhoneBox.lnk'
-$uninstallKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{F4854D0A-0000-4AB6-A333-D4E0280DCB74}_is1'
+$app = Join-Path $env:LOCALAPPDATA 'NikoDeck\app'
+$exe = Join-Path $app 'NikoDeck.exe'
+$programs = Join-Path ([Environment]::GetFolderPath('Programs')) 'NikoDeck.lnk'
+$startup = Join-Path ([Environment]::GetFolderPath('Startup')) 'NikoDeck.lnk'
+$uninstallKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{A54B6132-B2AC-433F-9DD7-3D31BE6C60B5}_is1'
 
 function Assert([bool]$ok, [string]$what) { if (-not $ok) { throw "FAILED: $what" } ; Write-Host "ok  $what" }
 function Install([string]$tasks, [string]$switch = 'TASKS') {
@@ -26,9 +26,9 @@ function Install([string]$tasks, [string]$switch = 'TASKS') {
     Assert ($p.ExitCode -eq 0) "installer exit code $($p.ExitCode) is 0"
 }
 
-Get-Process PhoneBoxAgent -ErrorAction SilentlyContinue | Stop-Process -Force
+Get-Process NikoDeck -ErrorAction SilentlyContinue | Stop-Process -Force
 Install 'autostart'
-Assert (Test-Path -LiteralPath $exe) 'PhoneBoxAgent.exe is in %LOCALAPPDATA%\PhoneBox\app'
+Assert (Test-Path -LiteralPath $exe) 'NikoDeck.exe is in %LOCALAPPDATA%\NikoDeck\app'
 Assert (Test-Path -LiteralPath (Join-Path $app 'THIRD-PARTY-NOTICES.txt')) 'the third-party notices are installed'
 Assert (Test-Path -LiteralPath (Join-Path $app 'e_sqlite3.dll')) 'SQLite''s native library is installed next to the agent'
 Assert (Test-Path -LiteralPath $programs) 'the Start Menu shortcut exists'
@@ -62,7 +62,7 @@ Assert (-not (Test-Path -LiteralPath $startup)) '/MERGETASKS=!autostart on an up
 $other = Join-Path $env:TEMP 'phonebox-other-dir'
 $refused = Start-Process $setup -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', "/DIR=$other" -Wait -PassThru
 Assert ($refused.ExitCode -ne 0) "installing into another folder is refused (exit code $($refused.ExitCode))"
-Assert (-not (Test-Path -LiteralPath (Join-Path $other 'PhoneBoxAgent.exe'))) 'nothing was installed into the other folder'
+Assert (-not (Test-Path -LiteralPath (Join-Path $other 'NikoDeck.exe'))) 'nothing was installed into the other folder'
 
 # uninstall: the uninstaller copies itself to a temp folder and returns at once, so wait for the folder to go
 $unins = Get-ChildItem (Join-Path $app 'unins*.exe') | Select-Object -First 1

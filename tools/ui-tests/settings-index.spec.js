@@ -233,7 +233,7 @@ test('the phone mic says what this system needs: a virtual cable on Windows, Pip
   await openOn(page, 'windows', '#s/device/phoneMic');
   await expect(hint).toContainText('VB-CABLE');
   await openOn(page, 'linux', '#s/device/phoneMic');
-  await expect(hint).toContainText('PhoneBox Mic');
+  await expect(hint).toContainText('NikoDeck Mic');
   await expect(hint).not.toContainText('VB-CABLE');
   await expect(page.locator('#phoneMicSetup')).toBeVisible();
 });

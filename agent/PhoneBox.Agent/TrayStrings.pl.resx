@@ -37,27 +37,27 @@
         <value>Brak podłączonego telefonu</value>
     </data>
     <data xml:space="preserve" name="tooltipConnected">
-        <value>PhoneBox — telefon podłączony</value>
+        <value>NikoDeck — telefon podłączony</value>
     </data>
     <data xml:space="preserve" name="tooltipWaiting">
-        <value>PhoneBox — czekanie na telefon</value>
+        <value>NikoDeck — czekanie na telefon</value>
     </data>
     <data xml:space="preserve" name="autostartError">
         <value>Nie można zmienić skrótu uruchamiania: {0}</value>
     </data>
     <data xml:space="preserve" name="portTaken">
-        <value>Nie można uruchomić PhoneBox: port {0} jest używany przez {1}. Zamknij ten program i uruchom PhoneBox ponownie.</value>
+        <value>Nie można uruchomić NikoDeck: port {0} jest używany przez {1}. Zamknij ten program i uruchom NikoDeck ponownie.</value>
     </data>
     <data xml:space="preserve" name="portTakenUnknown">
-        <value>Nie można uruchomić PhoneBox: inny program używa portu {0}. Zamknij ten program i uruchom PhoneBox ponownie.</value>
+        <value>Nie można uruchomić NikoDeck: inny program używa portu {0}. Zamknij ten program i uruchom NikoDeck ponownie.</value>
     </data>
     <data xml:space="preserve" name="portReserved">
-        <value>Nie można uruchomić PhoneBox: port {0} jest zarezerwowany przez system Windows. Ponowne uruchomienie komputera zwykle go zwalnia. Aby wyświetlić zarezerwowane porty, uruchom: netsh interface ipv4 show excludedportrange protocol=tcp</value>
+        <value>Nie można uruchomić NikoDeck: port {0} jest zarezerwowany przez system Windows. Ponowne uruchomienie komputera zwykle go zwalnia. Aby wyświetlić zarezerwowane porty, uruchom: netsh interface ipv4 show excludedportrange protocol=tcp</value>
     </data>
     <data xml:space="preserve" name="usbWaiting">
         <value>{0} jest podłączony przez USB i czeka, aż mu zaufasz. Kliknij, aby otworzyć ustawienia.</value>
     </data>
     <data xml:space="preserve" name="openPanelFailed">
-        <value>PhoneBox nie mógł otworzyć panelu na telefonie. Sprawdź, czy telefon jest nadal podłączony, i spróbuj ponownie.</value>
+        <value>NikoDeck nie mógł otworzyć panelu na telefonie. Sprawdź, czy telefon jest nadal podłączony, i spróbuj ponownie.</value>
     </data>
 </root>

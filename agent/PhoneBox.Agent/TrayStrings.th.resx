@@ -37,27 +37,27 @@
         <value>ไม่มีโทรศัพท์เชื่อมต่อ</value>
     </data>
     <data xml:space="preserve" name="tooltipConnected">
-        <value>PhoneBox เชื่อมต่อ</value>
+        <value>NikoDeck เชื่อมต่อ</value>
     </data>
     <data xml:space="preserve" name="tooltipWaiting">
-        <value>PhoneBox - รอโทรศัพท์</value>
+        <value>NikoDeck - รอโทรศัพท์</value>
     </data>
     <data xml:space="preserve" name="autostartError">
         <value>ไม่สามารถเปลี่ยนปุ่มพิมพ์ลัดในการเริ่มการทำงานได้: {0}</value>
     </data>
     <data xml:space="preserve" name="portTaken">
-        <value>PhoneBox เริ่มทำงานไม่ได้: {1} ใช้พอร์ต {0} อยู่ ปิดโปรแกรมนั้นแล้วเปิด PhoneBox อีกครั้ง</value>
+        <value>NikoDeck เริ่มทำงานไม่ได้: {1} ใช้พอร์ต {0} อยู่ ปิดโปรแกรมนั้นแล้วเปิด NikoDeck อีกครั้ง</value>
     </data>
     <data xml:space="preserve" name="portTakenUnknown">
-        <value>PhoneBox เริ่มทำงานไม่ได้: มีโปรแกรมอื่นใช้พอร์ต {0} อยู่แล้ว ปิดโปรแกรมนั้นแล้วเปิด PhoneBox อีกครั้ง</value>
+        <value>NikoDeck เริ่มทำงานไม่ได้: มีโปรแกรมอื่นใช้พอร์ต {0} อยู่แล้ว ปิดโปรแกรมนั้นแล้วเปิด NikoDeck อีกครั้ง</value>
     </data>
     <data xml:space="preserve" name="portReserved">
-        <value>PhoneBox เริ่มทำงานไม่ได้: พอร์ต {0} ถูก Windows จองไว้ โดยปกติการรีสตาร์ทคอมพิวเตอร์จะทำให้พอร์ตว่าง หากต้องการดูพอร์ตที่ถูกจองไว้ ให้เรียกใช้: netsh interface ipv4 show excludedportrange protocol=tcp</value>
+        <value>NikoDeck เริ่มทำงานไม่ได้: พอร์ต {0} ถูก Windows จองไว้ โดยปกติการรีสตาร์ทคอมพิวเตอร์จะทำให้พอร์ตว่าง หากต้องการดูพอร์ตที่ถูกจองไว้ ให้เรียกใช้: netsh interface ipv4 show excludedportrange protocol=tcp</value>
     </data>
     <data xml:space="preserve" name="usbWaiting">
         <value>{0} เสียบผ่าน USB และกำลังรอให้คุณเชื่อถือ คลิกเพื่อเปิดการตั้งค่า</value>
     </data>
     <data xml:space="preserve" name="openPanelFailed">
-        <value>PhoneBox เปิดแผงบนโทรศัพท์ไม่ได้ ตรวจสอบว่าโทรศัพท์ยังเชื่อมต่ออยู่ แล้วลองอีกครั้ง</value>
+        <value>NikoDeck เปิดแผงบนโทรศัพท์ไม่ได้ ตรวจสอบว่าโทรศัพท์ยังเชื่อมต่ออยู่ แล้วลองอีกครั้ง</value>
     </data>
 </root>

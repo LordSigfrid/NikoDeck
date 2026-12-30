@@ -1,4 +1,4 @@
-// PhoneBox interface translations for safe graphics (the Graphics button in the page overview). See docs/DEVELOPMENT.md for the locale checks.
+// NikoDeck interface translations for safe graphics (the Graphics button in the page overview). See docs/DEVELOPMENT.md for the locale checks.
 // Loads after locale-zz-night.js and uses its deep merge, like the other late packs (check-release.py parses the literal below).
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
   "en": {

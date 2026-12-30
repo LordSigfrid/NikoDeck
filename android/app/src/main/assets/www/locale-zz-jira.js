@@ -1,5 +1,5 @@
 'use strict';
-// PhoneBox interface translations for Jira as a source of the Task board widget and its settings (docs/JIRA.md). See
+// NikoDeck interface translations for Jira as a source of the Task board widget and its settings (docs/JIRA.md). See
 // docs/DEVELOPMENT.md for the locale checks.
 // Loads after locale-zz-night.js and uses its deep merge (check-release.py parses the literal below).
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {

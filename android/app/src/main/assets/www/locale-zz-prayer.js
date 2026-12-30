@@ -1,4 +1,4 @@
-// PhoneBox interface translations for the offline Prayer times widget. See docs/DEVELOPMENT.md for locale checks.
+// NikoDeck interface translations for the offline Prayer times widget. See docs/DEVELOPMENT.md for locale checks.
 // Merged deeply into the other packs (check-release.py parses the JSON literal below).
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
   "tr": {

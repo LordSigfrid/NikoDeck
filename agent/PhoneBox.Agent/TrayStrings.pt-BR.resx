@@ -37,27 +37,27 @@
         <value>Nenhum telefone conectado</value>
     </data>
     <data xml:space="preserve" name="tooltipConnected">
-        <value>PhoneBox — telefone conectado</value>
+        <value>NikoDeck — telefone conectado</value>
     </data>
     <data xml:space="preserve" name="tooltipWaiting">
-        <value>PhoneBox — esperando por telefone</value>
+        <value>NikoDeck — esperando por telefone</value>
     </data>
     <data xml:space="preserve" name="autostartError">
         <value>Não foi possível alterar o atalho de inicialização: {0}</value>
     </data>
     <data xml:space="preserve" name="portTaken">
-        <value>O PhoneBox não pode iniciar: a porta {0} está sendo usada por {1}. Feche esse programa e inicie o PhoneBox novamente.</value>
+        <value>O NikoDeck não pode iniciar: a porta {0} está sendo usada por {1}. Feche esse programa e inicie o NikoDeck novamente.</value>
     </data>
     <data xml:space="preserve" name="portTakenUnknown">
-        <value>O PhoneBox não pode iniciar: outro programa está usando a porta {0}. Feche esse programa e inicie o PhoneBox novamente.</value>
+        <value>O NikoDeck não pode iniciar: outro programa está usando a porta {0}. Feche esse programa e inicie o NikoDeck novamente.</value>
     </data>
     <data xml:space="preserve" name="portReserved">
-        <value>O PhoneBox não pode iniciar: a porta {0} está reservada pelo Windows. Reiniciar o computador costuma liberá-la. Para ver as portas reservadas, execute: netsh interface ipv4 show excludedportrange protocol=tcp</value>
+        <value>O NikoDeck não pode iniciar: a porta {0} está reservada pelo Windows. Reiniciar o computador costuma liberá-la. Para ver as portas reservadas, execute: netsh interface ipv4 show excludedportrange protocol=tcp</value>
     </data>
     <data xml:space="preserve" name="usbWaiting">
         <value>{0} está conectado por USB e esperando você confiar nele. Clique para abrir as configurações.</value>
     </data>
     <data xml:space="preserve" name="openPanelFailed">
-        <value>O PhoneBox não conseguiu abrir o painel no celular. Verifique se o celular ainda está conectado e tente de novo.</value>
+        <value>O NikoDeck não conseguiu abrir o painel no celular. Verifique se o celular ainda está conectado e tente de novo.</value>
     </data>
 </root>

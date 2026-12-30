@@ -1,4 +1,4 @@
-// PhoneBox interface translations for the Pushed value "open on the computer" option.
+// NikoDeck interface translations for the Pushed value "open on the computer" option.
 // Merged deeply into the other packs; loads after locale-zz-night.js.
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
   "en": {

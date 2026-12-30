@@ -626,8 +626,8 @@ public sealed partial class ControlDeck : BackgroundService
             // the ones it left out stay closed and recorded for a later tap, so this tap is not a full success
             var leftOut = _micsToReopen.Count > mics.Length;
             if (mics.Length == 0)
-                return leftOut ? new(false, "A microphone muted by PhoneBox could not be read", Mics: "failed")
-                    : new(false, "No microphone muted by PhoneBox to unmute", Mics: "none");
+                return leftOut ? new(false, "A microphone muted by NikoDeck could not be read", Mics: "failed")
+                    : new(false, "No microphone muted by NikoDeck to unmute", Mics: "none");
             var all = !leftOut;
             var reopened = 0; // counted here: an incomplete listing keeps the records of the ones it left out
             foreach (var mic in mics)

@@ -9,7 +9,7 @@ public sealed record DiscordSound(string Id, string Name, string? Emoji, string?
 /// <summary>
 /// The Discord widget's Soundboard tab (Side by side layout): the sounds you can play in the voice channel you are in,
 /// from Discord's GET_SOUNDBOARD_SOUNDS, played with PLAY_SOUNDBOARD_SOUND. Both are covered by the permissions
-/// PhoneBox already asks for (rpc, rpc.voice.write), so Discord asks for no new approval. The list is read only while
+/// NikoDeck already asks for (rpc, rpc.voice.write), so Discord asks for no new approval. The list is read only while
 /// the tab is on screen and you are in a voice channel, and kept for a short while; the phone gets ids, names, emoji and
 /// the server only. A sound plays only from that list, for the server it came from, and only with the same Control as
 /// mute and deafen. What Discord refuses (its cooldown, Nitro for another server's sound, a channel without the

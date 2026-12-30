@@ -6,8 +6,8 @@ namespace PhoneBox.Agent;
 public enum NotifierState { NotStarted, Preparing, Ready, NotAllowed, Undecided, Unavailable }
 
 /// <summary>
-/// Shows a phone's notification through "PhoneBox.app", a small program the agent builds on the Mac with Apple's Swift compiler
-/// the first time it is needed (Xcode or the command line tools), so the notification carries the PhoneBox icon and the phone app's
+/// Shows a phone's notification through "NikoDeck.app", a small program the agent builds on the Mac with Apple's Swift compiler
+/// the first time it is needed (Xcode or the command line tools), so the notification carries the NikoDeck icon and the phone app's
 /// icon as its picture. Nothing is downloaded or installed. Until it is ready, and wherever it cannot be built or macOS does not
 /// allow it, <see cref="PostAsync"/> says false and <see cref="FallbackNotifier"/> uses osascript instead.
 /// </summary>
@@ -39,7 +39,7 @@ internal sealed class MacAppNotifier : IMacNotifier, IWarmable, IDisposable
 
     /// <summary>Starts building and asking now, when phone notifications are switched on, not at the first notification.</summary>
     public void Warm() { if (_state == NotifierState.NotStarted) StartPreparing(); }
-    internal string ExecutablePath => Path.Combine(_dir, "PhoneBox.app", "Contents", "MacOS", "PhoneBoxNotifier");
+    internal string ExecutablePath => Path.Combine(_dir, "NikoDeck.app", "Contents", "MacOS", "PhoneBoxNotifier");
 
     internal MacAppNotifier(string dir, Run run, Func<string?> swiftc, Func<(string Source, byte[] Icon)?> inputs, Func<long> clock, ILogger log)
     {
@@ -82,15 +82,15 @@ internal sealed class MacAppNotifier : IMacNotifier, IWarmable, IDisposable
             var (exit, _) = await _run(ExecutablePath, [], NotifierBundle.RequestJson(title, subtitle, body, iconPng, replaceId), PostTimeout, ct);
             if (exit == 0) { _failures = 0; return true; }
             if (exit == 3) { _failures = 0; _deniedAt = _clock(); SetState(NotifierState.NotAllowed); return false; }
-            if (exit == 5) { _failures = 0; _deniedAt = _clock(); SetState(NotifierState.Undecided, "macOS has not been told yet whether PhoneBox may show notifications"); return false; }
-            if (++_failures >= MaxConsecutiveFailures) SetState(NotifierState.Unavailable, "the PhoneBox notifier stopped answering; falling back to osascript");
+            if (exit == 5) { _failures = 0; _deniedAt = _clock(); SetState(NotifierState.Undecided, "macOS has not been told yet whether NikoDeck may show notifications"); return false; }
+            if (++_failures >= MaxConsecutiveFailures) SetState(NotifierState.Unavailable, "the NikoDeck notifier stopped answering; falling back to osascript");
             return false;
         }
         catch (OperationCanceledException) { throw; }
         catch (Exception ex)
         {
-            _log.LogWarning("the PhoneBox notifier did not run: {Error}", ex.GetType().Name);
-            if (++_failures >= MaxConsecutiveFailures) SetState(NotifierState.Unavailable, "the PhoneBox notifier failed repeatedly; falling back to osascript");
+            _log.LogWarning("the NikoDeck notifier did not run: {Error}", ex.GetType().Name);
+            if (++_failures >= MaxConsecutiveFailures) SetState(NotifierState.Unavailable, "the NikoDeck notifier failed repeatedly; falling back to osascript");
             return false;
         }
     }
@@ -105,7 +105,7 @@ internal sealed class MacAppNotifier : IMacNotifier, IWarmable, IDisposable
             // (a program started straight from this process is refused without being asked)
             var result = Path.Combine(_dir, "authorize.result");
             File.Delete(result);
-            await _run("/usr/bin/open", ["-W", "-n", "-a", Path.Combine(_dir, "PhoneBox.app"), "--args", "--authorize", "--result", result], null, timeout, ct);
+            await _run("/usr/bin/open", ["-W", "-n", "-a", Path.Combine(_dir, "NikoDeck.app"), "--args", "--authorize", "--result", result], null, timeout, ct);
             return File.Exists(result) && int.TryParse(File.ReadAllText(result).Trim(), out var exit) ? exit : -1;
         }
         catch (OperationCanceledException) { throw; }
@@ -132,7 +132,7 @@ internal sealed class MacAppNotifier : IMacNotifier, IWarmable, IDisposable
             if (_inputs() is not { } inputs) { SetState(NotifierState.Unavailable, "its files are missing"); return; }
             var version = NotifierBundle.Version(inputs.Source, inputs.Icon);
             if (!MacHelperApp.PrepareDirectory(_dir)) { SetState(NotifierState.Unavailable, "its folder can be written by other users"); return; }
-            if (!MacHelperApp.IsBuilt(_dir, "PhoneBox.app", "PhoneBoxNotifier", version))
+            if (!MacHelperApp.IsBuilt(_dir, "NikoDeck.app", "PhoneBoxNotifier", version))
             {
                 if (_swiftc() is null) { SetState(NotifierState.Unavailable, "Xcode or the command line tools are not installed"); return; }
                 if (!await BuildAsync(inputs.Source, inputs.Icon, version, ct)) { SetState(NotifierState.Unavailable, "it could not be built"); return; }
@@ -140,7 +140,7 @@ internal sealed class MacAppNotifier : IMacNotifier, IWarmable, IDisposable
             var exit = await RunModeAsync("--authorize", AuthorizeTimeout, ct);
             _deniedAt = _clock();
             if (exit == 0) SetState(NotifierState.Ready);
-            else if (exit == 3) SetState(NotifierState.NotAllowed, "notifications are not allowed for PhoneBox in System Settings › Notifications");
+            else if (exit == 3) SetState(NotifierState.NotAllowed, "notifications are not allowed for NikoDeck in System Settings › Notifications");
             else SetState(NotifierState.Undecided, "the permission question was not answered"); // asked again later, not given up on
         }
         catch (OperationCanceledException) { throw; }
@@ -148,14 +148,14 @@ internal sealed class MacAppNotifier : IMacNotifier, IWarmable, IDisposable
     }
 
     internal Task<bool> BuildAsync(string source, byte[] icon, string version, CancellationToken ct) =>
-        MacHelperApp.BuildAsync(_run, _dir, "PhoneBox.app", "PhoneBoxNotifier", source, icon, NotifierBundle.InfoPlist(version), version, ct);
+        MacHelperApp.BuildAsync(_run, _dir, "NikoDeck.app", "PhoneBoxNotifier", source, icon, NotifierBundle.InfoPlist(version), version, ct);
 
     private void SetState(NotifierState state, string? why = null)
     {
         if (_state == state) return;
         _state = state;
-        if (state == NotifierState.Ready) _log.LogInformation("phone notifications now show the PhoneBox icon and the phone app's icon");
-        else if (why is not null) _log.LogInformation("phone notifications use the plain macOS notification (PhoneBox icon not available: {Why})", why);
+        if (state == NotifierState.Ready) _log.LogInformation("phone notifications now show the NikoDeck icon and the phone app's icon");
+        else if (why is not null) _log.LogInformation("phone notifications use the plain macOS notification (NikoDeck icon not available: {Why})", why);
     }
 
     internal static string? FindSwiftc() => NotifierBundle.FindSwiftc(() => Sh.Run("/usr/bin/xcode-select", "-p")?.Trim(), File.Exists);
@@ -181,7 +181,7 @@ internal sealed class MacAppNotifier : IMacNotifier, IWarmable, IDisposable
     }
 }
 
-/// <summary>Tries the PhoneBox notifier first and the plain osascript notification when it is not ready or fails, so a notification is never lost.</summary>
+/// <summary>Tries the NikoDeck notifier first and the plain osascript notification when it is not ready or fails, so a notification is never lost.</summary>
 internal sealed class FallbackNotifier(IMacNotifier primary, IMacNotifier fallback) : IMacNotifier, IWarmable, IDisposable
 {
     public void Warm() => (primary as IWarmable)?.Warm();

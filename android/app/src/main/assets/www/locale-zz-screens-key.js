@@ -1,5 +1,5 @@
 'use strict';
-// PhoneBox interface translations for the builtin:screens shortcut preset (screens off and back on from one key).
+// NikoDeck interface translations for the builtin:screens shortcut preset (screens off and back on from one key).
 // Loads after locale-zz-night.js and uses its deep merge.
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
   "en": {"catalog":{"Built-in: screens off / on (one key, each monitor)":"Built-in: screens off / on (one key, each monitor)"}},

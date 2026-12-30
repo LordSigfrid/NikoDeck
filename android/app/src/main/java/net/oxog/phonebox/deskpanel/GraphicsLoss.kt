@@ -86,7 +86,7 @@ class GraphicsLoss(
          * the trace is meant to be shared. Every other tag stays, for the graphics driver logs under its own.
          */
         fun command(pid: Int): List<String> =
-            listOf("logcat", "-v", "threadtime", "-T", "1", "--pid=$pid", "PhoneBox:S", "PhoneBoxWeb:S", "*:I")
+            listOf("logcat", "-v", "threadtime", "-T", "1", "--pid=$pid", "NikoDeck:S", "PhoneBoxWeb:S", "*:I")
 
         /** Writes a trace as graphics-lost-<time>.txt in [dir] and keeps the newest [TRACES_KEPT]. */
         fun save(dir: File, at: Long, header: String, trace: List<String>): File {

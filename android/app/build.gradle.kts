@@ -16,7 +16,7 @@ jacoco {
 }
 
 // Release signing: values come from ~/.gradle/gradle.properties or environment variables
-// (PHONEBOX_STORE_FILE, PHONEBOX_STORE_PASSWORD, PHONEBOX_KEY_ALIAS, PHONEBOX_KEY_PASSWORD).
+// (PHONEBOX_STORE_FILE, PHONEBOX_STORE_PASSWORD, PHONEBOX_KEY_ALIAS, PHONEBOX_KEY_PASSWORD, optional PHONEBOX_STORE_TYPE).
 // Without them, release builds fall back to the debug key so the project still builds anywhere.
 fun signingValue(name: String): String? =
     (project.findProperty(name) as String?) ?: System.getenv(name)
@@ -26,7 +26,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "net.oxog.phonebox.deskpanel"
+        applicationId = "com.lordsigfrid.nikodeck"
         minSdk = 21 // Android 5.0; see CONTRIBUTING.md before changing it
         targetSdk = 36
         versionCode = 94
@@ -42,6 +42,10 @@ android {
                 storePassword = signingValue("PHONEBOX_STORE_PASSWORD")
                 keyAlias = signingValue("PHONEBOX_KEY_ALIAS")
                 keyPassword = signingValue("PHONEBOX_KEY_PASSWORD")
+                // Unset, the JDK's default type is used: PKCS12 on Java 9+, which also reads a JKS file
+                // (keystore.type.compat), so an openssl-made .p12 and an old .jks both work. PHONEBOX_STORE_TYPE
+                // (pkcs12 or jks) forces one.
+                signingValue("PHONEBOX_STORE_TYPE")?.takeIf { it.isNotBlank() }?.let { storeType = it }
             }
         }
     }

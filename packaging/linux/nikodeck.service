@@ -1,9 +1,9 @@
 [Unit]
-Description=PhoneBox agent (desk panel for an Android phone)
+Description=NikoDeck agent (desk panel for an Android phone)
 After=graphical-session.target
 
 [Service]
-ExecStart=/usr/lib/phonebox/PhoneBoxAgent
+ExecStart=/usr/lib/nikodeck/NikoDeck
 Restart=on-failure
 RestartSec=5
 

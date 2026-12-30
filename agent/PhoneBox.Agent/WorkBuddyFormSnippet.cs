@@ -7,7 +7,7 @@ namespace PhoneBox.Agent;
 
 /// <summary>
 /// WorkBuddy's Elicitation hook is set up by hand: the shape of an Elicitation entry in the settings file has no
-/// documented sample, so PhoneBox does not write one. This makes the JSON to paste into the edition's settings.json and
+/// documented sample, so NikoDeck does not write one. This makes the JSON to paste into the edition's settings.json and
 /// checks, read-only, whether it is there. It never writes the settings file.
 /// </summary>
 public static partial class WorkBuddyFormSnippet
@@ -29,7 +29,7 @@ public static partial class WorkBuddyFormSnippet
     }.ToJsonString(Readable);
 
     /// <summary>
-    /// Looks through every edition's settings file for a hook that posts to PhoneBox's Elicitation endpoint and answers
+    /// Looks through every edition's settings file for a hook that posts to NikoDeck's Elicitation endpoint and answers
     /// for the best one: one edition's old or broken file does not hide the other's working hook. Found is null when
     /// there is none and a file could not be read.
     /// </summary>
@@ -64,7 +64,7 @@ public static partial class WorkBuddyFormSnippet
     [GeneratedRegex(@"(?<![\w/])http://127\.0\.0\.1:(\d+)/api/hooks/workbuddy/elicitation(?=[\s""']|$)")]
     private static partial Regex PostsTo();
 
-    /// <summary>Found: a hook for PhoneBox is there. PortMatches: it posts to the agent's current port. ShapeOk: it is a
+    /// <summary>Found: a hook for NikoDeck is there. PortMatches: it posts to the agent's current port. ShapeOk: it is a
     /// command hook. The last two are null when there is none.</summary>
     public sealed record SnippetCheck(bool? Found, bool? PortMatches, bool? ShapeOk);
 }

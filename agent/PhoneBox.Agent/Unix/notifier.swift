@@ -1,17 +1,17 @@
 import Foundation
 import UserNotifications
 
-// PhoneBox notifier (PhoneBox.app/Contents/MacOS/PhoneBoxNotifier). Started by the PhoneBox agent, never by hand.
+// NikoDeck notifier (NikoDeck.app/Contents/MacOS/PhoneBoxNotifier). Started by the NikoDeck agent, never by hand.
 //   PhoneBoxNotifier --authorize [--result FILE]
 //                                  asks macOS for permission to show notifications (the only mode that may show a question; it
-//                                  must be started through LaunchServices, `open -W -n -a PhoneBox.app --args ...`, or macOS shows
+//                                  must be started through LaunchServices, `open -W -n -a NikoDeck.app --args ...`, or macOS shows
 //                                  no question and refuses; the exit code then goes to FILE, because `open` does not pass it on)
 //   PhoneBoxNotifier --status      says whether it is allowed, never asking
 //   PhoneBoxNotifier               reads one JSON request on stdin {"title","subtitle","body","image"(base64 PNG, optional),"id"(optional)}
 //                                  and shows it, never asking
 // Exit codes: 0 done (allowed / shown), 2 bad request, 3 not allowed, 4 macOS refused the notification,
 //             5 no answer yet (the permission question is still open, or macOS did not reply in time).
-// Exists so a phone's notification carries the PhoneBox icon and the phone app's own icon as its picture; the agent falls back
+// Exists so a phone's notification carries the NikoDeck icon and the phone app's own icon as its picture; the agent falls back
 // to osascript (Script Editor's icon, no picture) whenever this does not work.
 
 let center = UNUserNotificationCenter.current()

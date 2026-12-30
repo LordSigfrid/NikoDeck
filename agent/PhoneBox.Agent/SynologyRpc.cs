@@ -105,7 +105,7 @@ internal sealed class SynologyRpc : IAsyncDisposable
         };
         var http = new HttpClient(handler) { Timeout = CallTimeout, MaxResponseContentBufferSize = KlipperMonitor.MaxBodyBytes };
         // the agent's version, as PRIVACY.md discloses (the TrueNAS connection sends it on its WebSocket too)
-        http.DefaultRequestHeaders.UserAgent.ParseAdd("PhoneBox/" + AppPaths.Version);
+        http.DefaultRequestHeaders.UserAgent.ParseAdd("NikoDeck/" + AppPaths.Version);
         var host = s.Host!.Contains(':') ? $"[{s.Host}]" : s.Host;
         var baseUrl = $"https://{host}:{s.Port}";
 

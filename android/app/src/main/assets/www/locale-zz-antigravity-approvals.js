@@ -1,5 +1,5 @@
 'use strict';
-// PhoneBox interface translations for Antigravity PreToolUse phone permission prompts (#1244, #215).
+// NikoDeck interface translations for Antigravity PreToolUse phone permission prompts (#1244, #215).
 // Loads after locale-zz-night.js and uses its deep merge (check-release.py parses the literal below).
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
   "en": {"strings":{"s.antigravity.approvalsHint":"Antigravity's PreToolUse hook runs before shell commands, file writes/edits, MCP calls and browser actions. While a phone is connected, each one waits for Allow or Deny there; without a phone, or with no answer, Antigravity falls back to its own prompt. Install hook merges one phonebox-approvals entry into ~/.gemini/config/hooks.json (backing up the existing file first); Remove hook removes only that entry.","s.antigravity.askOnPhone":"Ask on the phone for Antigravity"}},

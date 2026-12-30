@@ -15,8 +15,8 @@ namespace PhoneBox.Agent;
 public sealed partial class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log, AgentEndpoint? endpoint = null, UsbLink? usb = null,
     IHostApplicationLifetime? lifetime = null, AdbAutoConnect? auto = null, UsbTrust? trust = null) : BackgroundService
 {
-    public const string PanelActivity = "net.oxog.phonebox.deskpanel/.MainActivity";
-    private const string HomeAlias = "net.oxog.phonebox.deskpanel/.HomeAlias";
+    public const string PanelActivity = "com.lordsigfrid.nikodeck/net.oxog.phonebox.deskpanel.MainActivity";
+    private const string HomeAlias = "com.lordsigfrid.nikodeck/net.oxog.phonebox.deskpanel.HomeAlias";
     private readonly HashSet<string> _homeSet = [];
     private readonly HashSet<string> _awakeSet = [];
     /// <summary>
@@ -56,7 +56,7 @@ public sealed partial class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log,
     private readonly HashSet<string> _seen = [];
     private volatile string[] _missingApp = [];
 
-    /// <summary>Connected phones that do not have the PhoneBox app yet (installed from Settings, e.g. after winget / Scoop).</summary>
+    /// <summary>Connected phones that do not have the NikoDeck app yet (installed from Settings, e.g. after winget / Scoop).</summary>
     public string[] MissingApp => _missingApp;
     private const string Rule = "tcp:8765";
     private string TargetRule => $"tcp:{usb?.Port ?? endpoint?.Port ?? 8765}";
@@ -302,7 +302,7 @@ public sealed partial class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log,
     internal Func<IPEndPoint, CancellationToken, Task<Stream>>? ConnectTrackServer { get; init; }
     /// <summary>
     /// Starts the local adb server in its own transient systemd user scope on Linux so stopping, restarting or updating
-    /// phonebox.service does not kill the shared adb daemon under systemd's default KillMode=control-group.
+    /// nikodeck.service does not kill the shared adb daemon under systemd's default KillMode=control-group.
     /// </summary>
     internal Func<string, CancellationToken, Task> StartDetachedServer { get; init; } = StartDetachedServerAsync;
 
@@ -1469,9 +1469,9 @@ public sealed partial class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log,
                 continue;
             }
             // is the app there at all? (the agent may have been installed on its own, with winget or Scoop)
-            var installed = (await Adb(adb, ["-s", d, "shell", "pm", "path", "net.oxog.phonebox.deskpanel"], ct, anyExit: true)).Contains("package:");
+            var installed = (await Adb(adb, ["-s", d, "shell", "pm", "path", "com.lordsigfrid.nikodeck"], ct, anyExit: true)).Contains("package:");
             _missingApp = installed ? _missingApp.Where(x => x != d).ToArray() : _missingApp.Union([d]).ToArray();
-            if (!installed) { Report($"{d}: the PhoneBox app is not installed (Settings › General › Install the phone app)"); continue; }
+            if (!installed) { Report($"{d}: the NikoDeck app is not installed (Settings › General › Install the phone app)"); continue; }
             if (!keyed) await ReadKeyAsync(adb, d, ct);
             if (ruled) { await LightIfNew(d, adb, "phone reconnected", ct); continue; }
             // the phone had a rule already: this agent restarted (its USB port changed), the phone was not plugged in now
@@ -1532,7 +1532,7 @@ public sealed partial class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log,
                 if (!r.Contains("Success")) { NoteStepRefused(d, "home"); continue; }
                 _stepRefused.Remove($"{d}:home");
                 _homeSet.Add(d);
-                log.LogInformation("{Device}: PhoneBox is now the home app", d);
+                log.LogInformation("{Device}: NikoDeck is now the home app", d);
             }
         }
         else _homeSet.Clear();
@@ -1631,7 +1631,7 @@ public sealed partial class AdbReverse(ConfigStore cfg, ILogger<AdbReverse> log,
         }
         usb.Forget(d);
         if (!_oldApp.Add(d)) return;
-        log.LogWarning("{Device}: the PhoneBox app on the phone is too old for this agent's USB connection; update it from the settings page", d);
+        log.LogWarning("{Device}: the NikoDeck app on the phone is too old for this agent's USB connection; update it from the settings page", d);
         // it can't report its version over USB any more, so the update check takes it from here
         if (UsbLink.ParseVersionName(dump) is { } version && !UpdateService.AppFromPlayOn(dump)) UpdateService.AppVersion ??= version;
     }

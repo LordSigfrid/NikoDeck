@@ -31,7 +31,7 @@ class StoreTest {
     @Test
     fun cannotInstallApps() {
         assertTrue(BuildConfig.FROM_PLAY)
-        assertEquals("net.oxog.phonebox.deskpanel", context.packageName)
+        assertEquals("com.lordsigfrid.nikodeck", context.packageName)
         assertTrue(Manifest.permission.INTERNET in permissions())
         assertFalse(Manifest.permission.REQUEST_INSTALL_PACKAGES in permissions())
         assertFalse(hasUpdateReceiver())

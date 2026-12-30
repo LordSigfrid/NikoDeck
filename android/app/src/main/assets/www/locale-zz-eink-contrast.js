@@ -1,5 +1,5 @@
 'use strict';
-// PhoneBox interface translations for E-ink's High contrast choice (#2273).
+// NikoDeck interface translations for E-ink's High contrast choice (#2273).
 // Loads after locale-zz-night.js and uses its deep merge (check-release.py parses the literal below).
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
   "tr": {"strings": {"s.display.eInkContrast": "Yüksek kontrast (Beyaz tema)"}},

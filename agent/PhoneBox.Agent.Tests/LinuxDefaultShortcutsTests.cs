@@ -8,7 +8,7 @@ public class LinuxDefaultShortcutsTests
     // The same shape as config.default.linux.json: comments, one shortcut per line, the last line without a comma.
     private const string Defaults = """
         {
-          // PhoneBox settings. Easiest to edit at http://127.0.0.1:8765.
+          // NikoDeck settings. Easiest to edit at http://127.0.0.1:8765.
           "deviceSerial": null,
           // Shortcut keys. The phone only sends the "id"; commands live in this file only.
           "shortcuts": [

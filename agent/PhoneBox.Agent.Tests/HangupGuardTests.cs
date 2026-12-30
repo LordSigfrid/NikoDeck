@@ -44,7 +44,7 @@ public class HangupGuardTests
     [Fact]
     public void AProcessThatCannotOpenItsTerminalHasNone()
     {
-        // launchd, systemd and PhoneBox.app start the agent without a controlling terminal: opening /dev/tty fails
+        // launchd, systemd and NikoDeck.app start the agent without a controlling terminal: opening /dev/tty fails
         var missing = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"), "tty");
         Assert.False(HangupGuard.HasTerminal(missing));
     }

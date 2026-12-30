@@ -64,7 +64,7 @@ public sealed class TrelloMonitor : BackgroundService
         _log = log;
         _time = time;
         _http = new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(20), MaxResponseContentBufferSize = 4 * 1024 * 1024 };
-        _http.DefaultRequestHeaders.UserAgent.ParseAdd("PhoneBox/" + AppPaths.Version);
+        _http.DefaultRequestHeaders.UserAgent.ParseAdd("NikoDeck/" + AppPaths.Version);
     }
 
     internal static TrelloSnapshot Empty(string? error) => new(false, error, null, []);

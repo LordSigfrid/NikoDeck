@@ -4,7 +4,7 @@ using PhoneBox.Agent;
 using Xunit;
 
 /// <summary>
-/// WorkBuddy's Elicitation hook is set up by hand — PhoneBox does not write it. These tests
+/// WorkBuddy's Elicitation hook is set up by hand — NikoDeck does not write it. These tests
 /// cover the generated JSON snippet (it names the agent's port) and the read-only check
 /// (found / portMatches / shapeOk, each null when it cannot be determined).
 /// </summary>

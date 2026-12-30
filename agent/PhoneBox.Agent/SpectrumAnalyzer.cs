@@ -549,7 +549,7 @@ public sealed class SpectrumAnalyzer(ConfigStore config, ILogger<SpectrumAnalyze
     internal static IReadOnlyList<string> ParecArgs(string monitor) =>
     [
         "--raw", "--format=s16le", $"--rate={LinuxRate}", "--channels=2", "--latency-msec=20",
-        "--client-name=PhoneBox", "--stream-name=PhoneBox spectrum",
+        "--client-name=NikoDeck", "--stream-name=NikoDeck spectrum",
         "--property=node.dont-reconnect=true", "--property=node.dont-fallback=true", $"--device={monitor}",
     ];
 
@@ -561,7 +561,7 @@ public sealed class SpectrumAnalyzer(ConfigStore config, ILogger<SpectrumAnalyze
     internal static IReadOnlyList<string> ParecStreamArgs(string sinkInput) =>
     [
         "--raw", "--format=s16le", $"--rate={LinuxRate}", "--channels=2", "--latency-msec=20",
-        "--client-name=PhoneBox", "--stream-name=PhoneBox spectrum",
+        "--client-name=NikoDeck", "--stream-name=NikoDeck spectrum",
         "--property=node.dont-reconnect=true", "--property=node.dont-fallback=true", $"--monitor-stream={sinkInput}",
     ];
 
@@ -655,7 +655,7 @@ public sealed class SpectrumAnalyzer(ConfigStore config, ILogger<SpectrumAnalyze
     }
 
     /// <summary>For tests: starts the capture's reader (Thread.Start can fail when resources run out).</summary>
-    internal Action<ThreadStart> StartReader { get; init; } = read => new Thread(read) { IsBackground = true, Name = "PhoneBox spectrum" }.Start();
+    internal Action<ThreadStart> StartReader { get; init; } = read => new Thread(read) { IsBackground = true, Name = "NikoDeck spectrum" }.Start();
 
     private void Read(System.Diagnostics.Process process, int capture)
     {

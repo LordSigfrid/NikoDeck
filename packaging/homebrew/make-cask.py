@@ -5,10 +5,10 @@
 
 Casks/phonebox.rb makes this repository a tap, as bucket/ makes it a Scoop bucket:
 
-    brew tap ersinkoc/phonebox https://github.com/ersinkoc/phonebox
-    brew install --cask ersinkoc/phonebox/phonebox
+    brew tap LordSigfrid/NikoDeck https://github.com/LordSigfrid/NikoDeck
+    brew install --cask LordSigfrid/NikoDeck/phonebox
 
-The release workflow runs this script for every published release. PhoneBox.app is signed but not notarized, so it can't
+The release workflow runs this script for every published release. NikoDeck.app is signed but not notarized, so it can't
 be in Homebrew's own cask list, and the cask says how to allow its first start instead of working around Gatekeeper.
 The app updates itself (auto_updates), and its uninstall removes its own "Start at Login" item; the settings go only with
 --zap. The names below are the app's: the bundle identifier of tools/make-macos-dmg.sh, the login item of
@@ -30,23 +30,23 @@ cask "phonebox" do
   sha256 arm:   "{arm}",
          intel: "{intel}"
 
-  url "https://github.com/ersinkoc/phonebox/releases/download/v#{{version}}/PhoneBox-#{{version}}-osx-#{{arch}}.dmg"
-  name "PhoneBox"
+  url "https://github.com/LordSigfrid/NikoDeck/releases/download/v#{{version}}/NikoDeck-#{{version}}-osx-#{{arch}}.dmg"
+  name "NikoDeck"
   desc "Desk panel for this computer on an old Android phone"
-  homepage "https://github.com/ersinkoc/phonebox"
+  homepage "https://github.com/LordSigfrid/NikoDeck"
 
   auto_updates true
   depends_on macos: :monterey
 
-  app "PhoneBox.app"
+  app "NikoDeck.app"
 
-  uninstall launchctl: "net.oxog.phonebox.app",
-            quit:      "net.oxog.phonebox.agent"
+  uninstall launchctl: "com.lordsigfrid.nikodeck.app",
+            quit:      "com.lordsigfrid.nikodeck.agent"
 
-  zap trash: "~/Library/Application Support/PhoneBox"
+  zap trash: "~/Library/Application Support/NikoDeck"
 
   caveats <<~EOS
-    PhoneBox is not notarized by Apple, so macOS blocks its first start.
+    NikoDeck is not notarized by Apple, so macOS blocks its first start.
     Open it once, then allow it in System Settings > Privacy & Security > Open Anyway.
 
     It lives in the menu bar; its settings are at http://127.0.0.1:8765.

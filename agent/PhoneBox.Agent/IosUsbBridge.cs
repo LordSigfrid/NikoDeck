@@ -77,7 +77,7 @@ public sealed class IosUsbBridge : BackgroundService
     /// </summary>
     internal static bool UsbmuxdPresent() => OperatingSystem.IsWindows() || UsbmuxdSockets.Any(File.Exists);
 
-    /// <summary>The loopback port of the iOS app's USB relay (USBLink.hostPort in ios/PhoneBox).</summary>
+    /// <summary>The loopback port of the iOS app's USB relay (USBLink.hostPort in ios/NikoDeck).</summary>
     internal const int PhonePort = 8765;
     /// <summary>Pipes kept ready: the app's URLSession opens only a handful of connections per host.</summary>
     internal const int PipeCount = 12;
@@ -299,8 +299,8 @@ public sealed class IosUsbBridge : BackgroundService
         <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
         <plist version="1.0"><dict>
         <key>MessageType</key><string>ListDevices</string>
-        <key>ClientVersionString</key><string>PhoneBox</string>
-        <key>ProgName</key><string>PhoneBox</string>
+        <key>ClientVersionString</key><string>NikoDeck</string>
+        <key>ProgName</key><string>NikoDeck</string>
         <key>kLibUSBMuxVersion</key><integer>3</integer>
         </dict></plist>
         """;
@@ -312,8 +312,8 @@ public sealed class IosUsbBridge : BackgroundService
         <key>MessageType</key><string>Connect</string>
         <key>DeviceID</key><integer>{deviceId}</integer>
         <key>PortNumber</key><integer>{SwappedPhonePort}</integer>
-        <key>ClientVersionString</key><string>PhoneBox</string>
-        <key>ProgName</key><string>PhoneBox</string>
+        <key>ClientVersionString</key><string>NikoDeck</string>
+        <key>ProgName</key><string>NikoDeck</string>
         </dict></plist>
         """;
 

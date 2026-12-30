@@ -81,7 +81,7 @@ test('the install button shows progress, elapsed time and a completion state whi
   await expect(card.locator('#dshPluginBtn')).toHaveText('Install plugin…');
   await expect(card.locator('#dshPluginBtn')).toHaveAttribute('aria-disabled', 'true');
   await expect(card.locator('#dshPluginState')).toContainText('Install plugin…');
-  await expect(card.locator('#dshPluginHint')).toContainText('Keep PhoneBox and DeepSeek Harness open');
+  await expect(card.locator('#dshPluginHint')).toContainText('Keep NikoDeck and DeepSeek Harness open');
   await expect(card.locator('#dshPluginState')).toContainText(/Install plugin… · [1-9]\d*s/);
   await expect(card.locator('#dshPluginState')).toHaveText('Installed in this profile', { timeout: 5000 });
   await expect(card.locator('#dshPluginBtn')).toHaveText('Remove plugin');
@@ -103,7 +103,7 @@ test('a failed install is shown in the card instead of silently returning to the
     };
   });
   await card.locator('#dshPluginBtn').click();
-  await expect(card.locator('#dshPluginState')).toHaveText('Could not install or remove the plugin. Check the PhoneBox log and try again.');
+  await expect(card.locator('#dshPluginState')).toHaveText('Could not install or remove the plugin. Check the NikoDeck log and try again.');
   await expect(card.locator('#dshPluginBtn')).toHaveText('Install plugin');
   await expect(card.locator('#dshPluginBtn')).toHaveAttribute('aria-disabled', 'false');
 });
@@ -115,12 +115,12 @@ test('the desktop profile offers the no-restart DSH Plugins page route with a co
   const manual = card.locator('#dshManualInstall');
   await expect(manual).toBeVisible();
   await card.locator('#dshManualInstall summary').click();
-  await expect(manual.locator('#dshPluginPath')).toHaveText('C:/Users/me/AppData/Local/PhoneBox/dsh-plugin');
+  await expect(manual.locator('#dshPluginPath')).toHaveText('C:/Users/me/AppData/Local/NikoDeck/dsh-plugin');
   await expect(manual).toContainText('Add plugin');
   await expect(manual).toContainText('Enable now');
   await card.locator('#dshPluginCopy').click();
   await expect(card.locator('#dshPluginCopy')).toHaveText('✓');
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('C:/Users/me/AppData/Local/PhoneBox/dsh-plugin');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('C:/Users/me/AppData/Local/NikoDeck/dsh-plugin');
   await card.locator('#dshPluginTarget').selectOption('web');
   await expect(manual).toBeHidden();
   await card.locator('#dshPluginTarget').selectOption('desktop');

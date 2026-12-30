@@ -1,5 +1,5 @@
 'use strict';
-// PhoneBox interface translations for the Task board widget (Trello), its settings and its rule (docs/TRELLO.md). See
+// NikoDeck interface translations for the Task board widget (Trello), its settings and its rule (docs/TRELLO.md). See
 // docs/DEVELOPMENT.md for the locale checks.
 // Loads after locale-zz-night.js and uses its deep merge (check-release.py parses the literal below).
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {

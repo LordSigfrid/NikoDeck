@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-GitHub Copilot CLI -> PhoneBox: shows whether a Copilot CLI session is working, has finished its turn or needs your
+GitHub Copilot CLI -> NikoDeck: shows whether a Copilot CLI session is working, has finished its turn or needs your
 attention, through the webhook API. Copilot CLI runs it from its hooks; see docs/COPILOT-CLI.md.
 
     copilot-cli-bridge.py working|finished|attention [--notify] [--check]
@@ -9,13 +9,13 @@ attention, through the webhook API. Copilot CLI runs it from its hooks; see docs
     --notify   also show a notification on the phone
     --check    for trying it by hand: report what happened and exit 1 on failure (hooks stay silent and exit 0)
 
-working, finished and attention send only the state to PhoneBox, which shows how long ago it arrived. Their hook input
+working, finished and attention send only the state to NikoDeck, which shows how long ago it arrived. Their hook input
 on stdin (prompt, folder, session) is read and thrown away, never parsed.
 
 approve is Copilot CLI's permissionRequest hook (Remote Approval): it sends the tool and its redacted arguments to
-PhoneBox, waits for Approve or Decline on the phone and prints Copilot CLI's decision as one JSON object. Anything that
-is not a verified approval (a decline, the deadline, PhoneBox out of reach, an answer it cannot read) prints deny; it
-never waits past the deadline. When PhoneBox says it has no phone to ask (or Ask on the phone is off), it prints nothing
+NikoDeck, waits for Approve or Decline on the phone and prints Copilot CLI's decision as one JSON object. Anything that
+is not a verified approval (a decline, the deadline, NikoDeck out of reach, an answer it cannot read) prints deny; it
+never waits past the deadline. When NikoDeck says it has no phone to ask (or Ask on the phone is off), it prints nothing
 and Copilot CLI asks in its own prompt. Prompts, transcripts, environment variables and tool output are never sent.
 
 Only the Python standard library is used.
@@ -141,7 +141,7 @@ def post(dest, path, body):
 APPROVAL_PATH = "/api/hooks/copilot/permission"
 DEFAULT_APPROVAL_TIMEOUT = 120
 MAX_POLL_FAILURES = 3
-TIMEOUT_MESSAGE = "Approval timed out. Automatically rejected by PhoneBox."
+TIMEOUT_MESSAGE = "Approval timed out. Automatically rejected by NikoDeck."
 # What is kept of each tool's arguments: only what the decision needs. Any other tool keeps its arguments, redacted.
 KEEP = {
     "bash": ("command", "description", "requestSandboxBypass"),
@@ -293,7 +293,7 @@ def build_request(event, redact, timeout):
 def verdict(allow, message=None):
     if allow:
         return {"behavior": "allow"}
-    return {"behavior": "deny", "message": message or "Request rejected from PhoneBox", "interrupt": False}
+    return {"behavior": "deny", "message": message or "Request rejected from NikoDeck", "interrupt": False}
 
 
 def summary(req):
@@ -314,11 +314,11 @@ def wait_for_decision(dest, req, deadline, interval):
     path = f"{APPROVAL_PATH}/{rid}?session={quote(req['session_id'], safe='')}"
     status, body = call(dest, "POST", APPROVAL_PATH, req, deadline)
     if status != 200:
-        raise BridgeError(f"PhoneBox did not accept the request (HTTP {status})")
+        raise BridgeError(f"NikoDeck did not accept the request (HTTP {status})")
     failures = 0
     while True:
         if not isinstance(body, dict) or body.get("request_id") != rid:
-            raise BridgeError("PhoneBox answered something other than this request")
+            raise BridgeError("NikoDeck answered something other than this request")
         state = body.get("status")
         # an approval needs both fields to agree; anything unclear below is a denial
         if state == "approved" and body.get("decision") == "approved":
@@ -333,7 +333,7 @@ def wait_for_decision(dest, req, deadline, interval):
         if state == "skipped":
             return None
         if state != "pending":
-            raise BridgeError(f"PhoneBox answered an unknown status: {state!r}")
+            raise BridgeError(f"NikoDeck answered an unknown status: {state!r}")
         remaining = deadline - time.monotonic()
         if remaining <= 0:
             raise Expired()
@@ -343,14 +343,14 @@ def wait_for_decision(dest, req, deadline, interval):
         except (OSError, http.client.HTTPException, BridgeError):
             failures += 1
             if failures >= MAX_POLL_FAILURES:
-                raise BridgeError("lost the connection to PhoneBox")
+                raise BridgeError("lost the connection to NikoDeck")
             body = {"request_id": rid, "status": "pending"}
             continue
         failures = 0
         if status == 404:
-            raise BridgeError("PhoneBox no longer knows this request")
+            raise BridgeError("NikoDeck no longer knows this request")
         if status != 200:
-            raise BridgeError(f"PhoneBox answered HTTP {status}")
+            raise BridgeError(f"NikoDeck answered HTTP {status}")
 
 
 def cancel(dest, req):
@@ -398,11 +398,11 @@ def approve():
     except Expired:
         return verdict(False, TIMEOUT_MESSAGE)
     except Terminated:
-        return verdict(False, "Approval was interrupted. Automatically rejected by PhoneBox.")
+        return verdict(False, "Approval was interrupted. Automatically rejected by NikoDeck.")
     except Exception as e:
         # anything that is not a verified approval is a denial, never an allow
         print(f"copilot-cli-bridge: {e}", file=sys.stderr)
-        return verdict(False, "PhoneBox could not verify an approval: the request was rejected.")
+        return verdict(False, "NikoDeck could not verify an approval: the request was rejected.")
     finally:
         # a request nobody answered (deadline, interrupt, error) leaves the phone now instead of at its expiry
         if req is not None and dest is not None and not answered:
@@ -437,7 +437,7 @@ def main(argv):
         if notify:
             post(dest, "/api/notify", {"title": TITLE, "text": value, "level": level})
     except (BridgeError, OSError, ValueError, http.client.HTTPException) as e:
-        # A hook must never get in the way of Copilot CLI: when PhoneBox is not running, the hook just does nothing.
+        # A hook must never get in the way of Copilot CLI: when NikoDeck is not running, the hook just does nothing.
         if check:
             print(f"copilot-cli-bridge: {e}", file=sys.stderr)
             return 1

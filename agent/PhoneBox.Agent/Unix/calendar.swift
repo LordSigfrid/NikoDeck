@@ -1,8 +1,8 @@
 import EventKit
 import Foundation
 
-// PhoneBox calendar reader (PhoneBox Calendar.app/Contents/MacOS/PhoneBoxCalendar). Started by the PhoneBox agent, never by hand,
-// and always through LaunchServices (`open -W -n -a "PhoneBox Calendar.app" --args ...`): macOS decides calendar access for the
+// NikoDeck calendar reader (NikoDeck Calendar.app/Contents/MacOS/PhoneBoxCalendar). Started by the NikoDeck agent, never by hand,
+// and always through LaunchServices (`open -W -n -a "NikoDeck Calendar.app" --args ...`): macOS decides calendar access for the
 // app that LaunchServices started, so a program started straight from the agent would be refused, and never asked.
 //   PhoneBoxCalendar --authorize --result FILE
 //                                  asks macOS for access to the calendars (the only mode that may show the question)

@@ -1,4 +1,4 @@
-// PhoneBox interface translations for the GitHub widget's contributions calendar layout.
+// NikoDeck interface translations for the GitHub widget's contributions calendar layout.
 // Merged deeply into the other packs; loads after locale-zz-night.js.
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
   "en": {

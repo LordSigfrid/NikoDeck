@@ -1,4 +1,4 @@
-// PhoneBox interface translations for the custom font (Appearance › Font › Custom font, #1405). See docs/DEVELOPMENT.md for
+// NikoDeck interface translations for the custom font (Appearance › Font › Custom font, #1405). See docs/DEVELOPMENT.md for
 // the locale checks. Loads after locale-zz-night.js and uses its deep merge (check-release.py parses the literal below).
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
   "en": {

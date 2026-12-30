@@ -1,5 +1,5 @@
 'use strict';
-// PhoneBox interface translations for the extra entries of Other accounts (OpenCode Go, Kimi for Coding, StepFun, NaN Builders, Cline, Command Code).
+// NikoDeck interface translations for the extra entries of Other accounts (OpenCode Go, Kimi for Coding, StepFun, NaN Builders, Cline, Command Code).
 // Loads after locale-zz-night.js and uses its deep merge. See docs/DEVELOPMENT.md for the locale checks.
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
   "en": {"strings":{"s.quotas.accountsMoreHint":"OpenCode Go, Kimi for Coding, StepFun and NaN Builders are added with their API keys; Cline with its data folder (the one holding settings/providers.json) or its providers.json; Command Code with its app-state.json or the folder that holds it."}},

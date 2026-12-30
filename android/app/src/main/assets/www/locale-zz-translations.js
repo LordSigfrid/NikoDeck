@@ -1,4 +1,4 @@
-// PhoneBox interface translations for Settings › System › Translations (the report, the corrections, the notes and the export of the interface texts). See docs/DEVELOPMENT.md for the locale checks.
+// NikoDeck interface translations for Settings › System › Translations (the report, the corrections, the notes and the export of the interface texts). See docs/DEVELOPMENT.md for the locale checks.
 // Loads after locale-zz-night.js and uses its deep merge (check-release.py parses the literal below).
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
   "en": {

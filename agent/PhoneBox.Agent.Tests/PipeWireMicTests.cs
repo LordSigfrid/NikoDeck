@@ -33,7 +33,7 @@ public sealed class PipeWireMicTests : IDisposable
         Assert.Contains("--target=0", args);
         Assert.Contains("--latency=25ms", args);
         var props = args[args.ToList().IndexOf("-P") + 1];
-        foreach (var part in new[] { "media.class=Audio/Source ", "node.description=\"PhoneBox Mic\"", "node.always-process=true" }) Assert.Contains(part, props);
+        foreach (var part in new[] { "media.class=Audio/Source ", "node.description=\"NikoDeck Mic\"", "node.always-process=true" }) Assert.Contains(part, props);
         Assert.Contains("--latency=10ms", PipeWireMic.Args(10));
         Assert.Contains("--latency=40ms", PipeWireMic.Args(500));
     }
@@ -49,7 +49,7 @@ public sealed class PipeWireMicTests : IDisposable
         // it takes the first 60 ms of sound, then nothing for a while: what is written meanwhile must not pile up
         using (var mic = new PipeWireMic(Tool($"head -c {60 * ScrcpyAudio.BytesPerMs} > '{heard}.part'; mv '{heard}.part' '{heard}'; exec sleep 30"), [], buffer))
         {
-            Assert.Equal("PhoneBox Mic", mic.DeviceName);
+            Assert.Equal("NikoDeck Mic", mic.DeviceName);
             await Until(() => File.Exists(heard));
             var got = await File.ReadAllBytesAsync(heard);
             Assert.Equal(said, got[..said.Length]);
@@ -93,8 +93,8 @@ public sealed class PipeWireMicTests : IDisposable
     public void OutputName()
     {
         var c = new PhoneMicConfig { Endpoint = " Speakers " };
-        Assert.Equal(OperatingSystem.IsLinux() ? "PhoneBox Mic" : "Speakers", PhoneMic.OutputName(c));
-        Assert.Equal(OperatingSystem.IsLinux() ? "PhoneBox Mic" : "", PhoneMic.OutputName(new() { Endpoint = "" }));
+        Assert.Equal(OperatingSystem.IsLinux() ? "NikoDeck Mic" : "Speakers", PhoneMic.OutputName(c));
+        Assert.Equal(OperatingSystem.IsLinux() ? "NikoDeck Mic" : "", PhoneMic.OutputName(new() { Endpoint = "" }));
     }
 
     [Fact(DisplayName = "Set up on Linux looks for no cable: it turns the mic on, or says why PipeWire can't and changes nothing")]
@@ -112,7 +112,7 @@ public sealed class PipeWireMicTests : IDisposable
         Assert.Equal((false, "no PipeWire here", 0, false), (no.Ok, no.Message, fetched, store.Get().PhoneMic.Enabled));
         var yes = await Run(null);
         Assert.True(yes.Ok, yes.Message);
-        Assert.Contains("\"PhoneBox Mic\"", yes.Message);
+        Assert.Contains("\"NikoDeck Mic\"", yes.Message);
         Assert.DoesNotContain("CABLE", yes.Message);
         Assert.Equal((1, true), (fetched, store.Get().PhoneMic.Enabled));
 

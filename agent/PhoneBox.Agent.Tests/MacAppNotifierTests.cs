@@ -6,7 +6,7 @@ using PhoneBox.Agent;
 using Xunit;
 
 /// <summary>
-/// The PhoneBox notifier program: when it is built, how macOS permission is handled, and that every failure falls back to
+/// The NikoDeck notifier program: when it is built, how macOS permission is handled, and that every failure falls back to
 /// osascript. A fake runner stands in for swiftc, sips, iconutil, codesign and the program itself.
 /// </summary>
 public sealed class MacAppNotifierTests : IDisposable
@@ -187,7 +187,7 @@ public sealed class MacAppNotifierTests : IDisposable
     public async Task ABuildWhoseStampIsRightButWhoseAppIsIncompleteIsBuiltAgain()
     {
         await Notifier().PrepareAsync(CancellationToken.None);
-        File.Delete(Path.Combine(_dir, "PhoneBox.app", "Contents", "Info.plist"));   // cut short, or damaged
+        File.Delete(Path.Combine(_dir, "NikoDeck.app", "Contents", "Info.plist"));   // cut short, or damaged
         await Notifier().PrepareAsync(CancellationToken.None);
         Assert.Equal(2, _calls.Count(c => c.File == "/usr/bin/xcrun" && c.Args.Contains("swiftc")));
     }
@@ -272,9 +272,9 @@ public sealed class MacAppNotifierTests : IDisposable
         await Notifier().PrepareAsync(CancellationToken.None);
         Assert.Equal(NotifierBundle.IconsetSizes.Count, _calls.Count(c => c.File == "/usr/bin/sips"));
         Assert.Contains(_calls, c => c.File == "/usr/bin/codesign" && c.Args.Contains("--force"));
-        var plist = File.ReadAllText(Path.Combine(_dir, "PhoneBox.app", "Contents", "Info.plist"));
+        var plist = File.ReadAllText(Path.Combine(_dir, "NikoDeck.app", "Contents", "Info.plist"));
         Assert.Contains(NotifierBundle.BundleId, plist);
-        Assert.Contains("<string>PhoneBox</string>", plist);
+        Assert.Contains("<string>NikoDeck</string>", plist);
     }
 
     [Fact]
@@ -322,8 +322,8 @@ public sealed class MacAppNotifierRealBuildTests : IDisposable
         var inputs = MacAppNotifier.EmbeddedInputs()!.Value;
         Assert.True(await notifier.BuildAsync(inputs.Source, inputs.Icon, NotifierBundle.Version(inputs.Source, inputs.Icon), CancellationToken.None));
         Assert.True(File.Exists(notifier.ExecutablePath));
-        Assert.True(File.Exists(Path.Combine(_dir, "PhoneBox.app", "Contents", "Resources", "PhoneBox.icns")));
-        Assert.Equal("0", (Sh.Run("/usr/bin/codesign", "-v", Path.Combine(_dir, "PhoneBox.app")) is not null ? "0" : "1"));
+        Assert.True(File.Exists(Path.Combine(_dir, "NikoDeck.app", "Contents", "Resources", "PhoneBox.icns")));
+        Assert.Equal("0", (Sh.Run("/usr/bin/codesign", "-v", Path.Combine(_dir, "NikoDeck.app")) is not null ? "0" : "1"));
         // a request that is not JSON ends the program with 2 before it asks macOS for anything
         var psi = new System.Diagnostics.ProcessStartInfo(notifier.ExecutablePath);
         var result = await ToolProcess.RunAsync(psi, TimeSpan.FromSeconds(20), CancellationToken.None, "this is not json");

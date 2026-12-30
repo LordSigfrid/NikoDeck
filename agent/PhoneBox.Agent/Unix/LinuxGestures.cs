@@ -5,8 +5,8 @@ namespace PhoneBox.Agent;
 /// <summary>
 /// The Trackpad widget's multi-finger gestures on Linux (#2286). Each one is played on a virtual multi-touch touchpad made
 /// through <c>/dev/uinput</c>, so libinput sees an ordinary touchpad gesture and the desktop does what its own touchpad
-/// gestures do (Hyprland's <c>gesture</c> lines, say): PhoneBox decides nothing about what a gesture means.
-/// It needs write access to <c>/dev/uinput</c>, the same access ydotool's service has. PhoneBox never asks for root nor
+/// gestures do (Hyprland's <c>gesture</c> lines, say): NikoDeck decides nothing about what a gesture means.
+/// It needs write access to <c>/dev/uinput</c>, the same access ydotool's service has. NikoDeck never asks for root nor
 /// changes permissions: without that access the gestures are ignored, with one line in the log.
 /// Two-finger scrolling can go through the same pad (#2313): two fingers go down on the first scroll, move by each one and
 /// lift after a short pause, so the desktop and the apps get touchpad scrolling (back/forward swipes, their own coasting).
@@ -510,7 +510,7 @@ internal static class LinuxGestures
                 var abs = new UinputAbsSetup { Code = code, Maximum = max, Resolution = resolution };
                 if (ioctl(fd, UI_ABS_SETUP, ref abs) < 0) throw Failed("UI_ABS_SETUP");
             }
-            var setup = new UinputSetup { BusType = 0x18 /* BUS_I2C, as a laptop's touchpad */, Vendor = 0x1209, Product = 0x7070, Version = 1, Name = "PhoneBox Trackpad" };
+            var setup = new UinputSetup { BusType = 0x18 /* BUS_I2C, as a laptop's touchpad */, Vendor = 0x1209, Product = 0x7070, Version = 1, Name = "NikoDeck Trackpad" };
             if (ioctl(fd, UI_DEV_SETUP, ref setup) < 0) throw Failed("UI_DEV_SETUP");
             if (ioctl(fd, UI_DEV_CREATE, 0) < 0) throw Failed("UI_DEV_CREATE");
         }

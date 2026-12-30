@@ -46,7 +46,7 @@ internal static class OpenCodeChat
 
     static OpenCodeChat()
     {
-        Http.DefaultRequestHeaders.UserAgent.ParseAdd("PhoneBox/" + AppPaths.Version);
+        Http.DefaultRequestHeaders.UserAgent.ParseAdd("NikoDeck/" + AppPaths.Version);
     }
 
     private static HttpRequestMessage Authed(HttpMethod method, string url, OpenCodeApprovals.ServiceInfo service, string? body = null)

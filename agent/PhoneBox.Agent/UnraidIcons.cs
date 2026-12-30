@@ -36,7 +36,7 @@ internal sealed class UnraidIcons(HttpMessageHandler? handler = null) : IDisposa
             AutomaticDecompression = DecompressionMethods.All,
             ConnectCallback = RadioBrowserDirectory.ConnectPublicEndpointAsync,
         }) { Timeout = Timeout.InfiniteTimeSpan }; // the limit is per picture, its body included
-        http.DefaultRequestHeaders.UserAgent.ParseAdd("PhoneBox/" + AppPaths.Version);
+        http.DefaultRequestHeaders.UserAgent.ParseAdd("NikoDeck/" + AppPaths.Version);
         return http;
     }
 

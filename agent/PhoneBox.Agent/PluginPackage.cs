@@ -385,7 +385,7 @@ public static partial class PluginBundle
 
     /// <summary>The languages the bundle holds for <paramref name="lang"/>, in the lookup order of docs/PLUGINS-DESIGN.md
     /// section 8 as far as the plugin ships them: the exact code (<c>pt-BR</c>), its base (<c>pt</c>) and English. A
-    /// language PhoneBox does not have, or one the plugin does not ship, falls back to English alone.</summary>
+    /// language NikoDeck does not have, or one the plugin does not ship, falls back to English alone.</summary>
     public static IReadOnlyList<string> Chain(LoadedPlugin p, string? lang)
     {
         var chain = new List<string>(3);

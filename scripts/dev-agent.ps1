@@ -7,7 +7,7 @@
   restart  stop and start it, without building
   build    stop it, build it and start it
 
-  Only the agent built in this checkout is stopped: an installed PhoneBox, or one from another checkout, keeps running.
+  Only the agent built in this checkout is stopped: an installed NikoDeck, or one from another checkout, keeps running.
   Anything after the action goes to the agent, for example a settings file and port of its own (see "Isolated agent
   runs" in docs/DEVELOPMENT.md).
 .EXAMPLE
@@ -22,10 +22,10 @@ param(
 $ErrorActionPreference = 'Stop'
 $framework = 'net10.0-windows10.0.19041.0'
 $project = Join-Path (Split-Path $PSScriptRoot) 'agent\PhoneBox.Agent'
-$exe = Join-Path $project "bin\Debug\$framework\PhoneBoxAgent.exe"
+$exe = Join-Path $project "bin\Debug\$framework\NikoDeck.exe"
 
 # By path, not by name alone: the installed agent has the same name
-function Get-DevAgent { @(Get-Process PhoneBoxAgent -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $exe }) }
+function Get-DevAgent { @(Get-Process NikoDeck -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $exe }) }
 
 function Stop-DevAgent {
     $running = Get-DevAgent
@@ -48,7 +48,7 @@ function Start-DevAgent {
     if ($AgentArgs) { $options.ArgumentList = @($AgentArgs | ForEach-Object { if ($_ -match '\s') { "`"$_`"" } else { $_ } }) }
     $agent = Start-Process @options
     # an agent that finds its port taken, or another one running, ends right away
-    if ($agent.WaitForExit(3000)) { throw "The agent stopped right after it started (exit code $($agent.ExitCode)). Is another PhoneBox agent running?" }
+    if ($agent.WaitForExit(3000)) { throw "The agent stopped right after it started (exit code $($agent.ExitCode)). Is another NikoDeck agent running?" }
     Write-Host "Agent started (process $($agent.Id))."
 }
 

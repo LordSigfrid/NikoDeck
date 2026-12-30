@@ -194,7 +194,7 @@ public sealed class OpenRgbTests
         await f.Monitor.PollOnce(default);
         Assert.Equal(["Keyboard on=True", "Memory on=True"], f.Phone().Select(l => $"{l.Name} on={l.On}"));
         Assert.Equal(["Evening", "Work"], f.Offers().Select(p => p.Name));
-        Assert.Equal(["name PhoneBox\0"], f.Server.Calls);
+        Assert.Equal(["name NikoDeck\0"], f.Server.Calls);
         var sent = JsonSerializer.Serialize(f.Phone());
         Assert.DoesNotContain("K1", sent);
         Assert.DoesNotContain("hidraw", sent);

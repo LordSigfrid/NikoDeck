@@ -3,7 +3,7 @@ import { W } from '../registry.js';
 import { gameInitials } from './steam-library.js';
 
 // ---------------------------------------------------------------- games (live FPS and play time, pushed by the collector)
-// The companion collector is PhoneBox Games Tab by lucasaz (https://github.com/lucasaz/phonebox-games-tab, MIT):
+// The companion collector is NikoDeck Games Tab by lucasaz (https://github.com/lucasaz/phonebox-games-tab, MIT):
 // it counts frames through Windows ETW, works out which game is in front (Steam, Xbox/Game Pass, Epic, GOG or a
 // plain program) and pushes "game" (every second while playing), "playing" and "gamestats" to /api/push. This
 // widget only draws what it pushes, next to the computer's own hardware numbers from the agent state. Without the

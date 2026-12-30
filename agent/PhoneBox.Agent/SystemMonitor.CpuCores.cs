@@ -10,7 +10,7 @@ public sealed partial class SystemMonitor
 
     private static readonly HashSet<string> CpuClockMetrics = ["cpuclock", "cpuclockavg", "cpuclockcore"];
 
-    /// <summary>Whether each core is read by PhoneBox itself: while an enabled page shows CPU details (#1013), or on
+    /// <summary>Whether each core is read by NikoDeck itself: while an enabled page shows CPU details (#1013), or on
     /// Linux while an enabled page shows a CPU clock metric.</summary>
     internal static bool CpuCoresWanted(AgentConfig cfg) => CpuCoresWanted(cfg, OperatingSystem.IsLinux());
 

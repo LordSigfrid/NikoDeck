@@ -1,5 +1,5 @@
 'use strict';
-// PhoneBox interface translations for the Quota ring layouts and multi-limit options (#1574).
+// NikoDeck interface translations for the Quota ring layouts and multi-limit options (#1574).
 // Loads after locale-zz-night.js and uses its deep merge (check-release.py parses the literal below).
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
   "en": {"catalog":{"Up to three AI usage limits as rings or bars with the pace marker.":"Up to three AI usage limits as rings or bars with the pace marker.","Single ring":"Single ring","Dual ring":"Dual ring","Horizontal bars":"Horizontal bars","Auto":"Auto","Second limit":"Second limit","Third limit":"Third limit","None":"None"}},

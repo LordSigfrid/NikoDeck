@@ -10,7 +10,7 @@ public sealed class AgentSwapTests : IDisposable
 
     public AgentSwapTests()
     {
-        Write(Install, "PhoneBoxAgent.exe", "old exe");
+        Write(Install, "NikoDeck.exe", "old exe");
         Write(Install, "a.dll", "old a");
         Write(Install, "b.dll", "old b");
         Write(Install, "keep.json", "user file");
@@ -20,7 +20,7 @@ public sealed class AgentSwapTests : IDisposable
     private void Stage()
     {
         if (Directory.Exists(Staging)) Directory.Delete(Staging, true);
-        Write(Staging, "PhoneBoxAgent.exe", "new exe");
+        Write(Staging, "NikoDeck.exe", "new exe");
         Write(Staging, "a.dll", "new a");
         Write(Staging, "b.dll", "new b");
         Write(Staging, "sub/c.dll", "new c");
@@ -39,7 +39,7 @@ public sealed class AgentSwapTests : IDisposable
     public void EveryFileIsSwappedAndTheOldOnesPutAside()
     {
         AgentSwap.Apply(Staging, Install);
-        Assert.Equal("new exe", Read("PhoneBoxAgent.exe"));
+        Assert.Equal("new exe", Read("NikoDeck.exe"));
         Assert.Equal("new c", Read("sub/c.dll"));
         Assert.Equal("old a", Read("a.dll.old"));
         Assert.Equal("user file", Read("keep.json"));
@@ -74,8 +74,8 @@ public sealed class AgentSwapTests : IDisposable
         FailAt = 3; // b.dll put aside: a scan holds it
         var ex = Swap((n, _, _) => Fails(n));
         Assert.Equal("in use", ex.Message);
-        Assert.Equal("old exe", Read("PhoneBoxAgent.exe"));
-        Assert.DoesNotContain(_moved, m => m.Contains("PhoneBoxAgent.exe")); // last in the order: never touched
+        Assert.Equal("old exe", Read("NikoDeck.exe"));
+        Assert.DoesNotContain(_moved, m => m.Contains("NikoDeck.exe")); // last in the order: never touched
         Assert.Equal("old a", Read("a.dll"));
         Assert.Equal("old b", Read("b.dll"));
         Assert.False(File.Exists(Path.Combine(Install, "sub", "c.dll")));
@@ -97,9 +97,9 @@ public sealed class AgentSwapTests : IDisposable
     public void AnExecutableWhoseOldCopyNeverMovesBackIsStillThere_ACopyOfIt()
     {
         FailAt = 7; // the executable in
-        var ex = Swap((n, from, to) => Fails(n) || (Is(from, "PhoneBoxAgent.exe.old") && Is(to, "PhoneBoxAgent.exe")));
+        var ex = Swap((n, from, to) => Fails(n) || (Is(from, "NikoDeck.exe.old") && Is(to, "NikoDeck.exe")));
         Assert.Equal("in use", ex.Message);
-        Assert.Equal("old exe", Read("PhoneBoxAgent.exe")); // never missing
+        Assert.Equal("old exe", Read("NikoDeck.exe")); // never missing
         Assert.Equal("old a", Read("a.dll"));
         Assert.False(File.Exists(Path.Combine(Install, "sub", "c.dll")));
         Assert.Equal(AgentSwap.Tries - 1, _pauses);
@@ -114,7 +114,7 @@ public sealed class AgentSwapTests : IDisposable
         Assert.Equal("new a", Read("a.dll")); // the new one went back
         Assert.Equal("old a", Read("a.dll.old"));
         Assert.Equal("old b", Read("b.dll")); // the rest is put back
-        Assert.Equal("old exe", Read("PhoneBoxAgent.exe"));
+        Assert.Equal("old exe", Read("NikoDeck.exe"));
     }
 
     [Fact]
@@ -195,17 +195,17 @@ public sealed class AgentSwapTests : IDisposable
     public void ASecondTryAfterAFailedOneWorks_EvenWithTheFirstTrysRunningImageStillAside()
     {
         // the first try put the running exe aside and then failed: on Windows that .old is the running image, in use
-        File.Move(Path.Combine(Install, "PhoneBoxAgent.exe"), Path.Combine(Install, "PhoneBoxAgent.exe.old"));
-        File.WriteAllText(Path.Combine(Install, "PhoneBoxAgent.exe"), "old exe, put back");
-        using (File.Open(Path.Combine(Install, "PhoneBoxAgent.exe.old"), FileMode.Open, FileAccess.Read, FileShare.Read))
+        File.Move(Path.Combine(Install, "NikoDeck.exe"), Path.Combine(Install, "NikoDeck.exe.old"));
+        File.WriteAllText(Path.Combine(Install, "NikoDeck.exe"), "old exe, put back");
+        using (File.Open(Path.Combine(Install, "NikoDeck.exe.old"), FileMode.Open, FileAccess.Read, FileShare.Read))
         {
             AgentSwap.Apply(Staging, Install);
         }
-        Assert.Equal("new exe", Read("PhoneBoxAgent.exe"));
+        Assert.Equal("new exe", Read("NikoDeck.exe"));
         Assert.Equal("new b", Read("b.dll"));
         // on Windows the one in use stayed, and the new one aside took the next free name; both end in .old
-        Assert.All(Directory.EnumerateFiles(Install, "PhoneBoxAgent.exe*old"), f => Assert.EndsWith(".old", f));
-        Assert.Contains(Directory.EnumerateFiles(Install, "PhoneBoxAgent.exe*old"), f => File.ReadAllText(f) == "old exe, put back");
+        Assert.All(Directory.EnumerateFiles(Install, "NikoDeck.exe*old"), f => Assert.EndsWith(".old", f));
+        Assert.Contains(Directory.EnumerateFiles(Install, "NikoDeck.exe*old"), f => File.ReadAllText(f) == "old exe, put back");
     }
 
     [Fact]

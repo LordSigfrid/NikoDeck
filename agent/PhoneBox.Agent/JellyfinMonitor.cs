@@ -70,7 +70,7 @@ public sealed class JellyfinMonitor : IDisposable
         _log = log;
         // the deadline of each read covers the body too, which HttpClient.Timeout does not
         _http = new HttpClient(handler) { Timeout = Timeout.InfiniteTimeSpan };
-        _http.DefaultRequestHeaders.UserAgent.ParseAdd("PhoneBox/" + AppPaths.Version);
+        _http.DefaultRequestHeaders.UserAgent.ParseAdd("NikoDeck/" + AppPaths.Version);
         _now = now ?? (() => Environment.TickCount64); // not the time of day: setting the clock back must not keep an old answer
         _limit = limit ?? TimeSpan.FromSeconds(8);
     }

@@ -37,27 +37,27 @@
         <value>Kein Telefon angeschlossen</value>
     </data>
     <data xml:space="preserve" name="tooltipConnected">
-        <value>PhoneBox — Telefon verbunden</value>
+        <value>NikoDeck — Telefon verbunden</value>
     </data>
     <data xml:space="preserve" name="tooltipWaiting">
-        <value>PhoneBox — Warten auf Telefon</value>
+        <value>NikoDeck — Warten auf Telefon</value>
     </data>
     <data xml:space="preserve" name="autostartError">
         <value>Die Startverknüpfung konnte nicht geändert werden: {0}</value>
     </data>
     <data xml:space="preserve" name="portTaken">
-        <value>PhoneBox kann nicht starten: Port {0} wird von {1} verwendet. Schließen Sie dieses Programm und starten Sie PhoneBox erneut.</value>
+        <value>NikoDeck kann nicht starten: Port {0} wird von {1} verwendet. Schließen Sie dieses Programm und starten Sie NikoDeck erneut.</value>
     </data>
     <data xml:space="preserve" name="portTakenUnknown">
-        <value>PhoneBox kann nicht starten: Ein anderes Programm verwendet Port {0}. Schließen Sie dieses Programm und starten Sie PhoneBox erneut.</value>
+        <value>NikoDeck kann nicht starten: Ein anderes Programm verwendet Port {0}. Schließen Sie dieses Programm und starten Sie NikoDeck erneut.</value>
     </data>
     <data xml:space="preserve" name="portReserved">
-        <value>PhoneBox kann nicht starten: Port {0} ist von Windows reserviert. Ein Neustart des Computers gibt ihn meist frei. Reservierte Ports auflisten mit: netsh interface ipv4 show excludedportrange protocol=tcp</value>
+        <value>NikoDeck kann nicht starten: Port {0} ist von Windows reserviert. Ein Neustart des Computers gibt ihn meist frei. Reservierte Ports auflisten mit: netsh interface ipv4 show excludedportrange protocol=tcp</value>
     </data>
     <data xml:space="preserve" name="usbWaiting">
         <value>{0} ist per USB angeschlossen und wartet darauf, dass du ihm vertraust. Klicke, um die Einstellungen zu öffnen.</value>
     </data>
     <data xml:space="preserve" name="openPanelFailed">
-        <value>PhoneBox konnte das Panel auf dem Telefon nicht öffnen. Prüfe, ob das Telefon noch verbunden ist, und versuche es erneut.</value>
+        <value>NikoDeck konnte das Panel auf dem Telefon nicht öffnen. Prüfe, ob das Telefon noch verbunden ist, und versuche es erneut.</value>
     </data>
 </root>

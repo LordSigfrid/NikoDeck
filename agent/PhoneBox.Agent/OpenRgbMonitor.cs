@@ -17,7 +17,7 @@ public sealed class OpenRgbMonitor : BackgroundService
     /// <summary>Begins the id of every device. An Elgato light's id never has a colon.</summary>
     internal const string IdPrefix = "rgb:";
     internal const string Unreachable = "openRgb", NotOpenRgb = "openRgbOther";
-    /// <summary>Why a device can't be switched: it was dark before PhoneBox could keep its colours, or it has no way to be dark.</summary>
+    /// <summary>Why a device can't be switched: it was dark before NikoDeck could keep its colours, or it has no way to be dark.</summary>
     internal const string NoOn = "noOn", NoOff = "noOff";
 
     private sealed record Reading(string State, string? ErrorKind, IReadOnlyList<(string Id, OpenRgbDevice Device)> Devices, IReadOnlyList<LightProfile> Profiles,

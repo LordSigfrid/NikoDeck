@@ -1,4 +1,4 @@
-// PhoneBox interface translations for the GitHub widget's notification list. See docs/DEVELOPMENT.md for the locale checks.
+// NikoDeck interface translations for the GitHub widget's notification list. See docs/DEVELOPMENT.md for the locale checks.
 // Merged deeply into the other packs: a plain top-level assign would replace whole language entries, and this file
 // loads last among the locale-*.js files.
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {

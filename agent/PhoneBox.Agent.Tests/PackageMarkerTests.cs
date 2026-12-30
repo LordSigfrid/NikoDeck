@@ -72,9 +72,9 @@ public class PackageMarkerTests : IDisposable
 
     [Theory]
     [InlineData(null, true, false, true)]       // setup or the zip, in the install folder
-    [InlineData(null, false, true, true)]       // PhoneBox.app
+    [InlineData(null, false, true, true)]       // NikoDeck.app
     [InlineData(null, false, false, false)]     // a copy somewhere else (#497)
-    [InlineData("apt", false, false, false)]    // /usr/lib/phonebox
+    [InlineData("apt", false, false, false)]    // /usr/lib/nikodeck
     [InlineData("pacman", true, false, false)]  // packaged, even if XDG_DATA_HOME points the install folder at it
     [InlineData("unknown", false, true, false)]
     public void APackagedAgentNeverUpdatesItself(string? managedBy, bool installed, bool inBundle, bool expected) =>
@@ -91,16 +91,16 @@ public class PackageMarkerTests : IDisposable
         Directory.CreateDirectory(installDir);
         Directory.CreateDirectory(downloadsDir);
 
-        var current = Path.Combine(installDir, "PhoneBoxAgent.exe");
+        var current = Path.Combine(installDir, "NikoDeck.exe");
         var oldCopy = current + ".old";
         var orphanOld = Path.Combine(installDir, "missing.dll.old");
         File.WriteAllText(current, "new");
         File.WriteAllText(oldCopy, "prev");
         File.WriteAllText(orphanOld, "orphan");
 
-        var staleDownload = Path.Combine(downloadsDir, "PhoneBox-old.apk");
-        var boundaryDownload = Path.Combine(downloadsDir, "PhoneBox-boundary.apk");
-        var freshDownload = Path.Combine(downloadsDir, "PhoneBox-fresh.apk");
+        var staleDownload = Path.Combine(downloadsDir, "NikoDeck-old.apk");
+        var boundaryDownload = Path.Combine(downloadsDir, "NikoDeck-boundary.apk");
+        var freshDownload = Path.Combine(downloadsDir, "NikoDeck-fresh.apk");
         var staleSubDir = Path.Combine(downloadsDir, "extracted-old");
         Directory.CreateDirectory(staleSubDir);
         File.WriteAllText(Path.Combine(staleSubDir, "nested.txt"), "old");

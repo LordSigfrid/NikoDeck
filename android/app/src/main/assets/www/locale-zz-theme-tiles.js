@@ -1,4 +1,4 @@
-// PhoneBox interface translations for the Tiles theme.
+// NikoDeck interface translations for the Tiles theme.
 // Loads after locale-zz-liquid-glass.js; see docs/DEVELOPMENT.md for the locale checks.
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
   "en": { "strings": { "s.display.theme.tiles": "Tiles", "s.display.themeMode": "Light or dark", "s.display.themeMode.sun": "Light while the sun is up (weather location)" } },

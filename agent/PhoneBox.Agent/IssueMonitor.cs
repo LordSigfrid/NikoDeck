@@ -69,7 +69,7 @@ public abstract class IssueMonitor : BackgroundService
         _log = log;
         _time = time;
         _http = new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(20), MaxResponseContentBufferSize = 4 * 1024 * 1024 };
-        _http.DefaultRequestHeaders.UserAgent.ParseAdd("PhoneBox/" + AppPaths.Version);
+        _http.DefaultRequestHeaders.UserAgent.ParseAdd("NikoDeck/" + AppPaths.Version);
     }
 
     /// <summary>No redirects: the token goes to the service's own address and nowhere else.</summary>

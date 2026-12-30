@@ -4,16 +4,16 @@ using System.Runtime.InteropServices;
 namespace PhoneBox.Agent;
 
 /// <summary>
-/// macOS: a menu bar icon (phone symbol and a menu: status, settings, updates, restart, log, start at login, quit) while the agent runs as PhoneBox.app. It talks to AppKit
+/// macOS: a menu bar icon (phone symbol and a menu: status, settings, updates, restart, log, start at login, quit) while the agent runs as NikoDeck.app. It talks to AppKit
 /// through the Objective-C runtime from the agent's own process, so there is still one binary with one code signature
 /// (the Accessibility permission belongs to that identity, see sign-macos-agent). AppKit needs the process's main thread:
 /// Program runs the web host on a worker thread and gives the main thread to <see cref="Run"/>.
-/// It is on only inside PhoneBox.app (or with --menu-bar): the agent started by setup.sh / launchd or over SSH has no
+/// It is on only inside NikoDeck.app (or with --menu-bar): the agent started by setup.sh / launchd or over SSH has no
 /// menu bar, and AppKit aborts the process without a login session, which is checked first.
 /// </summary>
 internal static class MacMenuBar
 {
-    /// <summary>Inside PhoneBox.app, or asked for with --menu-bar; --no-menu-bar and PHONEBOX_NO_MENU_BAR turn it off.</summary>
+    /// <summary>Inside NikoDeck.app, or asked for with --menu-bar; --no-menu-bar and PHONEBOX_NO_MENU_BAR turn it off.</summary>
     internal static bool Wanted(string[] args, bool inBundle, Func<string, string?> env) =>
         OperatingSystem.IsMacOS()
         && !args.Contains("--no-menu-bar")
@@ -161,13 +161,13 @@ internal static class MacMenuBar
         try
         {
             var button = Send(item, Sel("button"));
-            var image = Send(Cls("NSImage"), Sel("imageWithSystemSymbolName:accessibilityDescription:"), Str("iphone"), Str("PhoneBox"));
+            var image = Send(Cls("NSImage"), Sel("imageWithSystemSymbolName:accessibilityDescription:"), Str("iphone"), Str("NikoDeck"));
             if (image != IntPtr.Zero)
             {
                 Send(image, Sel("setTemplate:"), (IntPtr)1); // follows the menu bar's light/dark tint
                 Send(button, Sel("setImage:"), image);
             }
-            else Send(button, Sel("setTitle:"), Str("PhoneBox"));
+            else Send(button, Sel("setTitle:"), Str("NikoDeck"));
             Send(item, Sel("setMenu:"), menu);
 
             Send(app, Sel("finishLaunching"));
@@ -262,7 +262,7 @@ internal static class MacMenuBar
         var app = UpdateService.BundleDir(AppContext.BaseDirectory);
         return
         [
-            new("PhoneBox " + AppPaths.Version),
+            new("NikoDeck " + AppPaths.Version),
             new("Waiting for a phone…", DynamicTitle: () => PhoneTitle(ApprovalStore.LinkVia(adb.Connected))),
             MenuEntry.Separator,
             new("Open Settings", () => Open(settingsUrl), Key: ","),
@@ -279,7 +279,7 @@ internal static class MacMenuBar
                 DynamicTitle: () => MacLoginItem.OtherLoginItem ? "Start at Login (set up by setup.sh)" : "Start at Login",
                 Checked: () => MacLoginItem.Enabled || MacLoginItem.OtherLoginItem, Enabled: () => app is not null && !MacLoginItem.OtherLoginItem),
             MenuEntry.Separator,
-            new("Quit PhoneBox", () => { _quitting = true; life.StopApplication(); }, Key: "q"),
+            new("Quit NikoDeck", () => { _quitting = true; life.StopApplication(); }, Key: "q"),
         ];
     }
 
@@ -290,19 +290,19 @@ internal static class MacMenuBar
 }
 
 /// <summary>
-/// "Start at Login" for PhoneBox.app: a launchd agent that opens the app when the user logs in. setup.sh's own agent
-/// (net.oxog.phonebox.agent) is a different thing and takes precedence; running both would start two instances (setup.sh
+/// "Start at Login" for NikoDeck.app: a launchd agent that opens the app when the user logs in. setup.sh's own agent
+/// (com.lordsigfrid.nikodeck.agent) is a different thing and takes precedence; running both would start two instances (setup.sh
 /// and install.sh remove this one, and the menu greys the item out while the other exists).
 /// It opens the app by its bundle identifier, not by the path it had when the item was ticked: that path may be a mounted
 /// disk image or an App Translocation folder, and the app may be moved later.
 /// </summary>
 internal static class MacLoginItem
 {
-    internal const string Label = "net.oxog.phonebox.app";
+    internal const string Label = "com.lordsigfrid.nikodeck.app";
     internal static readonly string Plist = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Library", "LaunchAgents", Label + ".plist");
-    internal static readonly string SetupScriptPlist = Path.Combine(Path.GetDirectoryName(Plist)!, "net.oxog.phonebox.agent.plist");
+    internal static readonly string SetupScriptPlist = Path.Combine(Path.GetDirectoryName(Plist)!, "com.lordsigfrid.nikodeck.agent.plist");
 
-    internal const string BundleId = "net.oxog.phonebox.agent";
+    internal const string BundleId = "com.lordsigfrid.nikodeck.agent";
 
     internal static bool Enabled => File.Exists(Plist);
     internal static bool OtherLoginItem => File.Exists(SetupScriptPlist);

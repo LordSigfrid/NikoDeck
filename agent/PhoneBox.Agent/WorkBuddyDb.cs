@@ -12,7 +12,7 @@ namespace PhoneBox.Agent;
 internal static class WorkBuddyDb
 {
     /// <summary>Why a store could not be read. Distinct codes let a caller log without echoing a path or a
-    /// database message to the phone: WorkBuddy is another process, and its trouble is not PhoneBox's.</summary>
+    /// database message to the phone: WorkBuddy is another process, and its trouble is not NikoDeck's.</summary>
     internal enum Unavailable
     {
         None = 0,

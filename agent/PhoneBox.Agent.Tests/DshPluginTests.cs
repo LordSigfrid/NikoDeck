@@ -102,15 +102,15 @@ public sealed class DshPluginTests : IDisposable
     [Fact]
     public void BundleSpecIsALinkToTheForwardSlashDirectory()
     {
-        var dir = Path.Combine(_dir, "PhoneBox", "dsh-plugin");
+        var dir = Path.Combine(_dir, "NikoDeck", "dsh-plugin");
         var spec = DshPlugin.BundleSpec(dir);
         Assert.StartsWith("link:", spec);
         Assert.DoesNotContain('\\', spec);
-        Assert.EndsWith("/PhoneBox/dsh-plugin", spec);
-        Assert.Equal("link:/home/u/data\\archive/PhoneBox/dsh-plugin",
-            DshPlugin.LinkSpecFor("/home/u/data\\archive/PhoneBox/dsh-plugin", '/'));
-        Assert.Equal("link:C:/Users/me/PhoneBox/dsh-plugin",
-            DshPlugin.LinkSpecFor(@"C:\Users\me\PhoneBox\dsh-plugin", '\\'));
+        Assert.EndsWith("/NikoDeck/dsh-plugin", spec);
+        Assert.Equal("link:/home/u/data\\archive/NikoDeck/dsh-plugin",
+            DshPlugin.LinkSpecFor("/home/u/data\\archive/NikoDeck/dsh-plugin", '/'));
+        Assert.Equal("link:C:/Users/me/NikoDeck/dsh-plugin",
+            DshPlugin.LinkSpecFor(@"C:\Users\me\NikoDeck\dsh-plugin", '\\'));
     }
 
     [Fact]
@@ -134,7 +134,7 @@ public sealed class DshPluginTests : IDisposable
         Assert.Contains("\"name\": \"dsh-phonebox-bridge\"", File.ReadAllText(Path.Combine(dir, "package.json")));
         Assert.True(new FileInfo(Path.Combine(dir, "index.js")).Length > 1000);
 
-        // A second install after a PhoneBox update replaces the files instead of failing.
+        // A second install after a NikoDeck update replaces the files instead of failing.
         DshPlugin.ExtractBundle(dir);
         Assert.True(File.Exists(Path.Combine(dir, "package.json")));
         Assert.Empty(Directory.EnumerateFiles(dir, "*.tmp", SearchOption.AllDirectories));

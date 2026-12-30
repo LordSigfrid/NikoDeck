@@ -32,7 +32,7 @@ public static partial class PluginIds
     public static readonly IReadOnlyList<string> StateFields = ["pc", "audio", "ping", "media"];
     public static readonly IReadOnlySet<string> PersonalStateFields = new HashSet<string> { "media" };
 
-    /// <summary>PhoneBox's 25 languages (the panel's i18n.js); a plugin's locale files use these codes.</summary>
+    /// <summary>NikoDeck's 25 languages (the panel's i18n.js); a plugin's locale files use these codes.</summary>
     public static readonly IReadOnlyList<string> Languages =
     [
         "en", "tr", "de", "fr", "es", "it", "pt", "pt-BR", "ro", "nl", "pl", "ru", "el", "vi", "zh", "ja", "ko", "id", "th",
@@ -154,7 +154,7 @@ public static partial class PluginManifestParser
     public const int MaxPushPatterns = 32;
     public const int MaxFilesPerList = 16;
 
-    /// <summary>Fields of later stages (#974 and beyond): refused with "needs a later PhoneBox", not as unknown.</summary>
+    /// <summary>Fields of later stages (#974 and beyond): refused with "needs a later NikoDeck", not as unknown.</summary>
     public static readonly IReadOnlySet<string> LaterStageFields = new HashSet<string>
         { "permissions", "exec", "http", "network", "scripts", "sources", "backend", "bridge" };
 

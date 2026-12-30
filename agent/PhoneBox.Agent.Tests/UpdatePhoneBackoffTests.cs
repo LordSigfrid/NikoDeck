@@ -17,7 +17,7 @@ public class UpdatePhoneBackoffTests
     private static readonly DateTime T0 = new(2026, 12, 1, 17, 9, 29, DateTimeKind.Utc);
 
     private const string UserRestricted = "Performing Streamed Install\n"
-        + "adb: failed to install PhoneBox-0.10.4.apk: Failure [INSTALL_FAILED_USER_RESTRICTED: Install canceled by user]\n";
+        + "adb: failed to install NikoDeck-0.10.4.apk: Failure [INSTALL_FAILED_USER_RESTRICTED: Install canceled by user]\n";
 
     [Fact]
     public void TheWaitGrowsWithEachFailureAndStopsAt6Hours()
@@ -299,13 +299,13 @@ public class UpdatePhoneBackoffTests
     }
 
 
-    /// <summary>A phone that has no PhoneBox app yet, as both "pm path" and "dumpsys package" would say.</summary>
+    /// <summary>A phone that has no NikoDeck app yet, as both "pm path" and "dumpsys package" would say.</summary>
     private static Rig MissingPhone()
     {
         var rig = new Rig();
         rig.Plug("SERA");
         rig.MissingApp("SERA");
-        rig.Dumpsys("Unable to find package net.oxog.phonebox.deskpanel");
+        rig.Dumpsys("Unable to find package com.lordsigfrid.nikodeck");
         return rig;
     }
 
@@ -344,7 +344,7 @@ public class UpdatePhoneBackoffTests
     {
         // "pm path" (user 0 only) said missing, but "dumpsys" says the user on the screen (0 here) has it
         using var rig = MissingPhone();
-        rig.Dumpsys("Package [net.oxog.phonebox.deskpanel] (x):\n  versionName=0.0.1\n  User 0: installed=true\n");
+        rig.Dumpsys("Package [com.lordsigfrid.nikodeck] (x):\n  versionName=0.0.1\n  User 0: installed=true\n");
 
         Assert.Null(await rig.Svc.InstallAppAsync());
         Assert.Empty(rig.Installs());
@@ -382,7 +382,7 @@ public class UpdatePhoneBackoffTests
     [Fact]
     public async Task ApplyingAnAgentUpdateFromABuildFolderNeverEntersTheBundleUpdate()
     {
-        // not PhoneBox.app: there is no bundle, so the bundle update (and its disk image) is never reached
+        // not NikoDeck.app: there is no bundle, so the bundle update (and its disk image) is never reached
         using var rig = new Rig();
         await rig.Svc.CheckAsync();
         await rig.Svc.ApplyAsync();
@@ -427,7 +427,7 @@ public class UpdatePhoneBackoffTests
                     if not "%7"=="--no-streaming" >>"%~dp0installs.txt" echo %2
                     if "%MODE%"=="offline" ( echo error: device offline& exit /b 1 )
                     if "%MODE%"=="%2" (
-                      echo adb: failed to install PhoneBox.apk: Failure [INSTALL_FAILED_USER_RESTRICTED: Install canceled by user]
+                      echo adb: failed to install NikoDeck.apk: Failure [INSTALL_FAILED_USER_RESTRICTED: Install canceled by user]
                       exit /b 1
                     )
                     echo Success
@@ -444,7 +444,7 @@ public class UpdatePhoneBackoffTests
                     "if [ \"$3\" != install ]; then echo ok; exit 0; fi",
                     "if [ \"$7\" != --no-streaming ]; then echo \"$2\" >> \"$D/installs.txt\"; fi",
                     "if [ \"$MODE\" = offline ]; then echo 'error: device offline'; exit 1; fi",
-                    "if [ \"$MODE\" = \"$2\" ]; then echo 'adb: failed to install PhoneBox.apk: Failure [INSTALL_FAILED_USER_RESTRICTED: Install canceled by user]'; exit 1; fi",
+                    "if [ \"$MODE\" = \"$2\" ]; then echo 'adb: failed to install NikoDeck.apk: Failure [INSTALL_FAILED_USER_RESTRICTED: Install canceled by user]'; exit 1; fi",
                     "echo Success", ""));
                 File.SetUnixFileMode(fakeAdb, (UnixFileMode)0b111_101_101);
             }
@@ -454,13 +454,13 @@ public class UpdatePhoneBackoffTests
             Adb = new AdbReverse(cfg, NullLogger<AdbReverse>.Instance);
 
             var apkBytes = "apk-v-test"u8.ToArray();
-            var sums = $"{Convert.ToHexStringLower(SHA256.HashData(apkBytes))}  PhoneBox-{Version}.apk\n";
+            var sums = $"{Convert.ToHexStringLower(SHA256.HashData(apkBytes))}  NikoDeck-{Version}.apk\n";
             var relJson = $$"""
                 {
                   "tag_name": "v{{Version}}",
                   "html_url": "https://example.invalid/release",
                   "assets": [
-                    { "name": "PhoneBox-{{Version}}.apk", "browser_download_url": "https://example.invalid/PhoneBox-{{Version}}.apk" },
+                    { "name": "NikoDeck-{{Version}}.apk", "browser_download_url": "https://example.invalid/NikoDeck-{{Version}}.apk" },
                     { "name": "SHA256SUMS-{{Version}}.txt", "browser_download_url": "https://example.invalid/SHA256SUMS-{{Version}}.txt" }
                   ]
                 }

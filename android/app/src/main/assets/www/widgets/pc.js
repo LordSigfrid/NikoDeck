@@ -237,7 +237,7 @@ W.html = {
       obsBusy = true;
       let value;
       try { value = await api('/controls/obs', 'GET', 20000); }
-      catch (_) { value = { connected: false, error: 'PhoneBox did not answer' }; }
+      catch (_) { value = { connected: false, error: 'NikoDeck did not answer' }; }
       finally { obsBusy = false; }
       const text = JSON.stringify(value);
       if (gone || text === lastObs || !frame.contentWindow || !spectrumShown(box, page)) return;
@@ -260,7 +260,7 @@ W.html = {
       try {
         const r = await api('/controls/obs/' + m.action + '?' + new URLSearchParams(args), 'POST', 20000);
         answer(r?.ok === true ? { ok: true } : { ok: false, error: r?.error || 'This OBS control is unavailable' });
-      } catch (_) { refuse('PhoneBox did not answer'); }
+      } catch (_) { refuse('NikoDeck did not answer'); }
       finally { obsActs--; sendObs(); }
     };
     frame.addEventListener('load', () => {

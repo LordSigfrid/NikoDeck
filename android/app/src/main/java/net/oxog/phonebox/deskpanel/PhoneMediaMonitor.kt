@@ -24,7 +24,7 @@ import java.util.concurrent.Executors
 /**
  * Reads what the phone itself is playing (Spotify, YouTube Music, a browser...) from Android's media sessions, so the panel's
  * Now playing widget can show it and its buttons can drive it when the computer plays nothing. Reading sessions needs the
- * PhoneBox notification listener to be allowed (Android's rule), which is why it runs inside [PhoneNotificationListener].
+ * NikoDeck notification listener to be allowed (Android's rule), which is why it runs inside [PhoneNotificationListener].
  * Nothing here leaves the phone: the song goes to the panel's page in this app, never to the computer. It is off until the
  * "Show the phone's music" switch is on.
  *
@@ -230,7 +230,7 @@ object PhoneMediaMonitor {
 
     private fun refresh() {
         val app = context ?: return
-        // Check auto-return even while the panel is paused (onChange == null) so PhoneBox can return once the player starts.
+        // Check auto-return even while the panel is paused (onChange == null) so NikoDeck can return once the player starts.
         checkReturnWatch(app)
         if (onChange == null) return // the panel is not on screen: nothing is worked out (it catches up when it comes back)
         val pinned = BridgePrefs.phoneMediaPlayer(app)
@@ -542,7 +542,7 @@ object PhoneMediaMonitor {
         }
     }
 
-    /** Opens [pkg] (or the currently selected phone player) so the user can pick a playlist, returning to PhoneBox once a new track starts playing. */
+    /** Opens [pkg] (or the currently selected phone player) so the user can pick a playlist, returning to NikoDeck once a new track starts playing. */
     fun openPlayer(app: Context, pkg: String): Boolean {
         val ctx = app.applicationContext
         val target = pkg.ifEmpty { reading.track?.pkg ?: BridgePrefs.phoneMediaPlayer(ctx) }

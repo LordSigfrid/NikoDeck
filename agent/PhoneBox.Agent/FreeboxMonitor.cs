@@ -75,7 +75,7 @@ public sealed partial class FreeboxMonitor : IDisposable
         _config = config;
         _log = log;
         _http = new HttpClient(handler) { BaseAddress = new Uri(Host), Timeout = Timeout.InfiniteTimeSpan }; // each read has its own deadline
-        _http.DefaultRequestHeaders.UserAgent.ParseAdd("PhoneBox/" + AppPaths.Version);
+        _http.DefaultRequestHeaders.UserAgent.ParseAdd("NikoDeck/" + AppPaths.Version);
         _now = now ?? (() => Environment.TickCount64); // not the time of day: setting the clock back must not keep an old answer
         Limit = limit ?? TimeSpan.FromSeconds(8);
     }
@@ -475,7 +475,7 @@ public sealed partial class FreeboxMonitor : IDisposable
         var db = kind == "ports" ? "switch" : kind;
         var seconds = span switch { "hour" => 3600L, "week" => 7 * 86400L, _ => 86400L };
         var end = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-        // a GET with a query: the box takes a POST here for a change of its settings, which PhoneBox has no right to
+        // a GET with a query: the box takes a POST here for a change of its settings, which NikoDeck has no right to
         var answer = Need(await Get($"rrd/?db={db}&date_start={end - seconds}&date_end={end}", SlowMs, ct, key: $"rrd/{db}/{span}"));
         var rows = Items(Prop(answer, "data")).Where(r => Num(r, "time") is not null).ToList();
         var names = rows.Count == 0 ? [] : rows[^1].EnumerateObject().Select(p => p.Name).Where(n => Wanted(kind, n))
@@ -521,7 +521,7 @@ public sealed partial class FreeboxMonitor : IDisposable
             int asked;
             lock (_access) { asked = ++_asked; _pending = null; }
             _api = 0;
-            var r = await Send("login/authorize/", null, new { app_id = AppId, app_name = "PhoneBox", app_version = AppPaths.Version, device_name = Environment.MachineName }, limit.Token);
+            var r = await Send("login/authorize/", null, new { app_id = AppId, app_name = "NikoDeck", app_version = AppPaths.Version, device_name = Environment.MachineName }, limit.Token);
             if (Str(r, "app_token") is not { Length: > 0 and <= 512 } token || Num(r, "track_id") is not { } track) throw new FreeboxException("notFreebox");
             lock (_access)
             {

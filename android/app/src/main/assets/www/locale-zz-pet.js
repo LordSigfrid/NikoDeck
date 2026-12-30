@@ -1,5 +1,5 @@
 'use strict';
-// PhoneBox interface translations for the Pet widget: its catalog text, option labels, panel captions and the
+// NikoDeck interface translations for the Pet widget: its catalog text, option labels, panel captions and the
 // Settings › AI row for its Claude Code hook.
 // Loads after locale-zz-night.js and uses its deep merge. See docs/DEVELOPMENT.md for the locale checks.
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {

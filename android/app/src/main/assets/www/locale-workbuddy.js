@@ -1,4 +1,4 @@
-// PhoneBox interface translations for WorkBuddy on the AI sessions widget: the verdict dot (main.js lightOf) and the
+// NikoDeck interface translations for WorkBuddy on the AI sessions widget: the verdict dot (main.js lightOf) and the
 // two lines a WorkBuddy row can carry — how far its task list has got, and what its last turn changed.
 // Also the settings page's Allow always switch and its list of remembered workspaces and tools (Forget, Forget all).
 // See docs/DEVELOPMENT.md for the locale checks. Loaded before locale-zz-night.js, which must stay last.

@@ -17,33 +17,33 @@ repo = pathlib.Path(__file__).resolve().parent.parent
 sha = lambda data: hashlib.sha256(data).hexdigest()
 
 agent_files = {f.name: f for f in out.iterdir() if f.is_file()}
-assert 'PhoneBoxAgent' in agent_files and 'packaged' not in agent_files, sorted(agent_files)
+assert 'NikoDeck' in agent_files and 'packaged' not in agent_files, sorted(agent_files)
 extra = {  # what the packages add around the agent, with its expected content (None: checked on its own)
-    'usr/bin/phonebox-agent': None,
-    'usr/lib/systemd/user/phonebox.service': (repo / 'packaging/linux/phonebox.service').read_bytes(),
-    'usr/share/applications/phonebox.desktop': (repo / 'packaging/linux/phonebox.desktop').read_bytes(),
-    'usr/share/icons/hicolor/512x512/apps/phonebox.png': (repo / 'android/app/src/main/assets/www/icon-512.png').read_bytes(),
+    'usr/bin/nikodeck-agent': None,
+    'usr/lib/systemd/user/nikodeck.service': (repo / 'packaging/linux/nikodeck.service').read_bytes(),
+    'usr/share/applications/nikodeck.desktop': (repo / 'packaging/linux/nikodeck.desktop').read_bytes(),
+    'usr/share/icons/hicolor/512x512/apps/nikodeck.png': (repo / 'android/app/src/main/assets/www/icon-512.png').read_bytes(),
 }
 
 # ---- .deb: fields and every file ----
 field = lambda name: subprocess.run(['dpkg-deb', '-f', str(deb), name], check=True, capture_output=True, text=True).stdout.strip()
-assert field('Package') == 'phonebox', field('Package')
+assert field('Package') == 'nikodeck', field('Package')
 assert field('Version') == f'{args.version}-1', field('Version')
 assert field('Architecture') == {'x64': 'amd64', 'arm64': 'arm64'}[deb.stem.rsplit('-', 1)[-1]], field('Architecture')
 assert field('Depends').startswith('adb,'), field('Depends')
 tree = subprocess.run(['dpkg-deb', '--fsys-tarfile', str(deb)], check=True, capture_output=True).stdout
 with tarfile.open(fileobj=io.BytesIO(tree)) as archive:
     members = {m.name.removeprefix('./'): m for m in archive.getmembers() if not m.isdir()}
-    expected = {f'usr/lib/phonebox/{n}' for n in agent_files} | {'usr/lib/phonebox/packaged'} | set(extra)
+    expected = {f'usr/lib/nikodeck/{n}' for n in agent_files} | {'usr/lib/nikodeck/packaged'} | set(extra)
     assert set(members) == expected, sorted(set(members) ^ expected)
     for name, path in agent_files.items():
-        m = members[f'usr/lib/phonebox/{name}']
+        m = members[f'usr/lib/nikodeck/{name}']
         assert sha(archive.extractfile(m).read()) == sha(path.read_bytes()), f'{name} differs from out/ in the .deb'
         assert (m.mode & 0o100) == (path.stat().st_mode & 0o100), f'{name} has another run bit in the .deb'
-    assert members['usr/lib/phonebox/PhoneBoxAgent'].mode & 0o111 == 0o111
-    assert archive.extractfile(members['usr/lib/phonebox/packaged']).read() == b'deb\n'
-    link = members['usr/bin/phonebox-agent']
-    assert link.issym() and link.linkname == '/usr/lib/phonebox/PhoneBoxAgent', link.linkname
+    assert members['usr/lib/nikodeck/NikoDeck'].mode & 0o111 == 0o111
+    assert archive.extractfile(members['usr/lib/nikodeck/packaged']).read() == b'deb\n'
+    link = members['usr/bin/nikodeck-agent']
+    assert link.issym() and link.linkname == '/usr/lib/nikodeck/NikoDeck', link.linkname
     for name, content in extra.items():
         if content is not None: assert archive.extractfile(members[name]).read() == content, name
     assert all(m.uid == 0 and m.gid == 0 for m in members.values())
@@ -69,7 +69,7 @@ def rpm_header(data):
     return read(end + (-end % 8))[0]
 
 tags = rpm_header(rpm.read_bytes())
-assert tags[1000] == ['phonebox'] and tags[1001] == [args.version] and tags[1002] == ['1'], (tags[1000], tags[1001], tags[1002])
+assert tags[1000] == ['nikodeck'] and tags[1001] == [args.version] and tags[1002] == ['1'], (tags[1000], tags[1001], tags[1002])
 assert tags[1022] == [{'x86_64': 'x86_64', 'aarch64': 'aarch64'}[rpm.stem.rsplit('-', 1)[-1]]], tags[1022]
 assert tags.get(5011, [8]) == [8], 'the .rpm does not list SHA-256 digests'
 assert 'android-tools' in tags[1049], tags[1049]  # REQUIRENAME
@@ -79,13 +79,13 @@ entries = {path: {'mode': mode, 'digest': digest, 'link': link, 'owner': (user, 
            if not stat.S_ISDIR(mode)}
 assert set(entries) == expected, sorted(set(entries) ^ expected)
 for name, path in agent_files.items():
-    e = entries[f'usr/lib/phonebox/{name}']
+    e = entries[f'usr/lib/nikodeck/{name}']
     assert stat.S_ISREG(e['mode']) and e['digest'] == sha(path.read_bytes()), f'{name} differs from out/ in the .rpm'
     assert (e['mode'] & 0o100) == (path.stat().st_mode & 0o100), f'{name} has another run bit in the .rpm'
-assert entries['usr/lib/phonebox/PhoneBoxAgent']['mode'] & 0o111 == 0o111
-assert entries['usr/lib/phonebox/packaged']['digest'] == sha(b'rpm\n')
-link = entries['usr/bin/phonebox-agent']
-assert stat.S_ISLNK(link['mode']) and link['link'] == '/usr/lib/phonebox/PhoneBoxAgent', link
+assert entries['usr/lib/nikodeck/NikoDeck']['mode'] & 0o111 == 0o111
+assert entries['usr/lib/nikodeck/packaged']['digest'] == sha(b'rpm\n')
+link = entries['usr/bin/nikodeck-agent']
+assert stat.S_ISLNK(link['mode']) and link['link'] == '/usr/lib/nikodeck/NikoDeck', link
 for name, content in extra.items():
     if content is not None: assert entries[name]['digest'] == sha(content) and entries[name]['mode'] & 0o777 == 0o644, name
 assert all(e['owner'] == ('root', 'root') for e in entries.values())
@@ -103,7 +103,7 @@ try:
         config.write_text(json.dumps({'deviceSerial': '__package_test__', 'updates': {'auto': False}}))
         env = {**os.environ, 'XDG_DATA_HOME': f'{work}/data', 'XDG_CONFIG_HOME': f'{work}/config'}
         with open(pathlib.Path(work) / 'log', 'w+b') as log:
-            proc = subprocess.Popen(['/usr/bin/phonebox-agent', '--config', str(config), '--port', '18766'], stdout=log, stderr=log, env=env)
+            proc = subprocess.Popen(['/usr/bin/nikodeck-agent', '--config', str(config), '--port', '18766'], stdout=log, stderr=log, env=env)
             try:
                 deadline = time.monotonic() + 40
                 while True:
@@ -122,7 +122,7 @@ try:
                 log.seek(0); text = log.read().decode(errors='replace')
     assert 'installed by a package manager (deb)' in text, text
 finally:
-    subprocess.run(['sudo', 'dpkg', '--purge', 'phonebox'], check=True)
-for path in ('/usr/lib/phonebox', '/usr/bin/phonebox-agent', '/usr/lib/systemd/user/phonebox.service'):
+    subprocess.run(['sudo', 'dpkg', '--purge', 'nikodeck'], check=True)
+for path in ('/usr/lib/nikodeck', '/usr/bin/nikodeck-agent', '/usr/lib/systemd/user/nikodeck.service'):
     assert not os.path.lexists(path), f'{path} is left after removing the package'
-print('PASS: the installed agent runs from /usr/bin/phonebox-agent, leaves updates to the package manager, and removing it leaves nothing')
+print('PASS: the installed agent runs from /usr/bin/nikodeck-agent, leaves updates to the package manager, and removing it leaves nothing')

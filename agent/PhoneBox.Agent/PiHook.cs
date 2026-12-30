@@ -3,16 +3,16 @@ using System.Text.Json;
 namespace PhoneBox.Agent;
 
 /// <summary>
-/// Pi and Gentle Shell approvals: PhoneBox writes a small Pi extension into the agent's extensions folder, and that
-/// extension asks the phone before a dangerous tool call runs. Deny blocks the call. Nothing else does: with PhoneBox
+/// Pi and Gentle Shell approvals: NikoDeck writes a small Pi extension into the agent's extensions folder, and that
+/// extension asks the phone before a dangerous tool call runs. Deny blocks the call. Nothing else does: with NikoDeck
 /// closed, no phone, or no answer in time, the call goes ahead exactly as it would without the extension, so an
-/// unreachable phone can never wedge the agent. This is an addon for an agent PhoneBox already reads sessions from,
+/// unreachable phone can never wedge the agent. This is an addon for an agent NikoDeck already reads sessions from,
 /// not another session source.
 /// </summary>
 public static class PiHook
 {
     public const string Endpoint = "/api/hooks/pi/permission";
-    /// <summary>The file PhoneBox writes into each agent's extensions folder; it is the hook.</summary>
+    /// <summary>The file NikoDeck writes into each agent's extensions folder; it is the hook.</summary>
     public const string FileName = "phonebox-approvals.ts";
     /// <summary>Only a file carrying this line is replaced or removed: a file the user wrote is theirs.</summary>
     internal const string Marker = "// phonebox:pi-approvals";
@@ -105,9 +105,9 @@ public static class PiHook
                 return null;
             }
             if (File.Exists(path) && !Installed(path))
-                return $"{path} is not PhoneBox's extension; move it away to install the hook";
+                return $"{path} is not NikoDeck's extension; move it away to install the hook";
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-            // owner-only like the rest of what PhoneBox writes: the file is run as code by the agent. Written next to it
+            // owner-only like the rest of what NikoDeck writes: the file is run as code by the agent. Written next to it
             // first (a dot name that doesn't end in .ts, so the agent never loads it) and then moved over it: a write that
             // fails halfway leaves the installed extension as it was, not an empty file the next Install calls foreign.
             var temp = Path.Combine(Path.GetDirectoryName(path)!, "." + Path.GetFileName(path) + ".tmp");
@@ -128,10 +128,10 @@ public static class PiHook
     /// </summary>
     internal static string ExtensionText(int port, int timeoutSec, string source) => $$"""
 {{Marker}}
-// PhoneBox: ask on the phone before {{source}} runs a tool that changes something on this computer.
-// Installed from PhoneBox's settings page; "Remove hook" there deletes this file.
+// NikoDeck: ask on the phone before {{source}} runs a tool that changes something on this computer.
+// Installed from NikoDeck's settings page; "Remove hook" there deletes this file.
 //
-// Fail-open: PhoneBox closed, no phone, or no answer in time, and the tool call goes ahead as usual.
+// Fail-open: NikoDeck closed, no phone, or no answer in time, and the tool call goes ahead as usual.
 const PHONEBOX_ENDPOINT = "http://127.0.0.1:{{port}}{{Endpoint}}";
 const PHONEBOX_SOURCE = "{{source}}";
 const PHONEBOX_TIMEOUT_MS = {{Math.Clamp(timeoutSec, 10, 3600) + 5}} * 1000;
@@ -184,12 +184,12 @@ export default function (pi: any) {
         tool_name: tool,
         tool_input: event.input,
       }), aborted);
-      // PhoneBox answers Pi in Pi's own shape: only a Deny comes back as { block: true }
+      // NikoDeck answers Pi in Pi's own shape: only a Deny comes back as { block: true }
       answer = body?.block === true ? body : undefined;
     } catch {
       return; // no answer of any kind: the call goes on
     }
-    if (answer) return { block: true, reason: answer.reason ?? "Denied from the PhoneBox panel." };
+    if (answer) return { block: true, reason: answer.reason ?? "Denied from the NikoDeck panel." };
   });
 }
 """;
@@ -210,13 +210,13 @@ export default function (pi: any) {
         if (ClaudeHook.TooLongForPhone(input))
         {
             approvals.Skipped(source, "the request is too long for the phone's card, so it was stopped");
-            return new { block = true, reason = "PhoneBox: this request is too long to be shown whole on the phone, so it was stopped. Split it into smaller steps." };
+            return new { block = true, reason = "NikoDeck: this request is too long to be shown whole on the phone, so it was stopped. Split it into smaller steps." };
         }
         var decision = await ClaudeHook.DecideAsync(input, cfg, approvals, sessions, aborted, source,
             sessionPrefix: null, allowQuestions: false, c.Claude.TimeoutSec);
         // allow, and every "no answer" case, leave the call as it was: this hook can stop a tool, never run one
         return decision == "deny"
-            ? new { block = true, reason = "Denied from the PhoneBox panel." }
+            ? new { block = true, reason = "Denied from the NikoDeck panel." }
             : null;
     }
 

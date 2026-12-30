@@ -265,7 +265,7 @@ test('an OpenRGB device has a switch, and one that cannot be switched on says wh
   await expect(row(page, 'Keyboard').getByLabel('Brightness')).toBeHidden();
   await keyboard.click();
   await expect(keyboard).toHaveAttribute('aria-pressed', 'false');
-  await expect(memory).toContainText('Off · PhoneBox did not switch this off. Choose a color to switch it on');
+  await expect(memory).toContainText('Off · NikoDeck did not switch this off. Choose a color to switch it on');
   await expect(memory.locator('.lt-head')).toBeDisabled();
   expect(await memory.locator('.lt-state').evaluate((el) => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(1); // all of it can be read
 });

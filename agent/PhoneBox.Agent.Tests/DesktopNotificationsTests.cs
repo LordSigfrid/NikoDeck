@@ -242,7 +242,7 @@ public class DesktopNotificationsTests
         var lines = new System.Collections.Concurrent.ConcurrentQueue<string>();
         using var ended = new ManualResetEventSlim(false);
         using var watch = DesktopNotifications.WatchLines("/bin/sh", ["-c", "echo \"$LC_ALL\"; echo second"], lines.Enqueue, ended.Set,
-            "PhoneBox test watch", cLocale: true);
+            "NikoDeck test watch", cLocale: true);
         Assert.NotNull(watch);
         Assert.True(ended.Wait(TimeSpan.FromSeconds(10)));
         Assert.Equal(["C", "second"], lines);
@@ -255,7 +255,7 @@ public class DesktopNotificationsTests
         using var ended = new ManualResetEventSlim(false);
         var exitCode = -1;
         using var watch = DesktopNotifications.WatchLines("/bin/sh", ["-c", "echo line; exit 134"], _ => { }, ended.Set,
-            "PhoneBox test exit code", exited: code => exitCode = code);
+            "NikoDeck test exit code", exited: code => exitCode = code);
         Assert.NotNull(watch);
         Assert.True(ended.Wait(TimeSpan.FromSeconds(5)));
         Assert.Equal(134, exitCode);

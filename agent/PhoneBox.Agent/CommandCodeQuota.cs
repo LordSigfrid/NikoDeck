@@ -7,7 +7,7 @@ namespace PhoneBox.Agent;
 /// The account summary the Command Code app keeps on this computer: the credits left in the month, the plan and the end
 /// of the paid period, and the 5-hour and weekly windows.
 /// The app writes <c>app-state.json</c> in its app-data folder (Windows: <c>%APPDATA%\Command Code</c>, macOS:
-/// <c>~/Library/Application Support/Command Code</c>) and refreshes it when it asks for the account. PhoneBox only reads that
+/// <c>~/Library/Application Support/Command Code</c>) and refreshes it when it asks for the account. NikoDeck only reads that
 /// file: nothing is requested from the network, and the API key in <c>auth.json</c> is never touched.
 /// </summary>
 internal static class CommandCodeQuota

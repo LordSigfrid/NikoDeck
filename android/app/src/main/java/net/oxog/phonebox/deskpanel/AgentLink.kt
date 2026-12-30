@@ -23,7 +23,7 @@ import javax.net.ssl.SSLSocketFactory
 import javax.net.ssl.X509TrustManager
 
 /**
- * Connection to the PhoneBox agent on the PC.
+ * Connection to the NikoDeck agent on the PC.
  *
  * 1. USB: https://127.0.0.1:8765, tunnelled by "adb reverse" while the cable is plugged in. Every app on the phone can
  *    reach that address, so the TLS certificate is pinned (the agent writes the pin over adb) and each request carries
@@ -871,7 +871,7 @@ class AgentLink(private val context: Context, private val onConnectedRouteChange
             background.execute {
                 val logged = HashSet<String>() // each kind of failure once per burst, not once per packet
                 val failed = { e: Exception ->
-                    if (logged.add(e.javaClass.name + e.message)) android.util.Log.w("PhoneBox", "wake: a send attempt failed: $e")
+                    if (logged.add(e.javaClass.name + e.message)) android.util.Log.w("NikoDeck", "wake: a send attempt failed: $e")
                 }
                 val sent = WakePacket.burst(macs, targets.map { it.first }, send = { link, target, packet ->
                     val network = networks.getValue(link)
@@ -891,7 +891,7 @@ class AgentLink(private val context: Context, private val onConnectedRouteChange
                         }
                     }, failed = failed)
                 }, failed = failed)
-                android.util.Log.i("PhoneBox", "wake: $sent packet(s) sent")
+                android.util.Log.i("NikoDeck", "wake: $sent packet(s) sent")
             }
             true
         } catch (_: java.util.concurrent.RejectedExecutionException) { false }
@@ -968,7 +968,7 @@ class AgentLink(private val context: Context, private val onConnectedRouteChange
 
     /** Why a pairing failed, so the shell can say it in the phone's language instead of English inside a dialog. */
     sealed class PairFailure {
-        /** No address answered: not the same network, or the firewall blocked PhoneBox. */
+        /** No address answered: not the same network, or the firewall blocked NikoDeck. */
         data class Unreachable(val pc: String, val hosts: List<String>) : PairFailure()
 
         /** The agent refused the one-time code (it works once, for five minutes). */
@@ -1006,7 +1006,7 @@ class AgentLink(private val context: Context, private val onConnectedRouteChange
 
             /**
              * Only the addresses the agent offers: private network (10/8, 172.16/12, 192.168/16) and Tailscale
-             * (100.64/10) IPv4. A link pointing anywhere else is not a PhoneBox pairing link.
+             * (100.64/10) IPv4. A link pointing anywhere else is not a NikoDeck pairing link.
              */
             /** An IPv4 address or a DNS host name (letters, digits, '-' and '.'), as typed in the connection settings. */
             fun isHostName(host: String): Boolean =
@@ -1020,15 +1020,15 @@ class AgentLink(private val context: Context, private val onConnectedRouteChange
             }
 
             /**
-             * Reads https://ersinkoc.github.io/phonebox/pair/#v=1&... (the QR code; the data is in the fragment so it
-             * never reaches a web server) or phonebox://pair?v=1&... (the "Open in PhoneBox" button on that page).
+             * Reads https://lordsigfrid.github.io/NikoDeck/pair/#v=1&... (the QR code; the data is in the fragment so it
+             * never reaches a web server) or nikodeck://pair?v=1&... (the "Open in NikoDeck" button on that page).
              * Anything malformed returns null.
              */
             fun parse(uri: Uri?): PairLink? {
                 if (uri == null) return null
                 val raw = when {
-                    uri.scheme == "https" && uri.host == "ersinkoc.github.io" && uri.path?.startsWith("/phonebox/pair") == true -> uri.encodedFragment
-                    uri.scheme == "phonebox" && uri.host == "pair" -> uri.encodedQuery
+                    uri.scheme == "https" && uri.host == "lordsigfrid.github.io" && uri.path?.startsWith("/NikoDeck/pair") == true -> uri.encodedFragment
+                    uri.scheme == "nikodeck" && uri.host == "pair" -> uri.encodedQuery
                     else -> null
                 } ?: return null
                 val q = raw.split('&').mapNotNull { part ->

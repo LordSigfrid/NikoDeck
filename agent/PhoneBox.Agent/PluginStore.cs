@@ -356,7 +356,7 @@ public sealed class PluginStore
 
     /// <summary>
     /// The bundle the phone gets for <paramref name="id"/>, or null in every other case alike: a malformed or unknown id,
-    /// a plugin that is off, changed or not approved, another revision, a language PhoneBox does not have, or no widget of
+    /// a plugin that is off, changed or not approved, another revision, a language NikoDeck does not have, or no widget of
     /// it on an enabled page of the phone that asks (a Smart Stack's cards included). Served from memory.
     /// </summary>
     public byte[]? Bundle(string? id, string? rev, string? lang, AgentConfig config, string? deviceId = null)

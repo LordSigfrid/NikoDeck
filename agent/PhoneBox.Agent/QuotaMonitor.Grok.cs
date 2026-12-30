@@ -59,7 +59,7 @@ public sealed partial class QuotaMonitor
     /// <summary>
     /// One pass of the usage loop for Grok. A live xAI bearer is sent to the CLI billing host and nowhere else.
     /// A Grok Build <c>cursor::session</c> is read with <c>grok usage --json</c> only when that switch is on.
-    /// PhoneBox does not refresh either token, and neither token is written into the quota snapshot.
+    /// NikoDeck does not refresh either token, and neither token is written into the quota snapshot.
     /// </summary>
     internal async Task GrokTickAsync(long nowMs, CancellationToken ct)
     {

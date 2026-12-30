@@ -65,21 +65,21 @@ test('unsafe links and HTML in the notes stay text', async ({ page }) => {
 test('an indented item is nested under its parent, and left-out releases link to GitHub', async ({ page }) => {
   const notes = '- Parent item\n  - first child\n  - second child\n- Next item';
   const modal = await open(page, { status: 200, body: { from: '0.9.0', latest: '0.10.5', more: true,
-    releasesUrl: 'https://github.com/ersinkoc/phonebox/releases', releases: [
-      { version: '0.10.5', date: '2026-06-01', url: 'https://github.com/ersinkoc/phonebox/releases/tag/v0.10.5', notes },
+    releasesUrl: 'https://github.com/LordSigfrid/NikoDeck/releases', releases: [
+      { version: '0.10.5', date: '2026-06-01', url: 'https://github.com/LordSigfrid/NikoDeck/releases/tag/v0.10.5', notes },
     ] } });
   const log = modal.locator('.changelog');
   await expect(log.locator(':scope > div > ul > li')).toHaveCount(2);
   await expect(log.locator(':scope > div > ul > li').first().locator('ul > li')).toHaveText(['first child', 'second child']);
   const older = log.locator('p.hint a');
   await expect(older).toHaveText('Older releases are on GitHub');
-  await expect(older).toHaveAttribute('href', 'https://github.com/ersinkoc/phonebox/releases');
+  await expect(older).toHaveAttribute('href', 'https://github.com/LordSigfrid/NikoDeck/releases');
   await expect(older).toHaveAttribute('rel', 'noopener noreferrer');
 });
 
 test('without left-out releases there is no GitHub line', async ({ page }) => {
   const modal = await open(page, { status: 200, body: { from: '0.10.4', latest: '0.10.5', more: false,
-    releasesUrl: 'https://github.com/ersinkoc/phonebox/releases', releases: [
+    releasesUrl: 'https://github.com/LordSigfrid/NikoDeck/releases', releases: [
       { version: '0.10.5', date: '2026-06-01', url: null, notes: '- one' },
     ] } });
   await expect(modal.locator('.changelog li')).toHaveText(['one']);
@@ -97,7 +97,7 @@ test('the dialog fits a phone screen and scrolls', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   const long = Array.from({ length: 40 }, (_, i) => `- Item ${i} with \`some code\` and a long https://example.com/a/very/long/path/that/must/wrap/${'x'.repeat(60)}`).join('\n');
   const modal = await open(page, { status: 200, body: { from: '0.10.4', latest: '0.10.5', releases: [
-    { version: '0.10.5', date: '2026-06-01', url: 'https://github.com/ersinkoc/phonebox/releases/tag/v0.10.5', notes: long },
+    { version: '0.10.5', date: '2026-06-01', url: 'https://github.com/LordSigfrid/NikoDeck/releases/tag/v0.10.5', notes: long },
   ] } });
   const box = modal.locator('.modal-box');
   await expect(box.locator('li')).toHaveCount(40);

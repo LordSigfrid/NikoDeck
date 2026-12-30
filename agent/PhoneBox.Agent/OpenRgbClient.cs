@@ -126,7 +126,7 @@ internal sealed class OpenRgbClient : IDisposable
         {
             var answer = await client.Ask(0, Negotiate, Number(Version), ct);
             if (answer.Length < 4 || BinaryPrimitives.ReadUInt32LittleEndian(answer) < Version) throw new InvalidDataException("too old");
-            await client.Send(0, ClientName, "PhoneBox\0"u8.ToArray(), ct);
+            await client.Send(0, ClientName, "NikoDeck\0"u8.ToArray(), ct);
             return client;
         }
         catch { client.Dispose(); throw; }

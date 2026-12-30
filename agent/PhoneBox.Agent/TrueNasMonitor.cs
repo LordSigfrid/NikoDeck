@@ -310,7 +310,7 @@ internal sealed class TrueNasRpc : IAsyncDisposable
         var invoker = new HttpMessageInvoker(PinnedHandler(pin, resolve, trust));
         var ws = new ClientWebSocket();
         ws.Options.KeepAliveInterval = TimeSpan.FromSeconds(20);
-        ws.Options.SetRequestHeader("User-Agent", "PhoneBox/" + AppPaths.Version);
+        ws.Options.SetRequestHeader("User-Agent", "NikoDeck/" + AppPaths.Version);
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
         timeout.CancelAfter(TimeSpan.FromSeconds(10));
         var host = s.Host!.Contains(':') ? $"[{s.Host}]" : s.Host;

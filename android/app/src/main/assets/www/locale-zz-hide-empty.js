@@ -1,5 +1,5 @@
 'use strict';
-// PhoneBox interface translations for the "Hide when ..." options of Lyrics, Notifications, Agenda and Next up (docs/GUIDE.md).
+// NikoDeck interface translations for the "Hide when ..." options of Lyrics, Notifications, Agenda and Next up (docs/GUIDE.md).
 // See docs/DEVELOPMENT.md for the locale checks. Loads after locale-zz-night.js and uses its deep merge (check-release.py parses the literal below).
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
   "tr": {

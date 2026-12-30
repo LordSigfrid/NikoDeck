@@ -37,27 +37,27 @@
         <value>Δεν υπάρχει συνδεδεμένο τηλέφωνο</value>
     </data>
     <data xml:space="preserve" name="tooltipConnected">
-        <value>PhoneBox — συνδεδεμένο τηλέφωνο</value>
+        <value>NikoDeck — συνδεδεμένο τηλέφωνο</value>
     </data>
     <data xml:space="preserve" name="tooltipWaiting">
-        <value>PhoneBox — αναμονή για τηλέφωνο</value>
+        <value>NikoDeck — αναμονή για τηλέφωνο</value>
     </data>
     <data xml:space="preserve" name="autostartError">
         <value>Δεν ήταν δυνατή η αλλαγή της συντόμευσης εκκίνησης: {0}</value>
     </data>
     <data xml:space="preserve" name="portTaken">
-        <value>Το PhoneBox δεν μπορεί να ξεκινήσει: η θύρα {0} χρησιμοποιείται από το {1}. Κλείσε αυτό το πρόγραμμα και ξεκίνα ξανά το PhoneBox.</value>
+        <value>Το NikoDeck δεν μπορεί να ξεκινήσει: η θύρα {0} χρησιμοποιείται από το {1}. Κλείσε αυτό το πρόγραμμα και ξεκίνα ξανά το NikoDeck.</value>
     </data>
     <data xml:space="preserve" name="portTakenUnknown">
-        <value>Το PhoneBox δεν μπορεί να ξεκινήσει: άλλο πρόγραμμα χρησιμοποιεί ήδη τη θύρα {0}. Κλείσε αυτό το πρόγραμμα και ξεκίνα ξανά το PhoneBox.</value>
+        <value>Το NikoDeck δεν μπορεί να ξεκινήσει: άλλο πρόγραμμα χρησιμοποιεί ήδη τη θύρα {0}. Κλείσε αυτό το πρόγραμμα και ξεκίνα ξανά το NikoDeck.</value>
     </data>
     <data xml:space="preserve" name="portReserved">
-        <value>Το PhoneBox δεν μπορεί να ξεκινήσει: η θύρα {0} είναι δεσμευμένη από τα Windows. Η επανεκκίνηση του υπολογιστή συνήθως την ελευθερώνει. Για να δεις τις δεσμευμένες θύρες, εκτέλεσε: netsh interface ipv4 show excludedportrange protocol=tcp</value>
+        <value>Το NikoDeck δεν μπορεί να ξεκινήσει: η θύρα {0} είναι δεσμευμένη από τα Windows. Η επανεκκίνηση του υπολογιστή συνήθως την ελευθερώνει. Για να δεις τις δεσμευμένες θύρες, εκτέλεσε: netsh interface ipv4 show excludedportrange protocol=tcp</value>
     </data>
     <data xml:space="preserve" name="usbWaiting">
         <value>Το {0} είναι συνδεδεμένο μέσω USB και περιμένει να το εμπιστευτείτε. Κάντε κλικ για να ανοίξουν οι ρυθμίσεις.</value>
     </data>
     <data xml:space="preserve" name="openPanelFailed">
-        <value>Το PhoneBox δεν μπόρεσε να ανοίξει τον πίνακα στο τηλέφωνο. Ελέγξτε ότι το τηλέφωνο είναι ακόμη συνδεδεμένο και δοκιμάστε ξανά.</value>
+        <value>Το NikoDeck δεν μπόρεσε να ανοίξει τον πίνακα στο τηλέφωνο. Ελέγξτε ότι το τηλέφωνο είναι ακόμη συνδεδεμένο και δοκιμάστε ξανά.</value>
     </data>
 </root>

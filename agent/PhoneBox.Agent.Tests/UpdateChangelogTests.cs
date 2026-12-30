@@ -5,7 +5,7 @@ using Xunit;
 /// <summary>Settings › Updates › See changelog: the CHANGELOG.md sections between the installed version and the latest one.</summary>
 public class UpdateChangelogTests
 {
-    private const string Repo = "ersinkoc/phonebox";
+    private const string Repo = "LordSigfrid/NikoDeck";
 
     private const string Text = """
 # Changelog
@@ -45,7 +45,7 @@ public class UpdateChangelogTests
         Assert.Equal(["0.10.8", "0.10.7", "0.10.6", "0.10.5"], log.Releases.Select(r => r.Version));
         var eight = log.Releases[0];
         Assert.Equal("2026-12-02", eight.Date);
-        Assert.Equal("https://github.com/ersinkoc/phonebox/releases/tag/v0.10.8", eight.Url);
+        Assert.Equal("https://github.com/LordSigfrid/NikoDeck/releases/tag/v0.10.8", eight.Url);
         Assert.Equal("- eight", eight.Notes); // blank lines around it trimmed, Unreleased not in it
         Assert.Null(log.Releases[1].Date);    // a heading without a date
         Assert.Equal("- seven", log.Releases[1].Notes); // a heading that is no version ends the section
@@ -69,9 +69,9 @@ public class UpdateChangelogTests
     }
 
     [Theory]
-    [InlineData("ersinkoc/phonebox", true)]
+    [InlineData("LordSigfrid/NikoDeck", true)]
     [InlineData("some-user/my.fork_2", true)]
-    [InlineData("ersinkoc/phonebox/../x", false)]
+    [InlineData("LordSigfrid/NikoDeck/../x", false)]
     [InlineData("evil.com?/x", false)]
     [InlineData("phonebox", false)]
     public void TheLinkIsMadeOnlyFromAPlainRepo(string repo, bool link) =>
@@ -105,7 +105,7 @@ public class UpdateChangelogTests
         Assert.Equal(30, log.Releases.Length);
         Assert.Equal("1.0.40", log.Releases[0].Version);
         Assert.True(log.More);
-        Assert.Equal("https://github.com/ersinkoc/phonebox/releases", log.ReleasesUrl);
+        Assert.Equal("https://github.com/LordSigfrid/NikoDeck/releases", log.ReleasesUrl);
         Assert.False(Between("1.0.10", "1.0.40", many).More); // exactly 30
         Assert.False(Between("1.0.40", "1.0.40", many).More); // up to date: only the latest, nothing left out
         Assert.Null(Between("0.9.0", "1.0.40", many, "evil.com?/x").ReleasesUrl);
@@ -117,7 +117,7 @@ public class UpdateChangelogTests
         const string text = "## 0.10.8 — 2026-12-02\n- see [QNAP](docs/QNAP.md), [here](./docs/A.md), [up](#0108--2026-12-02),"
             + " [root](/SECURITY.md), [web](https://example.com/x), [mail](mailto:a@b.c) and [proto](//evil.example/x)\n";
         var notes = Between("0.10.7", "0.10.8", text).Releases[0].Notes;
-        const string blob = "https://github.com/ersinkoc/phonebox/blob/v0.10.8/";
+        const string blob = "https://github.com/LordSigfrid/NikoDeck/blob/v0.10.8/";
         Assert.Contains($"[QNAP]({blob}docs/QNAP.md)", notes);
         Assert.Contains($"[here]({blob}docs/A.md)", notes);
         Assert.Contains($"[up]({blob}CHANGELOG.md#0108--2026-12-02)", notes);

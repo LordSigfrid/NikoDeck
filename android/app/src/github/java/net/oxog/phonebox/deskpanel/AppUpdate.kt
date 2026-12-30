@@ -169,7 +169,7 @@ class AppUpdate(context: Context, private val link: AgentLink) {
     }
 
     companion object {
-        private const val APK_NAME = "PhoneBox-update.apk"
+        private const val APK_NAME = "NikoDeck-update.apk"
         private const val ACTION_STATUS = "net.oxog.phonebox.deskpanel.APP_UPDATE_STATUS"
         private const val EXTRA_ATTEMPT = "net.oxog.phonebox.deskpanel.APP_UPDATE_ATTEMPT"
         /** Per read: the agent answers at once (it never fetches from GitHub inside the request), and the APK is ~3 MB. */

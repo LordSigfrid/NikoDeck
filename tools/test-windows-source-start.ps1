@@ -40,7 +40,7 @@ function dotnet {
     $all = @($args)
     $stage = $all[[array]::IndexOf($all, '-o') + 1]
     New-Item -ItemType Directory -Path $stage -Force | Out-Null
-    Copy-Item -LiteralPath $agent -Destination (Join-Path $stage 'PhoneBoxAgent.exe')
+    Copy-Item -LiteralPath $agent -Destination (Join-Path $stage 'NikoDeck.exe')
     $global:LASTEXITCODE = 0
 }
 function Invoke-RestMethod {
@@ -62,7 +62,7 @@ try {
         $name = "agent that refuses $($case.Failures) time(s)"
         $other = @($fakeState.Urls | Where-Object { $_ -ne 'http://127.0.0.1:18999/api/info' })
         if ($other) { throw "${name}: the saved port was not used: $($other[0]) | $($fakeState.Warned -join ' | ')" }
-        $running = @($fakeState.Said -match '^PhoneBox is running\. Settings: http://127\.0\.0\.1:18999 ').Count
+        $running = @($fakeState.Said -match '^NikoDeck is running\. Settings: http://127\.0\.0\.1:18999 ').Count
         $silent = @($fakeState.Warned -match 'did not respond').Count
         if ($running -ne [int]$case.Up -or $silent -ne [int](-not $case.Up) -or $fakeState.Warned.Count -ne $silent) {
             throw "${name}: running $running, warnings: $($fakeState.Warned -join ' | ')"

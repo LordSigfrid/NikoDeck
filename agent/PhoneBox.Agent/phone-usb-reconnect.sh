@@ -1,5 +1,5 @@
 #!/system/bin/sh
-# PhoneBox: finds the computer again when it was switched on with the phone already plugged in (#1825).
+# NikoDeck: finds the computer again when it was switched on with the phone already plugged in (#1825).
 #
 # A computer that is starting does not answer on its USB port yet. After 5 seconds without an answer Android takes the
 # port for a wall charger and stays with that: the phone only charges until the cable is plugged in again. There is no
@@ -38,7 +38,7 @@ power() {
 role() { dumpsys usb 2>/dev/null | sed -n 's/^ *power_role=//p' | head -n 1; }
 
 # A phone that sleeps freezes this script. The processor is kept on while it decides or tries; the screen may go off.
-# The PhoneBox app holds the wake lock (UsbWakeReceiver.kt) and answers result=1: it lets go by itself a minute after
+# The NikoDeck app holds the wake lock (UsbWakeReceiver.kt) and answers result=1: it lets go by itself a minute after
 # the last ask, so the script asks again every 30 seconds, and a script that was stopped cannot keep the phone awake.
 # Android turns an app's lock off while the app sits idle in the background ("DISABLED" in dumpsys power), and an app
 # from before that receiver does not answer: then "cmd power set-wakelock", which some Android versions have (Android
@@ -46,7 +46,7 @@ role() { dumpsys usb 2>/dev/null | sed -n 's/^ *power_role=//p' | head -n 1; }
 # of a script that was killed outright, so the script notes it in $HELD and only a lock noted there is let go. One that
 # another adb shell already holds is used as it is ("shared"): neither noted nor let go, or this would end that one's
 # lock. With none the script still works, but a phone that sleeps meanwhile may only find the computer once it wakes.
-WAKE="am broadcast -f 32 -a net.oxog.phonebox.deskpanel.USB_RECONNECT_WAKE -n net.oxog.phonebox.deskpanel/.UsbWakeReceiver --ez hold"
+WAKE="am broadcast -f 32 -a net.oxog.phonebox.deskpanel.USB_RECONNECT_WAKE -n com.lordsigfrid.nikodeck/net.oxog.phonebox.deskpanel.UsbWakeReceiver --ez hold"
 want=0  # 1: deciding or trying, the processor should stay on
 lock=   # who holds it: app, cmd, shared (another adb shell), none (nobody could), empty (not asked)
 asked=0

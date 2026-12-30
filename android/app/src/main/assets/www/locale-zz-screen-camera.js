@@ -1,4 +1,4 @@
-// PhoneBox interface translations for this computer's screen in the Camera widget (#1131). See docs/DEVELOPMENT.md for
+// NikoDeck interface translations for this computer's screen in the Camera widget (#1131). See docs/DEVELOPMENT.md for
 // the locale checks. Merged deeply into the other packs: a plain top-level assign would replace whole language entries.
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
   "en": {

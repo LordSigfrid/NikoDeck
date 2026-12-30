@@ -5,14 +5,14 @@ using System.Runtime.InteropServices;
 namespace PhoneBox.Agent;
 
 /// <summary>
-/// The phone mic on Linux: a virtual microphone, "PhoneBox Mic", that apps pick like any other. It is a playback stream of
+/// The phone mic on Linux: a virtual microphone, "NikoDeck Mic", that apps pick like any other. It is a playback stream of
 /// PipeWire's own <c>pw-cat</c> with the media class of a source, so it needs no driver and no module left loaded: it
 /// exists while this process runs, and the default microphone is not changed. The sound goes in through its input, and
 /// the pipe is kept small, so the sound server's clock paces the writing and no old audio waits in between.
 /// </summary>
 internal sealed class PipeWireMic : IPcmOutput
 {
-    public const string Name = "PhoneBox Mic";
+    public const string Name = "NikoDeck Mic";
     internal const string NodeName = "phonebox_mic";
     /// <summary>10 ms, written at a time.</summary>
     internal const int ChunkMs = 10;
@@ -37,7 +37,7 @@ internal sealed class PipeWireMic : IPcmOutput
     [
         "--playback", "--raw", "--format=s16", $"--rate={ScrcpyAudio.SampleRate}", $"--channels={ScrcpyAudio.Channels}",
         $"--latency={Math.Clamp(latencyMs / 2, 10, 40)}ms", "--target=0",
-        "-P", $"{{ media.class=Audio/Source node.name=\"{node}\" node.description=\"{name}\" node.always-process=true application.name=\"PhoneBox\" }}",
+        "-P", $"{{ media.class=Audio/Source node.name=\"{node}\" node.description=\"{name}\" node.always-process=true application.name=\"NikoDeck\" }}",
         "-",
     ];
 

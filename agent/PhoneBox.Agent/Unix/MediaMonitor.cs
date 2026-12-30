@@ -396,7 +396,7 @@ public sealed class MediaMonitor : BackgroundService
         OperatingSystem.IsLinux()
             ? (line, ended) => Sh.Which("playerctl") is { } path
                 ? DesktopNotifications.WatchLines(path, PlayerctlReadArgs("--all-players", "--follow", "metadata", "--format", PlayerctlFormat),
-                    line, ended, "PhoneBox media follow", exited: PlayerctlFollowerExited)
+                    line, ended, "NikoDeck media follow", exited: PlayerctlFollowerExited)
                 : null
             : null;
 
@@ -705,7 +705,7 @@ public sealed class MediaMonitor : BackgroundService
 
     /// <summary>
     /// Locates the mediaremote-mini helper bundled in Homebrew's Cellar via the symlink target of an absolute
-    /// <c>nowplaying-cli</c> path, so PhoneBox can read its full JSON (including explicit <c>playing</c> and
+    /// <c>nowplaying-cli</c> path, so NikoDeck can read its full JSON (including explicit <c>playing</c> and
     /// <c>timestamp</c> fields dropped by <c>nowplaying-cli get-raw</c>).
     /// </summary>
     internal static (string Script, string Dylib)? ResolveMacMediaHelper(

@@ -66,9 +66,9 @@ public sealed class LanPortProblemTests
         if (OperatingSystem.IsWindows()) { Assert.False(Lan.RunsUnderSupervisor(k => "x", () => "systemd")); return; }
         if (OperatingSystem.IsMacOS())
         {
-            Assert.True(Lan.RunsUnderSupervisor(k => k == "XPC_SERVICE_NAME" ? "net.oxog.phonebox.agent" : null, () => "launchd"));
+            Assert.True(Lan.RunsUnderSupervisor(k => k == "XPC_SERVICE_NAME" ? "com.lordsigfrid.nikodeck.agent" : null, () => "launchd"));
             Assert.False(Lan.RunsUnderSupervisor(k => k == "XPC_SERVICE_NAME" ? "0" : null, () => "launchd")); // a Terminal shell
-            Assert.False(Lan.RunsUnderSupervisor(k => k == "XPC_SERVICE_NAME" ? "net.oxog.phonebox.agent" : null, () => null));
+            Assert.False(Lan.RunsUnderSupervisor(k => k == "XPC_SERVICE_NAME" ? "com.lordsigfrid.nikodeck.agent" : null, () => null));
             return;
         }
         Assert.True(Lan.RunsUnderSupervisor(k => k == "INVOCATION_ID" ? "5f2c" : null, () => "systemd"));

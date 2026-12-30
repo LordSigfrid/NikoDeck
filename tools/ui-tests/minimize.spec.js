@@ -1,6 +1,6 @@
 // Minimize the panel (#2094): the All pages overview always has a Minimize entry inside the Android app, and a small
 // corner button appears only while Settings › Display › Minimize button is on (off by default). Both are absent in a
-// browser (no bridge) and where moving the panel back does nothing: a pinned panel, or PhoneBox as the home app.
+// browser (no bridge) and where moving the panel back does nothing: a pinned panel, or NikoDeck as the home app.
 const { test, expect } = require('@playwright/test');
 
 /** The panel with a one-note page. [app]: the Android bridge exists; [canMinimize]: its answer (undefined: no such method). */

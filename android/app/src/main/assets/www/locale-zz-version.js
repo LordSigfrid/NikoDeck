@@ -1,4 +1,4 @@
-// The overview's version line when the app and the computer's agent are not the same version (#2199): "PhoneBox" itself is not translated.
+// The overview's version line when the app and the computer's agent are not the same version (#2199): "NikoDeck" itself is not translated.
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
   "en": { "strings": { "panel.appAgentVersion": "App {app} · Agent {agent}" } },
   "tr": { "strings": { "panel.appAgentVersion": "Uygulama {app} · Ajan {agent}" } },

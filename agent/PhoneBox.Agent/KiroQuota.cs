@@ -7,7 +7,7 @@ namespace PhoneBox.Agent;
 /// <summary>
 /// The usage of the Kiro plan, as the Kiro IDE itself last read it. While it runs, the IDE asks its service for the
 /// account's usage limits (GetUsageLimits) about once an hour and writes the answer to its own client log,
-/// <c>&lt;Kiro logs&gt;/&lt;session&gt;/window*/exthost/kiro.kiroAgent/q-client.log</c>. PhoneBox only reads that line: nothing is
+/// <c>&lt;Kiro logs&gt;/&lt;session&gt;/window*/exthost/kiro.kiroAgent/q-client.log</c>. NikoDeck only reads that line: nothing is
 /// requested from the network, and no sign-in or token of Kiro is opened. The reading is as fresh as the IDE's last
 /// check (at most an hour while it runs).
 /// </summary>

@@ -66,7 +66,7 @@ import java.util.Locale
 
 /**
  * Full-screen desk panel. The UI is plain HTML/JS bundled in assets/www.
- * The UI calls "/agent/..." URLs; they are intercepted here and forwarded to the PhoneBox agent on the PC,
+ * The UI calls "/agent/..." URLs; they are intercepted here and forwarded to the NikoDeck agent on the PC,
  * over USB (adb reverse) or, once paired, over Wi-Fi / Tailscale (see AgentLink). The WebView itself therefore
  * never makes local-network requests for the panel (no CORS, mixed-content or local-network-access issues); only a web
  * page that a Custom HTML widget shows by address loads from the network, in its own frame and origin.
@@ -394,7 +394,7 @@ class MainActivity : Activity(), SensorEventListener {
         standbyMode = mode
         standbyGraceMs = grace * 1000L
         standbyFromAgent = true
-        Log.i("PhoneBox", "power standby: mode=$standbyMode grace=${grace}s")
+        Log.i("NikoDeck", "power standby: mode=$standbyMode grace=${grace}s")
         standbyHostAlive = true
         standbyLostSince = 0L
         standbyApplyKeepAwake()
@@ -412,7 +412,7 @@ class MainActivity : Activity(), SensorEventListener {
     private fun applyHostLocked(locked: Boolean) {
         if (standbyDestroyed || locked == standbyHostLocked) return
         standbyHostLocked = locked
-        Log.i("PhoneBox", "power standby: the computer is ${if (locked) "locked" else "unlocked"}")
+        Log.i("NikoDeck", "power standby: the computer is ${if (locked) "locked" else "unlocked"}")
         if (standbyMode == "off") return
         standbyHandler.post {
             standbyHandler.removeCallbacks(standbyTick)
@@ -455,7 +455,7 @@ class MainActivity : Activity(), SensorEventListener {
                 if (now == standbyPlugged) return
                 standbyPlugged = now
                 BridgeBatteryJob.refresh(this@MainActivity)
-                Log.i("PhoneBox", "power standby: USB charge -> $now")
+                Log.i("NikoDeck", "power standby: USB charge -> $now")
                 standbyHandler.removeCallbacks(standbyTick)
                 standbyHandler.post(standbyTick)     // an edge is worth an immediate look, either way round
             }
@@ -466,7 +466,7 @@ class MainActivity : Activity(), SensorEventListener {
                     intent?.getBooleanExtra("connected", false) == true
                 if (up == standbyUsbLink) return
                 standbyUsbLink = up
-                Log.i("PhoneBox", "power standby: USB data link -> $up")
+                Log.i("NikoDeck", "power standby: USB data link -> $up")
                 standbyHandler.removeCallbacks(standbyTick)
                 standbyHandler.post(standbyTick)
             }
@@ -556,7 +556,7 @@ class MainActivity : Activity(), SensorEventListener {
             standbyLostSince = 0L
             if (!standbyHostAlive) {
                 standbyHostAlive = true
-                Log.i("PhoneBox", "power standby: the computer is back -> holding the screen")
+                Log.i("NikoDeck", "power standby: the computer is back -> holding the screen")
                 standbyApplyKeepAwake()
                 // only a panel this standby released is woken: standbyHostAlive goes false nowhere else, and a
                 // pause never releases it (UNKNOWN above), so a panel the user left is not pulled back over their app
@@ -570,7 +570,7 @@ class MainActivity : Activity(), SensorEventListener {
         }
         if (standbyHostAlive && StandbyPolicy.graceElapsed(SystemClock.elapsedRealtime(), standbyLostSince, standbyGraceMs)) {
             standbyHostAlive = false
-            Log.i("PhoneBox", "power standby: $standbyMode says the computer is gone -> releasing the screen")
+            Log.i("NikoDeck", "power standby: $standbyMode says the computer is gone -> releasing the screen")
             standbyApplyKeepAwake()   // releases the hold; the system timeout then sleeps the display
         }
     }
@@ -661,7 +661,7 @@ class MainActivity : Activity(), SensorEventListener {
         try {
             (getSystemService(KEYGUARD_SERVICE) as? KeyguardManager)?.requestDismissKeyguard(this, null)
         } catch (e: Exception) {
-            Log.w("PhoneBox", "keyguard dismiss failed: " + e)
+            Log.w("NikoDeck", "keyguard dismiss failed: " + e)
         }
     }
 
@@ -715,7 +715,7 @@ class MainActivity : Activity(), SensorEventListener {
         val panel = try { WebView(this) } catch (e: Exception) {
             // Some Android 5.1 vendor systems cannot start any WebView update ("Invalid reflection", #385): say so
             // instead of crashing at every launch.
-            Log.e("PhoneBox", "WebView failed to start", e)
+            Log.e("NikoDeck", "WebView failed to start", e)
             return null
         }
         panel.setBackgroundColor(0xFF000000.toInt())
@@ -791,7 +791,7 @@ class MainActivity : Activity(), SensorEventListener {
             // The renderer process is gone (crashed or killed for memory): this WebView cannot be used again, and
             // returning false would let Android kill the app with it. Replace the view and load the panel again.
             override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
-                Log.w("PhoneBox", "panel renderer gone: rebuilding the WebView")
+                Log.w("NikoDeck", "panel renderer gone: rebuilding the WebView")
                 recoverPanelWebView(view)
                 return true
             }
@@ -812,7 +812,7 @@ class MainActivity : Activity(), SensorEventListener {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             panel.setWebViewRenderProcessClient(object : android.webkit.WebViewRenderProcessClient() {
                 override fun onRenderProcessUnresponsive(view: WebView, renderer: android.webkit.WebViewRenderProcess?) {
-                    Log.w("PhoneBox", "panel renderer unresponsive: ending it")
+                    Log.w("NikoDeck", "panel renderer unresponsive: ending it")
                     renderer?.terminate()
                 }
 
@@ -839,14 +839,14 @@ class MainActivity : Activity(), SensorEventListener {
             safeGraphics = decision.safe
             softwareGraphics = decision.software
             if (decision.state != saved) SafeGraphics.save(panelPreferences, decision.state)
-            if (decision.safe) Log.w("PhoneBox", "safe graphics on (mode ${decision.state.mode.value}, software ${decision.software}, native crashes: " +
+            if (decision.safe) Log.w("NikoDeck", "safe graphics on (mode ${decision.state.mode.value}, software ${decision.software}, native crashes: " +
                 "${SafeGraphics.nativeCrashes(exits, now, packageName, SafeGraphics.since(saved))})")
             decision.notice?.let { notice ->
                 val text = if (notice == SafeGraphics.Notice.SOFTWARE) R.string.safe_graphics_software else R.string.safe_graphics_on
                 Toast.makeText(this, pairingContext().getString(text), Toast.LENGTH_LONG).show()
             }
         } catch (e: Throwable) {
-            Log.w("PhoneBox", "safe graphics: could not decide", e)
+            Log.w("NikoDeck", "safe graphics: could not decide", e)
         }
     }
 
@@ -1373,25 +1373,25 @@ class MainActivity : Activity(), SensorEventListener {
         if (!panelInFront || !GraphicsLoss.mayRestart(panelPreferences.getLong(GRAPHICS_RESTART_KEY, 0L), now)) return
         if (graphicsLog !== watch) return // before the pinning is touched; asked again below, where it counts
         val wasPinned = pinning() == ActivityManager.LOCK_TASK_MODE_PINNED
-        if (!leavePinning()) { Log.w("PhoneBox", "graphics lost, but the panel is still pinned: not starting again"); return }
-        Log.w("PhoneBox", "the WebView lost the graphics chip and the panel is blank: starting again")
+        if (!leavePinning()) { Log.w("NikoDeck", "graphics lost, but the panel is still pinned: not starting again"); return }
+        Log.w("NikoDeck", "the WebView lost the graphics chip and the panel is blank: starting again")
         try {
             val view = WebViewCompat.getCurrentWebViewPackage(this)
             val header = "${java.util.Date(now)}\n${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE} (${Build.ID})\n" +
-                "WebView ${view?.versionName}, PhoneBox ${BuildConfig.VERSION_NAME}, ${SafeGraphics.json(graphicsState, safeGraphics, softwareGraphics)}\n" +
+                "WebView ${view?.versionName}, NikoDeck ${BuildConfig.VERSION_NAME}, ${SafeGraphics.json(graphicsState, safeGraphics, softwareGraphics)}\n" +
                 "running for ${(SystemClock.elapsedRealtime() - android.os.Process.getStartElapsedRealtime()) / 1000} s"
             // the app's own folder on shared storage: adb can read it there, in a release build too. From Android 11, where
             // no other app can.
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) getExternalFilesDir(null)?.let { GraphicsLoss.save(it, now, header, trace) }
         } catch (e: Exception) {
-            Log.w("PhoneBox", "graphics trace not kept: $e")
+            Log.w("NikoDeck", "graphics trace not kept: $e")
         }
         val asked = synchronized(graphicsLock) { // onPause takes it too, so a pause comes before all of this or after it
             // commit, not apply: the process ends before an apply would land. Without the time on disk nothing would limit the
             // next process, so then there is no restart.
             graphicsLog === watch && panelInFront && panelPreferences.edit().putLong(GRAPHICS_RESTART_KEY, now).commit() &&
                 try { startActivity(RestartActivity.intent(this)); true } catch (e: Exception) {
-                    Log.w("PhoneBox", "restart failed: $e")
+                    Log.w("NikoDeck", "restart failed: $e")
                     false
                 }
         }
@@ -1414,7 +1414,7 @@ class MainActivity : Activity(), SensorEventListener {
         val settled = java.util.concurrent.atomic.AtomicBoolean(false) // whoever sets it first: the unpinning, or giving up on it
         runOnUiThread {
             if (settled.compareAndSet(false, true))
-                try { stopLockTask() } catch (e: Exception) { Log.w("PhoneBox", "unpinning failed: $e") }
+                try { stopLockTask() } catch (e: Exception) { Log.w("NikoDeck", "unpinning failed: $e") }
         }
         repeat(20) { Thread.sleep(100); if (pinning() == ActivityManager.LOCK_TASK_MODE_NONE) return true }
         // still queued: it no longer runs. It ran at the last moment: pinned again after it.
@@ -1427,7 +1427,7 @@ class MainActivity : Activity(), SensorEventListener {
     private fun pinAgain() {
         pinOnResume = !panelInFront
         if (!panelInFront || pinning() != ActivityManager.LOCK_TASK_MODE_NONE) return
-        try { startLockTask() } catch (e: Exception) { Log.w("PhoneBox", "pinning again failed: $e") }
+        try { startLockTask() } catch (e: Exception) { Log.w("NikoDeck", "pinning again failed: $e") }
     }
 
     /** #1035: keeps every count for [logLastRun], and logs it by kind each time it passes the next mark. */
@@ -1435,17 +1435,17 @@ class MainActivity : Activity(), SensorEventListener {
         try {
             val counts = FdCensus.take()
             panelPreferences.edit().putString(FD_CENSUS_KEY, "${System.currentTimeMillis()} ${FdCensus.summary(counts)}").apply()
-            fdWatch.check(counts)?.let { Log.w("PhoneBox", "open file descriptors: $it") }
+            fdWatch.check(counts)?.let { Log.w("NikoDeck", "open file descriptors: $it") }
         } catch (_: Throwable) {}
     }
 
     /** #1291: the main thread has run nothing for [silentMs]: log its stack, the JavaBridge thread's and the descriptors. */
     private fun logStall(silentMs: Long) {
         try {
-            Log.w("PhoneBox", "main thread silent for ${silentMs / 1000} s\n" + MainThreadWatchdog.stack(Looper.getMainLooper().thread))
+            Log.w("NikoDeck", "main thread silent for ${silentMs / 1000} s\n" + MainThreadWatchdog.stack(Looper.getMainLooper().thread))
             Thread.getAllStackTraces().keys.filter { it.name.startsWith("JavaBridge") }
-                .forEach { Log.w("PhoneBox", "page bridge: " + MainThreadWatchdog.stack(it)) }
-            Log.w("PhoneBox", "open file descriptors: ${FdCensus.summary(FdCensus.take())}")
+                .forEach { Log.w("NikoDeck", "page bridge: " + MainThreadWatchdog.stack(it)) }
+            Log.w("NikoDeck", "open file descriptors: ${FdCensus.summary(FdCensus.take())}")
         } catch (_: Throwable) {}
     }
 
@@ -1456,12 +1456,12 @@ class MainActivity : Activity(), SensorEventListener {
             if (Build.VERSION.SDK_INT >= 30) {
                 val am = getSystemService(ActivityManager::class.java)
                 am?.getHistoricalProcessExitReasons(packageName, 0, 0)?.firstOrNull { it.processName == packageName }?.let {
-                    Log.i("PhoneBox", "previous run ended: reason ${it.reason}, ${it.description ?: "no description"}")
+                    Log.i("NikoDeck", "previous run ended: reason ${it.reason}, ${it.description ?: "no description"}")
                 }
             }
             val saved = panelPreferences.getString(FD_CENSUS_KEY, null) ?: return
             val at = saved.substringBefore(' ').toLongOrNull()
-            Log.i("PhoneBox", "last descriptor count${at?.let { " (" + java.util.Date(it) + ")" } ?: ""}: ${saved.substringAfter(' ')}")
+            Log.i("NikoDeck", "last descriptor count${at?.let { " (" + java.util.Date(it) + ")" } ?: ""}: ${saved.substringAfter(' ')}")
         } catch (_: Throwable) {}
     }
 
@@ -1958,7 +1958,7 @@ class MainActivity : Activity(), SensorEventListener {
         fun selectPhoneMediaPlayer(key: String, pkg: String): Boolean =
             ok(key) && phoneMediaOn() && PhoneMediaMonitor.selectPlayer(applicationContext, pkg)
 
-        /** Opens [pkg] (or the active/pinned phone player) to browse playlists, returning to PhoneBox when a new track starts playing. */
+        /** Opens [pkg] (or the active/pinned phone player) to browse playlists, returning to NikoDeck when a new track starts playing. */
         @JavascriptInterface
         fun openPhoneMediaPlayer(key: String, pkg: String): Boolean =
             ok(key) && phoneMediaOn() && PhoneMediaMonitor.openPlayer(applicationContext, pkg)
@@ -2033,7 +2033,7 @@ class MainActivity : Activity(), SensorEventListener {
         fun setClipboardText(key: String, text: String): Boolean {
             if (!ok(key) || text.isEmpty() || text.length > 100_000) return false
             val clipboard = getSystemService(CLIPBOARD_SERVICE) as? android.content.ClipboardManager ?: return false
-            return try { clipboard.setPrimaryClip(android.content.ClipData.newPlainText("PhoneBox", text)); true } catch (_: Exception) { false }
+            return try { clipboard.setPrimaryClip(android.content.ClipData.newPlainText("NikoDeck", text)); true } catch (_: Exception) { false }
         }
 
         /** The phone's text onto the computer's clipboard, pasted there; the agent's answer comes back by request id. */
@@ -2411,7 +2411,8 @@ class MainActivity : Activity(), SensorEventListener {
         @JavascriptInterface
         fun setHomeScreen(key: String, on: Boolean) {
             if (!ok(key)) return
-            val alias = ComponentName(this@MainActivity, "$packageName.HomeAlias")
+            // the alias lives in the Kotlin package (the manifest's ".HomeAlias"), not under the applicationId
+            val alias = ComponentName(this@MainActivity, "net.oxog.phonebox.deskpanel.HomeAlias")
             val want = if (on) PackageManager.COMPONENT_ENABLED_STATE_ENABLED else PackageManager.COMPONENT_ENABLED_STATE_DISABLED
             if (packageManager.getComponentEnabledSetting(alias) != want)
                 packageManager.setComponentEnabledSetting(alias, want, PackageManager.DONT_KILL_APP)
@@ -2419,7 +2420,7 @@ class MainActivity : Activity(), SensorEventListener {
 
         /**
          * Whether sending the panel to the background would do anything: not while screen pinning holds it, and not when
-         * PhoneBox is the phone's home app (the system would bring it straight back). The panel hides its Minimize
+         * NikoDeck is the phone's home app (the system would bring it straight back). The panel hides its Minimize
          * entries then, instead of showing a button that does nothing.
          */
         @JavascriptInterface

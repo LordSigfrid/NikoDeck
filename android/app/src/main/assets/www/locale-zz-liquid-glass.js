@@ -1,4 +1,4 @@
-// PhoneBox interface translations for the Liquid Glass theme.
+// NikoDeck interface translations for the Liquid Glass theme.
 // Loads after locale-zz-steelseries.js; see docs/DEVELOPMENT.md for the locale checks.
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
   "en": { "strings": { "s.display.theme.liquidGlass": "Liquid Glass" } },

@@ -5,7 +5,7 @@ namespace PhoneBox.Agent;
 /// <summary>
 /// Reads files that another program owns and rewrites (Claude Code's sign-in and settings, other tools' config and
 /// session files). They are opened with FileShare.ReadWrite | FileShare.Delete and closed as soon as they are read, so
-/// the owner can still write or delete the file, and move a new one into its place, while PhoneBox reads it.
+/// the owner can still write or delete the file, and move a new one into its place, while NikoDeck reads it.
 /// File.ReadAllText shares Read only: on Windows the owner's delete then fails while the file is open, and a save
 /// through a temp file can leave Claude Code's renewed token behind in that temp file (#1559). A plain rename over a
 /// file that is open still fails on Windows whatever the reader shares, so reads stay short as well.

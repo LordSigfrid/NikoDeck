@@ -1,5 +1,5 @@
 'use strict';
-// PhoneBox interface translations for the Checklist's streaks (#2318).
+// NikoDeck interface translations for the Checklist's streaks (#2318).
 // Loads after locale-zz-night.js and uses its deep merge (check-release.py parses the literal below).
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
   "tr": {"strings": {"w.checklist.streak": "Üst üste gün: {n}"}, "catalog": {"Show streaks: days in a row for each item (each phone counts its own)": "Serileri göster: her öğe için üst üste gün sayısı (her telefon kendi sayar)"}},

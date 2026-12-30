@@ -1865,7 +1865,7 @@ public class ConfigConcurrencyTests
     [InlineData("\"zh-hant\"", "zh-Hant")]
     [InlineData("\"AR\"", "ar")]
     [InlineData("\"FA\"", "fa")]
-    [InlineData("\"xx\"", "auto")]     // a language PhoneBox does not have
+    [InlineData("\"xx\"", "auto")]     // a language NikoDeck does not have
     [InlineData("null", "auto")]
     [InlineData("\"\"", "auto")]
     public void ADisplayLanguageItDoesNotKnowFollowsThePhone(string json, string expected)
@@ -2345,5 +2345,48 @@ public sealed class DeviceChoiceTests
         Assert.False(With("OTHER").UsesUsbDevice("R58M12345XY"));
         Assert.False(With(null, "R58M12345XY").UsesUsbDevice("R58M12345XY"));
         Assert.False(With("192.168.1.20:41000").UsesUsbDevice("R58M12345XY"));
+    }
+}
+
+/// <summary>Defaults that make this NikoDeck and not the upstream project.</summary>
+public class NikoDeckDefaultsTests : IDisposable
+{
+    private readonly DirectoryInfo _dir = Directory.CreateTempSubdirectory("nikodeck-defaults-");
+    public void Dispose() => _dir.Delete(true);
+
+    private AgentConfig Load(string json)
+    {
+        var path = Path.Combine(_dir.FullName, "config.json");
+        File.WriteAllText(path, json);
+        return new ConfigStore(path).Get();
+    }
+
+    [Theory]
+    [InlineData("{}")]
+    [InlineData("""{ "updates": { "repo": "" } }""")]
+    // settings copied from a PhoneBox install name upstream's repository, which has no NikoDeck assets
+    [InlineData("""{ "updates": { "repo": "ersinkoc/phonebox" } }""")]
+    [InlineData("""{ "updates": { "repo": " ErsinKoc/PhoneBox " } }""")]
+    public void UpdatesComeFromThisFork(string json) => Assert.Equal("LordSigfrid/NikoDeck", Load(json).Updates.Repo);
+
+    [Fact]
+    public void AnotherRepositoryChosenOnPurposeIsKept() =>
+        Assert.Equal("someone/their-fork", Load("""{ "updates": { "repo": "someone/their-fork" } }""").Updates.Repo);
+
+    [Fact]
+    public void TheNightScreenIsOptIn()
+    {
+        Assert.False(Load("{}").Night.Enabled);
+        Assert.True(Load("""{ "night": { "enabled": true } }""").Night.Enabled);
+    }
+
+    [Theory]
+    [InlineData("config.default.json")]
+    [InlineData("config.default.linux.json")]
+    [InlineData("config.default.macos.json")]
+    public void TheShippedSettingsKeepTheScreenLit(string name)
+    {
+        using var stream = typeof(AppPaths).Assembly.GetManifestResourceStream(name)!;
+        Assert.False(Load(new StreamReader(stream).ReadToEnd()).Night.Enabled);
     }
 }

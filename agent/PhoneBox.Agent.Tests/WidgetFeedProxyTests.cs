@@ -112,7 +112,7 @@ public sealed class WidgetFeedProxyTests
             return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent("[]") };
         }));
         await WidgetFeedProxy.FetchAsync("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bitcoin", default, invoker);
-        Assert.StartsWith("PhoneBox/", userAgent);
+        Assert.StartsWith("NikoDeck/", userAgent);
     }
 
     [Fact]

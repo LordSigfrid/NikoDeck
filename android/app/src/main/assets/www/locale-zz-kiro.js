@@ -1,5 +1,5 @@
 'use strict';
-// PhoneBox interface translations for Kiro and OpenCode: their session-sharing settings and conversation notices,
+// NikoDeck interface translations for Kiro and OpenCode: their session-sharing settings and conversation notices,
 // plus Kiro's session details on the panel. See docs/DEVELOPMENT.md for the locale checks.
 // Loads after locale-zz-night.js and uses its deep merge (check-release.py parses the literal below).
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {

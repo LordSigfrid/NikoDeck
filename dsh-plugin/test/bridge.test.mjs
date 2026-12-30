@@ -1,4 +1,4 @@
-// The approval race, the fail-open paths and the card bookkeeping, against a stand-in PhoneBox agent.
+// The approval race, the fail-open paths and the card bookkeeping, against a stand-in NikoDeck agent.
 // Run: node --test test/bridge.test.mjs
 
 import assert from 'node:assert/strict'
@@ -191,7 +191,7 @@ test('an unreachable phone leaves the question to the computer, with one warning
   const ctx = fakeCtx()
   apply(ctx, { phoneboxUrl: deadUrl, answerTools: [] })
 
-  // The regression this suite exists for: with PhoneBox closed, the answerer used to throw, and the approval seam
+  // The regression this suite exists for: with NikoDeck closed, the answerer used to throw, and the approval seam
   // turns a throwing answerer into the fail-closed 'unavailable', which denies the call without asking anyone.
   const first = await ask(ctx, request(), 'allowed-once', 80)
   assert.equal(first.result, 'allowed-once', 'the operator decision reaches the tool call')

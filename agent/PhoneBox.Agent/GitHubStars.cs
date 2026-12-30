@@ -59,7 +59,7 @@ public sealed partial class GitHubStars : BackgroundService
         _config = config;
         _log = log;
         _http = new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(15) };
-        _http.DefaultRequestHeaders.UserAgent.ParseAdd("PhoneBox/" + AppPaths.Version); // GitHub refuses requests without one
+        _http.DefaultRequestHeaders.UserAgent.ParseAdd("NikoDeck/" + AppPaths.Version); // GitHub refuses requests without one
         _http.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
         _token = token;
         _now = now;

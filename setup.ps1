@@ -1,26 +1,26 @@
 <#
 .SYNOPSIS
-  PhoneBox setup for Windows: installs the latest release, everything it needs, and the phone app.
+  NikoDeck setup for Windows: installs the latest release, everything it needs, and the phone app.
 
 .DESCRIPTION
   Run it from a normal PowerShell window (not "Run as administrator"):
 
-    irm https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.ps1 | iex
+    irm https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.ps1 | iex
 
   With options:
 
-    & ([scriptblock]::Create((irm https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.ps1))) -NoPhone
+    & ([scriptblock]::Create((irm https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.ps1))) -NoPhone
 
-  What it does, asking first before anything outside the PhoneBox folders:
-    1. Checks this PC (Windows 10/11 x64 or Windows 11 ARM64) and finds the latest PhoneBox release.
+  What it does, asking first before anything outside the NikoDeck folders:
+    1. Checks this PC (Windows 10/11 x64 or Windows 11 ARM64) and finds the latest NikoDeck release.
     2. Downloads the agent and checks its SHA-256 checksum (and its build provenance when the GitHub CLI is signed in).
     3. Installs adb (Android platform tools) when it is missing: with winget, or from Google's download.
-    4. Installs the agent to %LOCALAPPDATA%\PhoneBox\app. Settings in %APPDATA%\PhoneBox are kept.
-    5. Adds a Start Menu shortcut, optionally starts PhoneBox with Windows, puts the app on a phone connected over USB, starts the agent and opens its settings.
+    4. Installs the agent to %LOCALAPPDATA%\NikoDeck\app. Settings in %APPDATA%\NikoDeck are kept.
+    5. Adds a Start Menu shortcut, optionally starts NikoDeck with Windows, puts the app on a phone connected over USB, starts the agent and opens its settings.
 
-  Running it again updates PhoneBox or repairs the installation.
+  Running it again updates NikoDeck or repairs the installation.
 
-  PhoneBox's settings page and local API use port 8765 on this computer, or the port saved in its settings. When
+  NikoDeck's settings page and local API use port 8765 on this computer, or the port saved in its settings. When
   another program has that port, setup says which one and offers a free port.
 
 .PARAMETER Yes
@@ -30,7 +30,7 @@
 .PARAMETER Serial
   The phone to use when several are connected (see "adb devices").
 .PARAMETER NoAutostart
-  Do not start PhoneBox with Windows.
+  Do not start NikoDeck with Windows.
 .PARAMETER NoStart
   Install only; do not start the agent.
 .PARAMETER Version
@@ -58,8 +58,8 @@ param(
 # Checked here, not with [ValidateRange]: after "irm ... | iex" the parameter's default 0 fails the attribute before the script runs.
 if ($PSBoundParameters.ContainsKey('Port') -and ($Port -lt 1024 -or $Port -gt 65535)) { throw '-Port must be between 1024 and 65535.' }
 
-$Repo = 'ersinkoc/phonebox'
-$Package = 'net.oxog.phonebox.deskpanel'
+$Repo = 'LordSigfrid/NikoDeck'
+$Package = 'com.lordsigfrid.nikodeck'
 $DefaultPort = 8765
 # browsers open no page on these (the Fetch Standard's bad ports), so the settings page could not be reached there
 $BrowserBlockedPorts = @(1719, 1720, 1723, 2049, 3659, 4045, 4190, 5060, 5061, 6000, 6566, 6665, 6666, 6667, 6668, 6669, 6679, 6697, 10080)
@@ -186,8 +186,8 @@ function Install-Adb([string]$Temp) {
     Find-Adb
 }
 
-function Stop-PhoneBox {
-    $running = @(Get-Process PhoneBoxAgent, DeskAgent -ErrorAction SilentlyContinue)
+function Stop-NikoDeck {
+    $running = @(Get-Process NikoDeck, DeskAgent -ErrorAction SilentlyContinue)
     foreach ($process in $running) {
         try { $process.Kill(); [void]$process.WaitForExit(10000) } catch { }
     }
@@ -222,7 +222,7 @@ function Get-PortInfo([string]$Agent, [string]$OutputPath, [int]$Wanted) {
     try { $probe = Invoke-Native $Agent $arguments } catch { return "$($_.Exception.Message)" }
     # every agent that ran prints its install folder last
     $last = "$($probe.Output | Select-Object -Last 1)"
-    if ($probe.Code -ne 0 -or $last -notmatch '[\\/]PhoneBox[\\/]app$') {
+    if ($probe.Code -ne 0 -or $last -notmatch '[\\/]NikoDeck[\\/]app$') {
         if ($last) { return $last }
         return "exit code $($probe.Code)"
     }
@@ -266,7 +266,7 @@ function Select-Phone([string]$Adb, [string[]]$Ignored) {
     $wanted = $Serial
     while ($true) {
         if ($wanted -and $Ignored -ccontains $wanted) {
-            Write-Caution "$wanted is in PhoneBox's ignored USB device list. Skipping the phone app."
+            Write-Caution "$wanted is in NikoDeck's ignored USB device list. Skipping the phone app."
             return $null
         }
         $devices = @(Get-Devices $Adb)
@@ -313,7 +313,7 @@ function Get-UsbInstallPolicy([string]$Agent, [string]$OutputPath) {
             return [pscustomobject]@{ Ignored = @(Get-Content -LiteralPath $OutputPath -Encoding UTF8 -ErrorAction Stop) }
         }
         # Legacy agents cannot validate an existing configuration.
-        $config = Join-Path $env:APPDATA 'PhoneBox\config.json'
+        $config = Join-Path $env:APPDATA 'NikoDeck\config.json'
         if (Test-Path -LiteralPath $config -ErrorAction Stop) { return $null }
     } catch { return $null }
     [pscustomobject]@{ Ignored = @() }
@@ -323,19 +323,19 @@ function Install-PhoneApp([string]$Adb, [string]$Apk, [string]$Device) {
     $sdkLevel = 0
     [void][int]::TryParse(("$((Invoke-Native $Adb @('-s', $Device, 'shell', 'getprop', 'ro.build.version.sdk')).Output)").Trim(), [ref]$sdkLevel)
     if ($sdkLevel -gt 0 -and $sdkLevel -lt 21) {
-        Write-Caution "This phone runs Android API $sdkLevel; PhoneBox needs Android 5.0 (API 21) or later. The app was not installed."
+        Write-Caution "This phone runs Android API $sdkLevel; NikoDeck needs Android 5.0 (API 21) or later. The app was not installed."
         return $false
     }
     Write-Info "Installing $(Split-Path $Apk -Leaf) on $Device (the phone may ask you to confirm) ..."
     $result = Invoke-Native $Adb @('-s', $Device, 'install', '-r', $Apk)
     $text = $result.Output -join ' '
     if ($text -match 'INSTALL_FAILED_UPDATE_INCOMPATIBLE') {
-        Write-Caution 'The phone has a PhoneBox app signed with a different key (for example one you built yourself).'
-        Write-Caution 'It was left as it is, with its data. To switch to the release app, uninstall PhoneBox on the phone'
+        Write-Caution 'The phone has a NikoDeck app signed with a different key (for example one you built yourself).'
+        Write-Caution 'It was left as it is, with its data. To switch to the release app, uninstall NikoDeck on the phone'
         Write-Caution '(this deletes its settings) and run setup again.'
         return $false
     }
-    if ($text -match 'INSTALL_FAILED_VERSION_DOWNGRADE') { Write-Ok 'The phone already has a newer PhoneBox app; it was kept.'; return $true }
+    if ($text -match 'INSTALL_FAILED_VERSION_DOWNGRADE') { Write-Ok 'The phone already has a newer NikoDeck app; it was kept.'; return $true }
     if ($text -match 'INSTALL_FAILED_USER_RESTRICTED|INSTALL_FAILED_ABORTED') {
         Write-Caution 'The phone refused the installation. Confirm it on the phone; Xiaomi / Redmi / POCO phones also need'
         Write-Caution '"Install via USB" in Developer options. Then run setup again.'
@@ -345,18 +345,18 @@ function Install-PhoneApp([string]$Adb, [string]$Apk, [string]$Device) {
         Write-Caution "The app could not be installed: $text"
         return $false
     }
-    Write-Ok 'PhoneBox app installed on the phone'
-    [void](Invoke-Native $Adb @('-s', $Device, 'shell', 'am', 'start', '-n', "$Package/.MainActivity"))
+    Write-Ok 'NikoDeck app installed on the phone'
+    [void](Invoke-Native $Adb @('-s', $Device, 'shell', 'am', 'start', '-n', "$Package/net.oxog.phonebox.deskpanel.MainActivity"))
     $true
 }
 
-function Install-PhoneBox {
+function Install-NikoDeck {
     $ErrorActionPreference = 'Stop'
     $ProgressPreference = 'SilentlyContinue'   # the progress bar makes downloads in Windows PowerShell 5.1 many times slower
     [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 
     Write-Host ''
-    Write-Host 'PhoneBox setup' -ForegroundColor Cyan
+    Write-Host 'NikoDeck setup' -ForegroundColor Cyan
     if ($DryRun) { Write-Host 'Dry run: downloads and checks everything, changes nothing.' -ForegroundColor Yellow }
     if ($Port -in $BrowserBlockedPorts) { throw "-Port $Port is a port browsers refuse to open, so the settings page could not be reached there; choose another one." }
 
@@ -365,35 +365,35 @@ function Install-PhoneBox {
     $rid = switch ($architecture) {
         'AMD64' { 'win-x64' }
         'ARM64' { 'win-arm64' }
-        default { throw "PhoneBox needs 64-bit Windows (this PC reports $architecture)." }
+        default { throw "NikoDeck needs 64-bit Windows (this PC reports $architecture)." }
     }
     $build = [Environment]::OSVersion.Version.Build
-    if ($rid -eq 'win-arm64' -and $build -lt 22000) { throw 'PhoneBox needs Windows 11 on ARM.' }
-    if ($build -lt 19041) { Write-Caution "PhoneBox is built for Windows 10 version 2004 (build 19041) or later; this PC has build $build, so some parts may not work." }
+    if ($rid -eq 'win-arm64' -and $build -lt 22000) { throw 'NikoDeck needs Windows 11 on ARM.' }
+    if ($build -lt 19041) { Write-Caution "NikoDeck is built for Windows 10 version 2004 (build 19041) or later; this PC has build $build, so some parts may not work." }
     $identity = [Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()
     if ($identity.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator) -and -not $AllowAdministrator) {
-        throw 'Run setup from a normal PowerShell window, not "Run as administrator". PhoneBox runs as you and needs no administrator rights; as administrator it would start with full rights, or install for the administrator account instead of yours.'
+        throw 'Run setup from a normal PowerShell window, not "Run as administrator". NikoDeck runs as you and needs no administrator rights; as administrator it would start with full rights, or install for the administrator account instead of yours.'
     }
     $scoop = if ($env:SCOOP) { $env:SCOOP } else { Join-Path $HOME 'scoop' }
     if (Test-Path (Join-Path $scoop 'apps\phonebox')) {
-        throw 'PhoneBox is installed with Scoop. Update it with "scoop update phonebox". To switch to this setup instead, run "scoop uninstall phonebox" first (your settings stay) and then setup again; two copies would fight over the same port.'
+        throw 'NikoDeck is installed with Scoop. Update it with "scoop update phonebox". To switch to this setup instead, run "scoop uninstall phonebox" first (your settings stay) and then setup again; two copies would fight over the same port.'
     }
-    $app = Join-Path $env:LOCALAPPDATA 'PhoneBox\app'
-    $exe = Join-Path $app 'PhoneBoxAgent.exe'
+    $app = Join-Path $env:LOCALAPPDATA 'NikoDeck\app'
+    $exe = Join-Path $app 'NikoDeck.exe'
     $installed = $null
     if (Test-Path $exe) { $installed = ("$((Get-Item $exe).VersionInfo.ProductVersion)" -split '\+')[0] }
-    Write-Ok "Windows build $build, $rid$(if ($installed) { ", PhoneBox $installed installed" })"
+    Write-Ok "Windows build $build, $rid$(if ($installed) { ", NikoDeck $installed installed" })"
     # Smart App Control (Windows 11) blocks programs that are neither signed nor known to Microsoft: 1 on, 2 evaluation
     $smartAppControl = 0
     try { $smartAppControl = [int](Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\CI\Policy' -ErrorAction Stop).VerifiedAndReputablePolicyState } catch { }
     if ($smartAppControl -eq 1) {
         Write-Caution 'Smart App Control is on. It blocks programs that are neither signed nor known to Microsoft, and'
-        Write-Caution 'PhoneBoxAgent.exe is not code-signed yet (signing through SignPath Foundation is pending:'
+        Write-Caution 'NikoDeck.exe is not code-signed yet (signing through SignPath Foundation is pending:'
         Write-Caution "https://github.com/$Repo/issues/56), so Windows will probably refuse to start it. Setup still installs it."
         Write-Caution 'Please keep Smart App Control on: on older Windows builds it cannot be turned back on without resetting Windows.'
     } elseif ($smartAppControl -eq 2) {
         Write-Caution 'Smart App Control is in evaluation mode: it blocks nothing yet. If Windows turns it on later, it will block'
-        Write-Caution "PhoneBoxAgent.exe until the agent is code-signed (pending: https://github.com/$Repo/issues/56)."
+        Write-Caution "NikoDeck.exe until the agent is code-signed (pending: https://github.com/$Repo/issues/56)."
     }
 
     Write-Step 'Finding the release'
@@ -401,20 +401,20 @@ function Install-PhoneBox {
     $ver = $tag.Trim().TrimStart('v')
     if ($ver -notmatch '^\d+\.\d+\.\d+$') { throw "Unexpected version '$tag'." }
     $base = "https://github.com/$Repo/releases/download/v$ver"
-    if ($installed -eq $ver) { Write-Ok "PhoneBox $ver (already installed; it will be reinstalled, settings stay)" }
-    elseif ($installed) { Write-Ok "PhoneBox $ver (updating from $installed; settings stay)" }
-    else { Write-Ok "PhoneBox $ver" }
+    if ($installed -eq $ver) { Write-Ok "NikoDeck $ver (already installed; it will be reinstalled, settings stay)" }
+    elseif ($installed) { Write-Ok "NikoDeck $ver (updating from $installed; settings stay)" }
+    else { Write-Ok "NikoDeck $ver" }
 
     $temp = Join-Path ([IO.Path]::GetTempPath()) ('phonebox-setup-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
     New-Item -ItemType Directory -Force $temp | Out-Null
     try {
-        Write-Step "Downloading PhoneBox $ver"
-        $zipName = "PhoneBoxAgent-$ver-$rid.zip"
+        Write-Step "Downloading NikoDeck $ver"
+        $zipName = "NikoDeckAgent-$ver-$rid.zip"
         $sums = Join-Path $temp "SHA256SUMS-$ver.txt"
         $zip = Join-Path $temp $zipName
         try { Get-Download "$base/SHA256SUMS-$ver.txt" $sums } catch { throw "Release $ver was not found ($base). $($_.Exception.Message)" }
         if ($rid -eq 'win-arm64' -and -not (Select-String -LiteralPath $sums -SimpleMatch $zipName -Quiet)) {
-            throw "PhoneBox $ver has no native Windows ARM64 package. See https://github.com/$Repo/blob/main/docs/SETUP.md#windows-on-arm for available options."
+            throw "NikoDeck $ver has no native Windows ARM64 package. See https://github.com/$Repo/blob/main/docs/SETUP.md#windows-on-arm for available options."
         }
         Write-Info "$zipName (about 65 MB) ..."
         Get-Download "$base/$zipName" $zip
@@ -427,12 +427,12 @@ function Install-PhoneBox {
         $extract = Join-Path $temp 'agent'
         Expand-Archive -LiteralPath $zip -DestinationPath $extract -Force
         Get-ChildItem $extract -Recurse -File | Unblock-File
-        if (-not (Test-Path (Join-Path $extract 'PhoneBoxAgent.exe'))) {
-            throw "PhoneBoxAgent.exe is missing from the download: an antivirus probably removed it. See https://github.com/$Repo/issues/69 and restore it from quarantine, or add an exclusion, then run setup again."
+        if (-not (Test-Path (Join-Path $extract 'NikoDeck.exe'))) {
+            throw "NikoDeck.exe is missing from the download: an antivirus probably removed it. See https://github.com/$Repo/issues/69 and restore it from quarantine, or add an exclusion, then run setup again."
         }
 
         # The local port (#682): the saved one, or -Port. The running agent, stopped below for the update, does not count.
-        $portInfo = Get-PortInfo (Join-Path $extract 'PhoneBoxAgent.exe') (Join-Path $temp 'port') $Port
+        $portInfo = Get-PortInfo (Join-Path $extract 'NikoDeck.exe') (Join-Path $temp 'port') $Port
         $newPort = $null   # to save once the new agent is installed
         if ($portInfo -is [string]) {
             # the start below explains a policy that blocks the agent; setup goes on as it did before the port setting
@@ -441,19 +441,19 @@ function Install-PhoneBox {
             $portInfo = $null
         } elseif (-not $portInfo -and $Port -and $Port -ne $DefaultPort) {
             # a release from before the port setting starts on 8765, whatever it is told
-            throw "PhoneBox $ver always uses port $DefaultPort; -Port needs a newer release."
+            throw "NikoDeck $ver always uses port $DefaultPort; -Port needs a newer release."
         }
         if (-not $portInfo) {
             $localPort = $DefaultPort
             $owner = Get-PortOwner $DefaultPort
-            if ($owner -and $owner -ne 'PhoneBoxAgent' -and $owner -ne 'DeskAgent') {
-                Write-Caution "Port $DefaultPort is used by $owner. PhoneBox needs this port; close $owner or PhoneBox will not start."
+            if ($owner -and $owner -ne 'NikoDeck' -and $owner -ne 'DeskAgent') {
+                Write-Caution "Port $DefaultPort is used by $owner. NikoDeck needs this port; close $owner or NikoDeck will not start."
             }
         } else {
             $localPort = [int]$portInfo['port']
             if ($localPort -ne [int]$portInfo['saved']) { $newPort = $localPort }
             $problem = $portInfo['problem']
-            if (($problem -in 'in-use', 'reserved') -and $portInfo['program'] -match '^(PhoneBoxAgent|DeskAgent) \(') { $problem = $null }
+            if (($problem -in 'in-use', 'reserved') -and $portInfo['program'] -match '^(NikoDeck|DeskAgent) \(') { $problem = $null }
             if ($problem) {
                 Write-Step 'Local port'
                 $why = switch ($problem) {
@@ -466,18 +466,18 @@ function Install-PhoneBox {
                 Write-Caution "Port $localPort $why."
                 $free = $portInfo['free']
                 if ($Port) {
-                    Write-Caution "PhoneBox will not start until it is free (-Port $Port)."
+                    Write-Caution "NikoDeck will not start until it is free (-Port $Port)."
                 } elseif (-not $free) {
                     Write-Caution 'No free port was found near 8765: free this one, or run setup again with -Port <port>.'
                 } elseif ($DryRun) {
                     Write-Info "Would offer port $free instead."
-                } elseif (Read-YesNo "Use port $free for PhoneBox instead?") {
+                } elseif (Read-YesNo "Use port $free for NikoDeck instead?") {
                     $localPort = [int]$free
                     $newPort = $localPort
                 } elseif ($problem -eq 'wifi') {
-                    Write-Caution 'PhoneBox starts, but Wi-Fi stays off until one of the two ports changes.'
+                    Write-Caution 'NikoDeck starts, but Wi-Fi stays off until one of the two ports changes.'
                 } else {
-                    Write-Caution 'PhoneBox will not start until it is free. Run setup again to choose another port.'
+                    Write-Caution 'NikoDeck will not start until it is free. Run setup again to choose another port.'
                 }
             }
         }
@@ -487,28 +487,28 @@ function Install-PhoneBox {
         $adb = Find-Adb
         if ($adb) { Write-Ok $adb }
         else {
-            Write-Caution 'adb is not installed. Without it PhoneBox still works over Wi-Fi, but cannot reach the phone over USB'
+            Write-Caution 'adb is not installed. Without it NikoDeck still works over Wi-Fi, but cannot reach the phone over USB'
             Write-Caution '(wake it on plug-in, install and update the phone app, fall back to USB when Wi-Fi drops).'
             if ($DryRun) { Write-Info 'Would offer to install it.' }
             elseif (Read-YesNo 'Install adb now?') {
                 $adb = Install-Adb $temp
-                if ($adb) { Write-Ok "adb installed: $adb" } else { Write-Caution 'adb could not be installed; PhoneBox will work over Wi-Fi only until it is.' }
+                if ($adb) { Write-Ok "adb installed: $adb" } else { Write-Caution 'adb could not be installed; NikoDeck will work over Wi-Fi only until it is.' }
             }
         }
 
         if ($DryRun) {
             Write-Step 'Dry run finished'
             if ($newPort) { Write-Info "Would save port $newPort for the settings page and the local API." }
-            Write-Info "Would stop the running agent and install PhoneBox $ver to $app (settings in $env:APPDATA\PhoneBox stay)."
-            Write-Info 'Would add a PhoneBox shortcut to the Start Menu.'
-            if (-not $NoAutostart) { Write-Info 'Would ask to start PhoneBox with Windows.' }
+            Write-Info "Would stop the running agent and install NikoDeck $ver to $app (settings in $env:APPDATA\NikoDeck stay)."
+            Write-Info 'Would add a NikoDeck shortcut to the Start Menu.'
+            if (-not $NoAutostart) { Write-Info 'Would ask to start NikoDeck with Windows.' }
             if (-not $NoPhone) { Write-Info 'Would offer to install the app on a phone connected over USB.' }
             Write-Info 'Nothing was changed.'
             return
         }
 
         Write-Step "Installing to $app"
-        Stop-PhoneBox
+        Stop-NikoDeck
         # The files are replaced in place: the folder itself cannot be renamed while another program has it as its
         # working directory, such as the adb server the agent started.
         $old = "$app.old"
@@ -524,22 +524,22 @@ function Install-PhoneBox {
                 Remove-Item -Force -ErrorAction SilentlyContinue
         } catch {
             if (Test-Path $old) { try { Copy-Item (Join-Path $old '*') $app -Recurse -Force } catch { } }
-            throw "Installing failed and the previous version was put back: $($_.Exception.Message). Close PhoneBox (tray icon > Exit) and run setup again."
+            throw "Installing failed and the previous version was put back: $($_.Exception.Message). Close NikoDeck (tray icon > Exit) and run setup again."
         }
         Remove-Item $old -Recurse -Force -ErrorAction SilentlyContinue
-        Write-Ok "PhoneBox $ver installed; settings are in $env:APPDATA\PhoneBox"
+        Write-Ok "NikoDeck $ver installed; settings are in $env:APPDATA\NikoDeck"
         if ($newPort) {
             # saved by the new agent, now that the old one is stopped and cannot write its settings over it
             $saveError = Save-Port $exe $newPort
             if ($saveError) {
                 $localPort = [int]$portInfo['saved']
                 $SettingsUrl = "http://127.0.0.1:$localPort"
-                Write-Caution "Port $newPort was not saved: $saveError. PhoneBox stays on port $localPort."
+                Write-Caution "Port $newPort was not saved: $saveError. NikoDeck stays on port $localPort."
             } else {
                 Write-Ok "Port $newPort saved for the settings page and the local API (Settings > System > Local port)"
                 Write-Info 'Phones are not affected.'
                 if ($installed) {
-                    Write-Info 'Installed AI agent hooks follow the port when PhoneBox starts. Spotify''s redirect address contains'
+                    Write-Info 'Installed AI agent hooks follow the port when NikoDeck starts. Spotify''s redirect address contains'
                     Write-Info 'the port: if you use Spotify, change it in your Spotify app too.'
                     Write-Info 'The GitHub Copilot CLI bridge does not follow: set its PHONEBOX_URL yourself (docs/COPILOT-CLI.md).'
                 }
@@ -550,20 +550,20 @@ function Install-PhoneBox {
         if ($programs -and (Test-Path $programs)) {
             try {
                 $shell = New-Object -ComObject WScript.Shell
-                $startLink = $shell.CreateShortcut((Join-Path $programs 'PhoneBox.lnk'))
+                $startLink = $shell.CreateShortcut((Join-Path $programs 'NikoDeck.lnk'))
                 $startLink.TargetPath = $exe
                 $startLink.WorkingDirectory = $app
-                $startLink.Description = 'PhoneBox agent'
+                $startLink.Description = 'NikoDeck agent'
                 $startLink.Save()
-                Write-Ok 'Added to the Start Menu (search "PhoneBox" to start it anytime)'
+                Write-Ok 'Added to the Start Menu (search "NikoDeck" to start it anytime)'
             } catch {
                 Write-Caution "Could not create Start Menu shortcut: $($_.Exception.Message)"
             }
         }
 
         $startup = [Environment]::GetFolderPath('Startup')
-        Remove-Item (Join-Path $startup 'DeskAgent.lnk') -ErrorAction SilentlyContinue   # the pre-PhoneBox prototype
-        $shortcut = Join-Path $startup 'PhoneBox.lnk'
+        Remove-Item (Join-Path $startup 'DeskAgent.lnk') -ErrorAction SilentlyContinue   # the pre-NikoDeck prototype
+        $shortcut = Join-Path $startup 'NikoDeck.lnk'
         if ($NoAutostart) {
             if (Test-Path $shortcut) {
                 Remove-Item $shortcut -Force
@@ -571,12 +571,12 @@ function Install-PhoneBox {
             }
         } else {
             Write-Step 'Start with Windows'
-            if (Read-YesNo 'Start PhoneBox when you sign in to Windows?') {
+            if (Read-YesNo 'Start NikoDeck when you sign in to Windows?') {
                 $shell = New-Object -ComObject WScript.Shell
                 $link = $shell.CreateShortcut($shortcut)
                 $link.TargetPath = $exe
                 $link.WorkingDirectory = $app
-                $link.Description = 'PhoneBox agent'
+                $link.Description = 'NikoDeck agent'
                 $link.Save()
                 Write-Ok 'Added to the Startup folder (turn it off in Task Manager > Startup apps)'
             } elseif (Test-Path $shortcut) {
@@ -590,7 +590,7 @@ function Install-PhoneBox {
             Write-Step 'Phone app'
             if (-not $adb) {
                 Write-Caution 'Skipped: adb is not installed.'
-            } elseif (Read-YesNo 'Install the PhoneBox app on a phone connected over USB now?') {
+            } elseif (Read-YesNo 'Install the NikoDeck app on a phone connected over USB now?') {
                 Write-Info 'USB debugging lets an allowed computer control the phone. Allow only your own computers; you can'
                 Write-Info 'revoke them under Developer options > "Revoke USB debugging authorisations".'
                 $policy = Get-UsbInstallPolicy $exe (Join-Path $temp 'ignored-usb-devices')
@@ -600,8 +600,8 @@ function Install-PhoneBox {
                     # The phone app is optional: a failed download or checksum skips it, and the agent (already
                     # installed and stopped for the update) still starts below.
                     try {
-                        $apk = Join-Path $temp "PhoneBox-$ver.apk"
-                        Get-Download "$base/PhoneBox-$ver.apk" $apk
+                        $apk = Join-Path $temp "NikoDeck-$ver.apk"
+                        Get-Download "$base/NikoDeck-$ver.apk" $apk
                         Assert-Checksum $apk $sums
                         $phoneDone = Install-PhoneApp $adb $apk $device
                     } catch {
@@ -615,7 +615,7 @@ function Install-PhoneBox {
             Write-Step 'Done (not started)'
             Write-Info "Start it with $exe"
         } else {
-            Write-Step 'Starting PhoneBox'
+            Write-Step 'Starting NikoDeck'
             $blocked = $false
             try {
                 Start-Process -FilePath $exe -WorkingDirectory $app -ErrorAction Stop
@@ -628,13 +628,13 @@ function Install-PhoneBox {
                 $groupPolicy = & $says 1260  # AppLocker or a software restriction policy
                 if (-not ($appControl -or $groupPolicy)) { throw }
                 $blocked = $true
-                Write-Caution "Windows did not let PhoneBoxAgent.exe start: $why"
+                Write-Caution "Windows did not let NikoDeck.exe start: $why"
                 if ($appControl -and $smartAppControl -eq 1) {
-                    Write-Caution 'PhoneBox is installed, but Smart App Control will not run it until the agent is code-signed.'
+                    Write-Caution 'NikoDeck is installed, but Smart App Control will not run it until the agent is code-signed.'
                     Write-Caution "Signing is pending: https://github.com/$Repo/issues/56. Please keep Smart App Control on."
                 } else {
-                    Write-Caution 'PhoneBox is installed, but a policy on this computer does not allow it to run. On a work or school'
-                    Write-Caution 'computer, ask its administrator to allow PhoneBoxAgent.exe.'
+                    Write-Caution 'NikoDeck is installed, but a policy on this computer does not allow it to run. On a work or school'
+                    Write-Caution 'computer, ask its administrator to allow NikoDeck.exe.'
                 }
             }
             $up = $false
@@ -643,14 +643,14 @@ function Install-PhoneBox {
                 try { Invoke-RestMethod -UseBasicParsing "$SettingsUrl/api/info" -TimeoutSec 2 | Out-Null; $up = $true } catch { }
             }
             if ($up) {
-                Write-Ok "PhoneBox is running: settings at $SettingsUrl (also from the tray icon)"
+                Write-Ok "NikoDeck is running: settings at $SettingsUrl (also from the tray icon)"
                 try { Start-Process $SettingsUrl } catch { }
             } elseif ($blocked) {
                 # explained above
             } elseif (-not (Test-Path $exe)) {
-                Write-Caution "PhoneBoxAgent.exe was removed, probably by an antivirus. See https://github.com/$Repo/issues/69."
+                Write-Caution "NikoDeck.exe was removed, probably by an antivirus. See https://github.com/$Repo/issues/69."
             } else {
-                Write-Caution "The agent did not answer. Its log: $env:LOCALAPPDATA\PhoneBox\agent.log"
+                Write-Caution "The agent did not answer. Its log: $env:LOCALAPPDATA\NikoDeck\agent.log"
                 if ($smartAppControl -eq 1) {
                     Write-Caution 'Smart App Control may have blocked it: see Windows Security > App & browser control, and the warning above.'
                 }
@@ -660,17 +660,17 @@ function Install-PhoneBox {
         Write-Step 'Good to know'
         if ($phoneDone) {
             # the agent asks on this computer before it uses a phone on the cable (Settings > Phone connection > Trust)
-            Write-Info 'In the settings page that opens, click Trust for your phone. PhoneBox uses a USB phone only after that.'
-            Write-Info 'Then keep the phone plugged in: PhoneBox wakes it and opens the panel.'
+            Write-Info 'In the settings page that opens, click Trust for your phone. NikoDeck uses a USB phone only after that.'
+            Write-Info 'Then keep the phone plugged in: NikoDeck wakes it and opens the panel.'
         }
         elseif (-not $NoPhone) {
             Write-Info "Phone app later: plug the phone in and use Settings > General > Install the phone app, or run setup again."
         }
         Write-Info 'Wi-Fi only: install the app from the release page on the phone, then on the computer open'
         Write-Info 'Settings > General > Wi-Fi & Tailscale > Pair a phone over Wi-Fi and scan the QR code.'
-        Write-Info 'When you turn Wi-Fi on, Windows asks to let PhoneBox through the firewall: allow Private networks only.'
-        Write-Info "Until then PhoneBox only listens on this computer. Every connection it makes: https://github.com/$Repo/blob/main/PRIVACY.md"
-        Write-Info 'Updates: PhoneBox updates itself from Settings. Run setup again any time to repair it.'
+        Write-Info 'When you turn Wi-Fi on, Windows asks to let NikoDeck through the firewall: allow Private networks only.'
+        Write-Info "Until then NikoDeck only listens on this computer. Every connection it makes: https://github.com/$Repo/blob/main/PRIVACY.md"
+        Write-Info 'Updates: NikoDeck updates itself from Settings. Run setup again any time to repair it.'
         Write-Info "Uninstall: & ([scriptblock]::Create((irm https://raw.githubusercontent.com/$Repo/main/scripts/uninstall.ps1))) [-Purge] [-Apk]"
     } finally {
         Remove-Item $temp -Recurse -Force -ErrorAction SilentlyContinue
@@ -679,7 +679,7 @@ function Install-PhoneBox {
 
 # Everything runs from here, so a download cut off half way cannot run half a script.
 try {
-    Install-PhoneBox
+    Install-NikoDeck
     $global:LASTEXITCODE = 0   # optional native checks (gh, winget) may have left a non-zero code; setup succeeded
 } catch {
     Write-Host ''

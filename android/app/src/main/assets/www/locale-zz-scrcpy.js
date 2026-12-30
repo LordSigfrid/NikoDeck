@@ -1,4 +1,4 @@
-// PhoneBox interface translations for Settings › Phone connection: Mirror with scrcpy (#2679).
+// NikoDeck interface translations for Settings › Phone connection: Mirror with scrcpy (#2679).
 // Loads after locale-zz-night.js and uses its deep merge (check-release.py parses the literal below).
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
   "en": {

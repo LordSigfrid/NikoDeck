@@ -1,5 +1,5 @@
 'use strict';
-// PhoneBox interface translations for the settings page's card about config.json: values of the wrong type the agent left
+// NikoDeck interface translations for the settings page's card about config.json: values of the wrong type the agent left
 // out, and an earlier file kept as config.json.unreadable (ConfigLoad, ConfigStore). See docs/DEVELOPMENT.md for the locale checks.
 // Loads after locale-zz-night.js and uses its deep merge (check-release.py parses the literal below).
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {

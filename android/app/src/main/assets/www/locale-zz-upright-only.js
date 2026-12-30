@@ -1,5 +1,5 @@
 'use strict';
-// PhoneBox interface translations for adding a widget to the upright layout only when landscape has no room (#1939).
+// NikoDeck interface translations for adding a widget to the upright layout only when landscape has no room (#1939).
 // Loads after locale-zz-night.js and uses its deep merge.
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
   "en": { "strings": { "s.js.addedUprightOnly": "Added to upright only: there is no room for it in landscape" } },

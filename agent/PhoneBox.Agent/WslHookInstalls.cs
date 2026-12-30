@@ -68,7 +68,7 @@ internal static class WslHookInstalls
                 var e = inDistro(path, Path.GetDirectoryName(Path.GetDirectoryName(path)), written.Add);
                 var retry = !install && remembered.Contains(path, PathComparer);
                 var bak = path + ".phonebox.bak";
-                // never a link: chmod would change the file it points to (a dotfiles copy), which PhoneBox did not write
+                // never a link: chmod would change the file it points to (a dotfiles copy), which NikoDeck did not write
                 var toRestrict = new[] { path, bak }
                     .Where(f => (retry || written.Contains(f, PathComparer)) && File.Exists(f) && !IsLink(f)).ToList();
                 var re = toRestrict.Count > 0 ? restrict(toRestrict) : null;
@@ -77,7 +77,7 @@ internal static class WslHookInstalls
                 // a file still to be made owner-only stays recorded, so the next Remove tries again
                 if (e is null && re is null) done.Add(path);
                 // a new entry that is a link was refused before anything was written (a stow or home-manager setup): it
-                // holds no hook of PhoneBox's, so it leaves the record again; kept, it would count as installed for good
+                // holds no hook of NikoDeck's, so it leaves the record again; kept, it would count as installed for good
                 else if (install && e is not null && written.Count == 0 && !remembered.Contains(path, PathComparer) && IsLink(path))
                     links.Add(path);
             }
@@ -257,7 +257,7 @@ internal static class WslHookInstalls
         }
         catch (JsonException ex)
         {
-            return $"{installsPath}: not a list of the WSL files PhoneBox installed its hook to ({ex.Message}); fix or delete it";
+            return $"{installsPath}: not a list of the WSL files NikoDeck installed its hook to ({ex.Message}); fix or delete it";
         }
     }
 }

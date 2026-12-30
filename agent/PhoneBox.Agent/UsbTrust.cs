@@ -7,7 +7,7 @@ namespace PhoneBox.Agent;
 /// <summary>
 /// Which phones on the USB cable the agent sets up. adb lists every Android device plugged in with USB debugging allowed,
 /// and the prompt that allows it is on that phone, not on this computer: anyone who can reach the computer's USB port for
-/// a moment could plug in a phone of their own with the PhoneBox app and be handed the panel, the Wi-Fi pairing data and
+/// a moment could plug in a phone of their own with the NikoDeck app and be handed the panel, the Wi-Fi pairing data and
 /// all. So a USB serial is used only when the user trusted it here (Settings › Phone connection › Trust), or when "Phone
 /// to use" names it. Any other one waits as pending: its key is not read, no reverse rule is set, nothing is written to
 /// it; the settings page shows it with Trust and Ignore, and the tray says so once.

@@ -1,4 +1,4 @@
-// PhoneBox interface translations for the Bambu Lab printer widget and its settings (docs/BAMBU.md). See
+// NikoDeck interface translations for the Bambu Lab printer widget and its settings (docs/BAMBU.md). See
 // docs/DEVELOPMENT.md for the locale checks. Merged deeply into the other packs like locale-zz-night.js: a plain top-level
 // assign would replace whole language entries (check-release.py parses the literal below).
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {

@@ -55,7 +55,7 @@ public sealed class ClineQuotaTests : IDisposable
     public void TheCliCanWriteItsTokenWhileTheFileIsRead()
     {
         WriteSignIn();
-        // the file is the CLI's own, and it writes the token while PhoneBox reads it: our handle must not block that
+        // the file is the CLI's own, and it writes the token while NikoDeck reads it: our handle must not block that
         // (the CLI writes it the way Node does, with the file shared)
         using var reader = ClineQuota.OpenSettings(SettingsPath);
         using var writer = new FileStream(SettingsPath, FileMode.Open, FileAccess.Write, FileShare.ReadWrite | FileShare.Delete);

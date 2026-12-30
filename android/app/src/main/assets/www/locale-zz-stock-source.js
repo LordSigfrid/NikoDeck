@@ -1,4 +1,4 @@
-// PhoneBox interface translations for the stocks Quote source setting (Settings › General › Stocks).
+// NikoDeck interface translations for the stocks Quote source setting (Settings › General › Stocks).
 // Merged deeply into the other packs; loads after locale-existing.js.
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
   "en": {

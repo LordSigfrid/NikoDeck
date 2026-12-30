@@ -6,7 +6,7 @@ import java.io.File
  * #1035: some phones stop an app that holds more than about 5000 open file descriptors, and one panel reached that
  * after hours with its computer off. The code paths that reach the agent all close what they open, so the leak may sit
  * below the app (the network stack, WebView, graphics). This counts the process's own descriptors by kind so that
- * `adb logcat -s PhoneBox` can show which kind grows: kinds and counts only, never a path (a file path can name the
+ * `adb logcat -s NikoDeck` can show which kind grows: kinds and counts only, never a path (a file path can name the
  * user's data).
  */
 object FdCensus {

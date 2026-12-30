@@ -190,7 +190,7 @@ public sealed class CopilotApprovals(ConfigStore cfg, ApprovalStore approvals, S
     /// <summary>
     /// Whether a request without "complete" may have lost something on its way: the bridge up to 0.13.2 cut every text at 3000
     /// characters with "…" behind it, and long lists and objects without a word. Its copy in the user's hooks folder is not
-    /// updated with PhoneBox, so such a request is left to Copilot CLI: a cut text, and any tool whose arguments are not known.
+    /// updated with NikoDeck, so such a request is left to Copilot CLI: a cut text, and any tool whose arguments are not known.
     /// </summary>
     internal static bool CutByOldBridge(string tool, JsonObject args) =>
         tool.ToLowerInvariant() is not ("bash" or "powershell" or "edit" or "create" or "view") || CutByOldBridge(args);

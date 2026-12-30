@@ -1,5 +1,5 @@
 'use strict';
-// PhoneBox interface translations for choosing which OBS mixer sources to show (#2685).
+// NikoDeck interface translations for choosing which OBS mixer sources to show (#2685).
 // Loads after locale-zz-night.js and uses its deep merge (check-release.py parses the literal below).
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
   "tr": {"catalog":{"Sources to show (one name per line; empty = all)":"Gösterilecek kaynaklar (her satıra bir ad; boş = tümü)"},"panel":{"None of the chosen OBS inputs are available":"Seçilen OBS girişlerinin hiçbiri yok"}},

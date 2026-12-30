@@ -1,4 +1,4 @@
-// PhoneBox interface translations for battery care without a switch, and for Android's own charge limit (the settings menu and the battery card). See docs/DEVELOPMENT.md for the locale checks.
+// NikoDeck interface translations for battery care without a switch, and for Android's own charge limit (the settings menu and the battery card). See docs/DEVELOPMENT.md for the locale checks.
 // Loads after locale-zz-night.js and uses its deep merge, like the other late packs (check-release.py parses the literal below).
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
   "en": {

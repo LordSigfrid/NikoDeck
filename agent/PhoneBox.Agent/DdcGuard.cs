@@ -134,7 +134,7 @@ internal sealed class DdcGuard
             if (crashed.Count == 0) return !File.Exists(_off);
 
             var started = crashed.Min(c => c.Started);
-            var text = $"DDC/CI was turned off: the computer restarted during a DDC/CI call (monitor brightness or screen power) that started at {started:u}.{Environment.NewLine}Delete this file and restart PhoneBox to use DDC/CI again.{Environment.NewLine}";
+            var text = $"DDC/CI was turned off: the computer restarted during a DDC/CI call (monitor brightness or screen power) that started at {started:u}.{Environment.NewLine}Delete this file and restart NikoDeck to use DDC/CI again.{Environment.NewLine}";
             // the off file must be on the disk before the evidence goes, or a power cut in between would allow DDC/CI again
             if (!Write(_off, text))
             {

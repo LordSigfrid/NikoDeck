@@ -51,7 +51,7 @@ object PhoneMediaModel {
      * The index of the session to show, or -1. When [pinnedPkg] is set (the user chose a player), only that player's
      * session is considered so playback never jumps automatically to another app when the chosen player pauses or ends.
      * Otherwise Android lists sessions with the most recently active first: the first playing one wins, else the first
-     * paused one with a title. PhoneBox's own session and sessions without a title are never shown.
+     * paused one with a title. NikoDeck's own session and sessions without a title are never shown.
      */
     fun pick(own: String, sessions: List<SessionFacts>, pinnedPkg: String = ""): Int {
         if (pinnedPkg.isNotEmpty()) {
@@ -148,7 +148,7 @@ object PhoneMediaModel {
         mode == "on_playing" && hasSession && !isPendingPlayback(playbackState) && !alreadySent
 
     /**
-     * Decides when an automatic return to the PhoneBox panel should trigger after launching a player:
+     * Decides when an automatic return to the NikoDeck panel should trigger after launching a player:
      * - "on_playing": fallback launch after tapping play; returns as soon as the player enters PLAYING.
      * - "on_new_track": launched by tapping album art to pick a playlist; returns once a different track starts PLAYING.
      */

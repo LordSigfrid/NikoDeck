@@ -7,17 +7,17 @@ using System.Text.Json.Serialization;
 namespace PhoneBox.Agent;
 
 /// <summary>
-/// Reads the calendars of this Mac through "PhoneBox Calendar.app", a small program the agent builds with Apple's Swift compiler the
+/// Reads the calendars of this Mac through "NikoDeck Calendar.app", a small program the agent builds with Apple's Swift compiler the
 /// first time a calendar of this Mac is wanted (Xcode or the command line tools), as it builds the notifier. It reads the events
 /// of the calendars the person picked with EventKit, so calendars that cannot be published as an iCalendar address (a company's
 /// Exchange calendar, say) reach the Agenda widget and the calendar rules too. Nothing is downloaded, and the calendars are only read.
-/// macOS asks the person once whether PhoneBox may read them; elsewhere there is nothing to read.
+/// macOS asks the person once whether NikoDeck may read them; elsewhere there is nothing to read.
 /// </summary>
 public sealed class MacCalendars : IMacCalendars
 {
-    public const string AppName = "PhoneBox Calendar.app";
+    public const string AppName = "NikoDeck Calendar.app";
     public const string ExeName = "PhoneBoxCalendar";
-    public const string BundleId = "net.oxog.phonebox.calendar";
+    public const string BundleId = "com.lordsigfrid.nikodeck.calendar";
     public const string Allowed = MacCalendarSource.Allowed, NotAllowed = MacCalendarSource.NotAllowed,
         Undecided = MacCalendarSource.Undecided, Unavailable = MacCalendarSource.Unavailable;
 
@@ -55,16 +55,16 @@ public sealed class MacCalendars : IMacCalendars
         <plist version="1.0"><dict>
         <key>CFBundleExecutable</key><string>{ExeName}</string>
         <key>CFBundleIdentifier</key><string>{BundleId}</string>
-        <key>CFBundleName</key><string>PhoneBox</string>
-        <key>CFBundleDisplayName</key><string>PhoneBox</string>
-        <key>CFBundleIconFile</key><string>PhoneBox</string>
+        <key>CFBundleName</key><string>NikoDeck</string>
+        <key>CFBundleDisplayName</key><string>NikoDeck</string>
+        <key>CFBundleIconFile</key><string>NikoDeck</string>
         <key>CFBundlePackageType</key><string>APPL</string>
         <key>CFBundleVersion</key><string>{version}</string>
         <key>CFBundleShortVersionString</key><string>1.0</string>
         <key>LSUIElement</key><true/>
         <key>LSMinimumSystemVersion</key><string>11.0</string>
-        <key>NSCalendarsUsageDescription</key><string>PhoneBox shows your upcoming events on your phone's Agenda widget and uses them in your rules. It only reads the calendars you pick.</string>
-        <key>NSCalendarsFullAccessUsageDescription</key><string>PhoneBox shows your upcoming events on your phone's Agenda widget and uses them in your rules. It only reads the calendars you pick.</string>
+        <key>NSCalendarsUsageDescription</key><string>NikoDeck shows your upcoming events on your phone's Agenda widget and uses them in your rules. It only reads the calendars you pick.</string>
+        <key>NSCalendarsFullAccessUsageDescription</key><string>NikoDeck shows your upcoming events on your phone's Agenda widget and uses them in your rules. It only reads the calendars you pick.</string>
         </dict></plist>
         """;
 
@@ -114,9 +114,9 @@ public sealed class MacCalendars : IMacCalendars
 
     internal static string WhyOf(int exit) => exit switch
     {
-        3 => "PhoneBox may not read the calendars: allow it in System Settings › Privacy & Security › Calendars",
-        5 => "macOS has not been told yet whether PhoneBox may read the calendars: add a calendar of this Mac in Settings to be asked",
-        _ => "the PhoneBox calendar reader did not answer",
+        3 => "NikoDeck may not read the calendars: allow it in System Settings › Privacy & Security › Calendars",
+        5 => "macOS has not been told yet whether NikoDeck may read the calendars: add a calendar of this Mac in Settings to be asked",
+        _ => "the NikoDeck calendar reader did not answer",
     };
 
     /// <summary>Builds the program when it is missing or old; null when it is ready, otherwise why it is not.</summary>

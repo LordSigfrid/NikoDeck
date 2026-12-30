@@ -1,5 +1,5 @@
 'use strict';
-// PhoneBox interface translations for the Jellyfin widget and its settings (docs/JELLYFIN.md). See docs/DEVELOPMENT.md for
+// NikoDeck interface translations for the Jellyfin widget and its settings (docs/JELLYFIN.md). See docs/DEVELOPMENT.md for
 // the locale checks.
 // Loads after locale-zz-night.js and uses its deep merge (check-release.py parses the literal below).
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {

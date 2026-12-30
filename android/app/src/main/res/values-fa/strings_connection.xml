@@ -11,8 +11,8 @@
     <string name="conn_invalid">ذخیره نشد: از نشانی‌های IP یا نام میزبان استفاده کنید.</string>
     <string name="conn_searching">در حال جستجوی رایانه در این Wi-Fi…</string>
     <string name="conn_found">رایانه در ⁨%1$s⁩ یافت شد</string>
-    <string name="conn_not_found">رایانه در این Wi-Fi یافت نشد. آیا PhoneBox روی آن در حال اجراست و Wi-Fi در تنظیماتش روشن است؟</string>
-    <string name="conn_not_paired">این گوشی هنوز با هیچ رایانه‌ای جفت نشده است. یک بار آن را با کابل وصل کنید یا کد QR جفت‌سازی را اسکن کنید (تنظیمات PhoneBox › Wi-Fi و Tailscale).</string>
+    <string name="conn_not_found">رایانه در این Wi-Fi یافت نشد. آیا NikoDeck روی آن در حال اجراست و Wi-Fi در تنظیماتش روشن است؟</string>
+    <string name="conn_not_paired">این گوشی هنوز با هیچ رایانه‌ای جفت نشده است. یک بار آن را با کابل وصل کنید یا کد QR جفت‌سازی را اسکن کنید (تنظیمات NikoDeck › Wi-Fi و Tailscale).</string>
     <string name="conn_auto">جستجوی خودکار هنگامی که رایانه پاسخ نمی‌دهد</string>
     <string name="conn_auto_hint">همه نشانی‌های این Wi-Fi را می‌آزماید (فقط گواهی رایانه بررسی می‌شود؛ توکنی ارسال نمی‌شود)، که شبکه‌های اداری یا آموزشی ممکن است آن را اسکن شبکه تلقی کنند. فقط تا زمانی که پنل روی صفحه است: حداکثر هر ۴۵ ثانیه و پس از نبود پاسخ تا ۱۰ دقیقه فاصله می‌گیرد.</string>
 </resources>

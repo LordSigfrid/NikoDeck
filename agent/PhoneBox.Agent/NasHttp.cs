@@ -31,7 +31,7 @@ internal sealed class NasHttp(TrueNasServer s, Func<string, CancellationToken, T
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(ct);
         deadline.CancelAfter(_deadline);
         req.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-        req.Headers.UserAgent.ParseAdd("PhoneBox/" + AppPaths.Version);
+        req.Headers.UserAgent.ParseAdd("NikoDeck/" + AppPaths.Version);
         HttpResponseMessage res;
         try { res = await _http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, deadline.Token); }
         catch (Exception e) when (!ct.IsCancellationRequested) { throw Failure(e, deadline); }

@@ -670,7 +670,8 @@ public sealed class PingConfig
 
 public sealed class NightConfig
 {
-    public bool Enabled { get; set; } = true;
+    // off by default: NikoDeck keeps the phone's panel lit; the night screen is opt-in from the settings page
+    public bool Enabled { get; set; }
     public string Start { get; set; } = "00:30";
     public string End { get; set; } = "07:30";
     public double Brightness { get; set; } = 0.02;
@@ -983,12 +984,12 @@ public sealed class DisplayConfig
 
     /// <summary>Over USB, turn off Android's screen saver (it starts on the dock / charger) and keep the phone awake while it is plugged in.</summary>
     public bool KeepAwake { get; set; } = true;
-    /// <summary>Over USB, wake the phone and open PhoneBox when it is plugged in (or adb reconnects). Off: the panel opens only
+    /// <summary>Over USB, wake the phone and open NikoDeck when it is plugged in (or adb reconnects). Off: the panel opens only
     /// when you start it on the phone, from the tray or the settings page.</summary>
     public bool OpenOnConnect { get; set; } = true;
-    /// <summary>On macOS, sleep the connected phone when the computer locks; wake it and open PhoneBox after unlock.</summary>
+    /// <summary>On macOS, sleep the connected phone when the computer locks; wake it and open NikoDeck after unlock.</summary>
     public bool FollowComputerLock { get; set; }
-    /// <summary>When the agent opens PhoneBox on a phone just plugged in over USB (with <see cref="OpenOnConnect"/> on),
+    /// <summary>When the agent opens NikoDeck on a phone just plugged in over USB (with <see cref="OpenOnConnect"/> on),
     /// step over a swipe-only lock screen. A PIN, pattern or password is never passed. Off: the phone shows its lock
     /// screen. (Follow the computer lock has its own unlock and does not use this.)</summary>
     public bool WakeOnUnlock { get; set; }
@@ -1062,7 +1063,10 @@ public sealed class UpdateConfig
 {
     /// <summary>Install new GitHub releases automatically (phone app over USB, agent in place).</summary>
     public bool Auto { get; set; } = true;
-    public string Repo { get; set; } = "ersinkoc/phonebox";
+    public string Repo { get; set; } = DefaultRepo;
+    public const string DefaultRepo = "LordSigfrid/NikoDeck";
+    /// <summary>The upstream PhoneBox repository; settings copied from a PhoneBox install may still name it.</summary>
+    internal const string UpstreamRepo = "ersinkoc/phonebox";
 }
 
 public sealed class ClaudeConfig
@@ -1881,7 +1885,7 @@ public sealed class PhoneMicConfig
     /// <summary>Starts muted (the phone's Control Deck button toggles it while the agent runs).</summary>
     public bool StartMuted { get; set; }
     /// <summary>
-    /// Records from the Bluetooth headset connected to the phone: while the mic is on and not muted, the PhoneBox app
+    /// Records from the Bluetooth headset connected to the phone: while the mic is on and not muted, the NikoDeck app
     /// holds the headset's call link, and a source that cannot reach it is replaced (see <see cref="ScrcpyAudio.EffectiveSource"/>).
     /// A malformed value reads as off: the default converter would reject the whole file and keep the previous settings.
     /// </summary>
@@ -1911,7 +1915,7 @@ public sealed class DiscordConfig
     public bool AllowControl { get; set; }
     /// <summary>
     /// Screen share from the phone (off by default). Asks Discord for rpc.screenshare.read / .write, so Discord asks to
-    /// approve PhoneBox again; lists the apps with a window (names only) while the share view is open on the phone.
+    /// approve NikoDeck again; lists the apps with a window (names only) while the share view is open on the phone.
     /// </summary>
     public bool ScreenShare { get; set; }
     /// <summary>
@@ -3163,7 +3167,9 @@ public sealed partial class ConfigStore(string path)
         c.Vibe.TimeoutSec = Math.Clamp(c.Vibe.TimeoutSec, 10, 3600);
         c.OpenCode.AlwaysCountdownSec = Math.Clamp(c.OpenCode.AlwaysCountdownSec, 0, 60);
         c.WorkBuddy.AlwaysCountdownSec = Math.Clamp(c.WorkBuddy.AlwaysCountdownSec, 0, 60);
-        if (string.IsNullOrWhiteSpace(c.Updates.Repo)) c.Updates.Repo = "ersinkoc/phonebox";
+        // settings copied from PhoneBox name its repository, whose releases have no NikoDeck assets to install
+        if (string.IsNullOrWhiteSpace(c.Updates.Repo) || string.Equals(c.Updates.Repo.Trim(), UpdateConfig.UpstreamRepo, StringComparison.OrdinalIgnoreCase))
+            c.Updates.Repo = UpdateConfig.DefaultRepo;
         c.Lan.Port = Math.Clamp(c.Lan.Port, 1024, 65535);
         c.Lan.ExtraHosts = Lan.NormalizeExtraHosts(c.Lan.ExtraHosts);
         c.Lan.BrowserHosts = PhoneBox.Agent.BrowserPanel.NormalizeHosts(c.Lan.BrowserHosts);

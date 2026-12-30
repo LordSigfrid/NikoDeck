@@ -273,7 +273,7 @@ public sealed partial class AudioControl : IDisposable
         OperatingSystem.IsLinux() && Sh.Which("pactl") is { } pactl
             // pactl translates its event lines ("Ereignis »change« auf Ziel #52"), as PulseDeckAudio's listings
             ? (line, ended) => WithProbe(heard => DesktopNotifications.WatchLines(pactl, ["subscribe"], l => { heard(); line(l); }, ended,
-                "PhoneBox volume watch", cLocale: true), () => Sh.RunWithTimeout(2000, pactl, "info"), ProbeTries, ProbeEveryMs)
+                "NikoDeck volume watch", cLocale: true), () => Sh.RunWithTimeout(2000, pactl, "info"), ProbeTries, ProbeEveryMs)
             : null;
 
     /// <summary>

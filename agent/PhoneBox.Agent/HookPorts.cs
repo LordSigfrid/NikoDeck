@@ -7,7 +7,7 @@ namespace PhoneBox.Agent;
 /// installed agent starts on another port than before (#682), the files of each kind of hook that still post to an
 /// earlier port are installed again, as the settings page's Install button does, so the prompts keep reaching the phone.
 /// A file whose hooks post only to other ports (a development agent's, <c>--port</c>) is left as it is; installing to a
-/// file replaces PhoneBox's hooks in it, as that button does.
+/// file replaces NikoDeck's hooks in it, as that button does.
 /// </summary>
 internal static class HookPorts
 {

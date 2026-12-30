@@ -125,7 +125,7 @@ public sealed class PhoneMic : BackgroundService
         state = _state,
         text = StateText,
         muted = Buffer.Muted,
-        // the PhoneBox app holds the Bluetooth headset's call link while this is on and the mic is not muted
+        // the NikoDeck app holds the Bluetooth headset's call link while this is on and the mic is not muted
         bluetooth = _cfg.Get().PhoneMic.Bluetooth && captured,
         live = _state == "live" && _outputDevice is not null,
         level = LevelDb,

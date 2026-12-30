@@ -17,7 +17,7 @@ case "$(uname -m)" in
   aarch64) tool=Linux_arm64 sha=c8fbda66464c76d0dff238ac6edbca5d818c14b333a10611f7dd9a492b7cefde ;;
   *) echo "::error::no pinned nfpm for $(uname -m)"; exit 1 ;;
 esac
-[ -x "$out/PhoneBoxAgent" ] || { echo "::error::$out/PhoneBoxAgent is missing or cannot be run"; exit 1; }
+[ -x "$out/NikoDeck" ] || { echo "::error::$out/NikoDeck is missing or cannot be run"; exit 1; }
 [ ! -e "$out/packaged" ] || { echo "::error::$out already has a package marker: it would be in the zip too"; exit 1; }
 
 work=$(mktemp -d)
@@ -38,5 +38,5 @@ outdir=$(cd "$out" && pwd)
 sed -e "s|@VERSION@|$version|g" -e "s|@ARCH@|$arch|g" -e "s|@OUT@|$outdir|g" -e "s|@MARKERS@|$work/markers|g" \
   packaging/linux/nfpm.yaml > "$work/nfpm.yaml"
 if grep -n '@[A-Z]*@' "$work/nfpm.yaml"; then echo "::error::packaging/linux/nfpm.yaml has a placeholder this script does not fill"; exit 1; fi
-"$work/nfpm" package --config "$work/nfpm.yaml" --packager deb --target "$dist/PhoneBox-$version-$rid.deb"
-"$work/nfpm" package --config "$work/nfpm.yaml" --packager rpm --target "$dist/PhoneBox-$version-linux-$rpm_arch.rpm"
+"$work/nfpm" package --config "$work/nfpm.yaml" --packager deb --target "$dist/NikoDeck-$version-$rid.deb"
+"$work/nfpm" package --config "$work/nfpm.yaml" --packager rpm --target "$dist/NikoDeck-$version-linux-$rpm_arch.rpm"

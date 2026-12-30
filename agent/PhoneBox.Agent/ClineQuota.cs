@@ -96,7 +96,7 @@ internal static class ClineQuota
         catch (Exception ex) when (ex is IOException or JsonException or UnauthorizedAccessException) { return null; }
     }
 
-    /// <summary>True when the sign-in is past its time. The Cline CLI refreshes it; PhoneBox never does.</summary>
+    /// <summary>True when the sign-in is past its time. The Cline CLI refreshes it; NikoDeck never does.</summary>
     internal static bool Expired(Credentials credentials, long nowMs) =>
         credentials.ExpiresAt is { } expires && expires <= nowMs;
 

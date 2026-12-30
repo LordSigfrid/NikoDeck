@@ -21,7 +21,7 @@ public class SessionWindowTests
     public void AnEditorsWindowIsTheOneWithTheProject()
     {
         var procs = Procs((1, 0, "explorer", 0), (10, 1, "Code", 1), (11, 10, "Code", 2), (12, 11, "claude", 3));
-        Window[] windows = [new(5, 10, "a.js - other - Visual Studio Code"), new(6, 10, "main.js - PhoneBox - Visual Studio Code")];
+        Window[] windows = [new(5, 10, "a.js - other - Visual Studio Code"), new(6, 10, "main.js - NikoDeck - Visual Studio Code")];
         Assert.Equal(6, Find(12, "phonebox", procs, windows)!.Value.Handle);
         Assert.Equal(5, Find(12, "gone", procs, windows)!.Value.Handle); // none names it: the front one
         Assert.Equal(5, Find(12, "", procs, windows)!.Value.Handle);

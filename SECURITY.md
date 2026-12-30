@@ -1,22 +1,22 @@
 # Security policy
 
-Please report vulnerabilities through [GitHub private vulnerability reporting](https://github.com/ersinkoc/phonebox/security/advisories/new).
+Please report vulnerabilities through [GitHub private vulnerability reporting](https://github.com/LordSigfrid/NikoDeck/security/advisories/new).
 Include the affected version, operating system, connection mode (USB or paired Wi-Fi), reproduction steps and impact.
 Do not include access tokens, pairing keys, calendar URLs or personal session transcripts.
 
 ## Official downloads
 
-PhoneBox is published only on this repository's [releases page](https://github.com/ersinkoc/phonebox/releases), and
+NikoDeck is published only on this repository's [releases page](https://github.com/LordSigfrid/NikoDeck/releases), and
 the setup scripts in this repository download from there. It has no other website, mirror or app-store listing. Each
-release has a `SHA256SUMS` file and a build provenance attestation (`gh attestation verify <file> --repo ersinkoc/phonebox`).
+release has a `SHA256SUMS` file and a build provenance attestation (`gh attestation verify <file> --repo LordSigfrid/NikoDeck`).
 On Windows neither setup nor the agent asks for administrator rights (setup refuses to run elevated); on Linux,
 setup asks for `sudo` only to install missing packages, and asks first.
 
-A site that is not ours (`phoneboxpc.com`, registered in December 2026) has served a modified "PhoneBox" download.
-According to a report we received, its `PhoneBox Agent.exe` asks for administrator rights and installs a cryptocurrency
+A site that is not ours (`phoneboxpc.com`, registered in December 2026) has served a modified "NikoDeck" download.
+According to a report we received, its `NikoDeck Agent.exe` asks for administrator rights and installs a cryptocurrency
 miner, leaving a hidden
 `C:\Windows\SystemHealth` folder, the scheduled tasks `SysCheck2` and `SysCheckX`, and Microsoft Defender exclusions for
-`C:\Windows` and `xmrig.exe`. If you ran a PhoneBox download from anywhere other than the releases page, treat the computer
+`C:\Windows` and `xmrig.exe`. If you ran a NikoDeck download from anywhere other than the releases page, treat the computer
 as compromised: remove those tasks, the folder and the Defender exclusions, run a full antivirus scan, and change
 passwords used on that computer.
 
@@ -24,7 +24,7 @@ passwords used on that computer.
 
 Security fixes target the latest release. Install the latest agent and Android app together when a fix changes both sides.
 
-PhoneBox can run shortcuts and control local applications. Keep the agent on loopback, its key-checked USB tunnel or its
+NikoDeck can run shortcuts and control local applications. Keep the agent on loopback, its key-checked USB tunnel or its
 authenticated, pinned-TLS Wi-Fi connection. A phone plugged in over USB is set up only after you trust it on the
 computer (Settings › Phone connection › Trust), so a phone someone else plugs in gets no key, panel or pairing data.
 
@@ -58,7 +58,7 @@ settings page, so anyone on that network can add a command widget that runs any 
 in for the phone: a request there never marks the phone as connected and can't answer a permission prompt.) It weakens
 the checks that keep web pages away, too: a rewritten `Host` lets DNS rebinding through, and the `Sec-Fetch-Site` check
 no longer helps for browsers that do not send it or for a proxy that drops it, as a hand-written WebSocket relay often
-does. To use PhoneBox from another device, pair it over Wi-Fi or Tailscale instead, or turn on the browser panel and
+does. To use NikoDeck from another device, pair it over Wi-Fi or Tailscale instead, or turn on the browser panel and
 pair the browser with a code. For the browser panel, point `tailscale serve` only at the Wi-Fi listener
 (`https+insecure://127.0.0.1:8766`), never at the local port: there the agent still checks the browser's key, its
 origin and the name it was opened at.

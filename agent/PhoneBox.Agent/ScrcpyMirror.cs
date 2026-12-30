@@ -57,7 +57,7 @@ internal static class ScrcpyMirror
 
     /// <summary>
     /// Builds the <see cref="ProcessStartInfo"/> for scrcpy: no shell, <c>-s &lt;serial&gt;</c> via <c>ArgumentList</c>,
-    /// and PhoneBox's own <c>adb</c> passed via the <c>ADB</c> environment variable so scrcpy does not restart the ADB server.
+    /// and NikoDeck's own <c>adb</c> passed via the <c>ADB</c> environment variable so scrcpy does not restart the ADB server.
     /// </summary>
     internal static ProcessStartInfo BuildStartInfo(string scrcpyExe, string serial, string? adbExe)
     {

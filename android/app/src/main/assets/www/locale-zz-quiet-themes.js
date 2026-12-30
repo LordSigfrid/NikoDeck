@@ -1,4 +1,4 @@
-// PhoneBox interface translations for the quiet themes (Umber, Slate, Paper) and the Font choice (#1897 E).
+// NikoDeck interface translations for the quiet themes (Umber, Slate, Paper) and the Font choice (#1897 E).
 // Loads after locale-zz-customfont.js; see docs/DEVELOPMENT.md for the locale checks.
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
   "en": { "strings": {

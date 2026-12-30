@@ -1,5 +1,5 @@
 'use strict';
-// PhoneBox interface translations for the List layout of the AI quotas and CodexBar widgets: the "Cards" choice
+// NikoDeck interface translations for the List layout of the AI quotas and CodexBar widgets: the "Cards" choice
 // beside the existing "List" one. Loads after locale-zz-night.js and uses its deep merge.
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
   "en": {"catalog":{"Cards":"Cards"}},

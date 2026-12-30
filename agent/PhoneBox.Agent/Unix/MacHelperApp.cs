@@ -2,7 +2,7 @@ namespace PhoneBox.Agent;
 
 /// <summary>
 /// Builds one of the small helper apps the agent makes on the Mac with Apple's Swift compiler (the notifier, the calendar
-/// reader): compiled, given the PhoneBox icon, signed ad hoc, and moved into place with its version stamp last.
+/// reader): compiled, given the NikoDeck icon, signed ad hoc, and moved into place with its version stamp last.
 /// </summary>
 internal static class MacHelperApp
 {

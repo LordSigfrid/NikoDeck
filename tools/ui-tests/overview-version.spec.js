@@ -45,7 +45,7 @@ test('the overview shows the version the app reports', async ({ page }) => {
   await openOverview(page, { version: '0.12.0', agent: '0.12.0' });
   const label = page.locator('#ovVer');
   await expect(label).toBeVisible();
-  await expect(label).toHaveText('PhoneBox 0.12.0');
+  await expect(label).toHaveText('NikoDeck 0.12.0');
   // read-only: not one of the header's buttons
   expect(await label.evaluate((el) => el.tagName)).toBe('SPAN');
 });
@@ -78,14 +78,14 @@ test('the same version on both sides stays the plain label', async ({ page }) =>
   await openOverview(page, { version: '0.12.0', agent: '0.12.0' });
   await stateArrived(page);
   await page.evaluate(() => window.openOverview());
-  await expect(page.locator('#ovVer')).toHaveText('PhoneBox 0.12.0');
+  await expect(page.locator('#ovVer')).toHaveText('NikoDeck 0.12.0');
 });
 
 test('an agent that sends no version leaves the plain label', async ({ page }) => {
   await openOverview(page, { version: '0.12.0', agent: null });
   await stateArrived(page, { withField: false });
   await page.evaluate(() => window.openOverview());
-  await expect(page.locator('#ovVer')).toHaveText('PhoneBox 0.12.0');
+  await expect(page.locator('#ovVer')).toHaveText('NikoDeck 0.12.0');
 });
 
 test('the words "App" and "Agent" follow the panel language', async ({ page }) => {
@@ -107,11 +107,11 @@ test('a suffix on a local build is not a difference', async ({ page }) => {
   await openOverview(page, { version: '0.12.0-dev', agent: '0.12.0' });
   await stateArrived(page);
   await page.evaluate(() => window.openOverview());
-  await expect(page.locator('#ovVer')).toHaveText('PhoneBox 0.12.0-dev');
+  await expect(page.locator('#ovVer')).toHaveText('NikoDeck 0.12.0-dev');
   await openOverview(page, { version: '0.12.0', agent: '0.12.0-rc.1' });
   await stateArrived(page);
   await page.evaluate(() => window.openOverview());
-  await expect(page.locator('#ovVer')).toHaveText('PhoneBox 0.12.0');
+  await expect(page.locator('#ovVer')).toHaveText('NikoDeck 0.12.0');
 });
 
 test('a suffix does not hide a real difference', async ({ page }) => {
@@ -137,7 +137,7 @@ test('in a right-to-left language the label keeps both numbers whole and reads f
 test('a state that arrives after the overview was opened updates the label without reopening it', async ({ page }) => {
   await openOverview(page, { version: '0.12.0', agent: null });
   await stateArrived(page, { withField: false });
-  await expect(page.locator('#ovVer')).toHaveText('PhoneBox 0.12.0');
+  await expect(page.locator('#ovVer')).toHaveText('NikoDeck 0.12.0');
   // the agent now reports another version; the overview stays open and is not opened again
   await page.evaluate(() => { window.__demoNoAgentVersion = false; window.__demoAgentVersion = '0.12.1'; });
   await expect.poll(async () => clean(await page.locator('#ovVer').textContent()), { timeout: 20_000 }).toBe('App 0.12.0 · Agent 0.12.1');

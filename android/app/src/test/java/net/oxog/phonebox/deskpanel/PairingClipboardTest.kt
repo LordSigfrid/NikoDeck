@@ -17,7 +17,7 @@ class PairingClipboardTest {
 
     /** What the computer copies (PairingCodes.Link in the agent): the QR code's link. */
     private fun link(
-        host: String = "ersinkoc.github.io/phonebox/pair/",
+        host: String = "lordsigfrid.github.io/NikoDeck/pair/",
         scheme: String = "https",
         version: String = "1",
         fp: String = fingerprint,
@@ -47,7 +47,7 @@ class PairingClipboardTest {
 
     @Test
     fun theOpenInPhoneBoxFormIsAcceptedToo() {
-        val l = asLink("phonebox://pair?v=1&pc=Desk&fp=$fingerprint&port=8766&h=192.168.0.222&c=$code")
+        val l = asLink("nikodeck://pair?v=1&pc=Desk&fp=$fingerprint&port=8766&h=192.168.0.222&c=$code")
         assertEquals(code, l.code)
     }
 
@@ -56,8 +56,8 @@ class PairingClipboardTest {
         val joined = link() + "&" + link(hosts = "10.0.0.9").substringAfter("://")
         assertTrue(PairingClipboard.accept(joined) is PairingClipboard.Result.NotALink)
         assertTrue(PairingClipboard.accept(link() + "&v=1&c=other") is PairingClipboard.Result.NotALink)
-        // a repeated field in the query of the phonebox form, with a fragment that would hide it from a naive check
-        val phonebox = "phonebox://pair?v=1&pc=Desk&fp=$fingerprint&port=8766&h=192.168.0.222&c=$code"
+        // a repeated field in the query of the nikodeck form, with a fragment that would hide it from a naive check
+        val phonebox = "nikodeck://pair?v=1&pc=Desk&fp=$fingerprint&port=8766&h=192.168.0.222&c=$code"
         assertTrue(PairingClipboard.accept("$phonebox&c=other#x=1") is PairingClipboard.Result.NotALink)
     }
 
@@ -77,7 +77,7 @@ class PairingClipboardTest {
     fun otherTextIsNotALink() {
         for (text in listOf(
             "hello", "https://example.com/", "192.168.0.222", "A1b2C3d4E5f6G7h8", // a typed code cannot carry the fingerprint
-            "phonebox://pair", "https://ersinkoc.github.io/phonebox/pair/",
+            "nikodeck://pair", "https://lordsigfrid.github.io/NikoDeck/pair/",
         )) assertSame(text, PairingClipboard.Result.NotALink, PairingClipboard.accept(text))
     }
 
@@ -100,8 +100,8 @@ class PairingClipboardTest {
             link(hosts = ""), link(hosts = "8.8.8.8"), link(hosts = "evil.example.com"), // only private and Tailscale addresses
             link(version = "2"),
             link(scheme = "http"), // not the QR code's https link
-            link(host = "evil.example.com/phonebox/pair/"), // a look-alike page
-            link(host = "ersinkoc.github.io/other/"),
+            link(host = "evil.example.com/NikoDeck/pair/"), // a look-alike page
+            link(host = "lordsigfrid.github.io/other/"),
             link(scheme = "https").substringBefore('#'), // without its data
             link().replace('#', '?'), // the data is in the fragment only
         )

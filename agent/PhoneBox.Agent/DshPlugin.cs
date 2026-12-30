@@ -9,7 +9,7 @@ using Microsoft.Win32;
 namespace PhoneBox.Agent;
 
 /// <summary>
-/// Installs PhoneBox's DeepSeek Harness phone-bridge bundle into one of the computer's DSH profiles. DSH has no hook
+/// Installs NikoDeck's DeepSeek Harness phone-bridge bundle into one of the computer's DSH profiles. DSH has no hook
 /// file to edit: the bundle is a normal profile plugin, installed through the DSH CLI's own package command (which also
 /// selects it in the profile's bundle list) from the copy of the bundle embedded in the agent.
 /// </summary>
@@ -359,7 +359,7 @@ internal static class DshPlugin
     }
 
     /// <summary>
-    /// Refresh the agent-owned extracted bundle when a new PhoneBox build starts. Installed profiles link to this folder,
+    /// Refresh the agent-owned extracted bundle when a new NikoDeck build starts. Installed profiles link to this folder,
     /// so this also updates their bridge files; a DSH process that is already running keeps its loaded copy until restart.
     /// </summary>
     public static void RefreshExtractedBundle()

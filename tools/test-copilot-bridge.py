@@ -1,4 +1,4 @@
-"""Checks of docs/copilot-cli-bridge.py approve (Copilot CLI Remote Approval) against a fake PhoneBox agent.
+"""Checks of docs/copilot-cli-bridge.py approve (Copilot CLI Remote Approval) against a fake NikoDeck agent.
 
 Uses only the Python standard library: python3 tools/test-copilot-bridge.py
 """
@@ -110,7 +110,7 @@ class ApproveTests(unittest.TestCase):
     def test_decline_denies(self):
         FakeAgent.answers["s-ok"] = "denied"
         self.assertEqual(self.out(self.run_bridge(EVENT)),
-                         {"behavior": "deny", "message": "Request rejected from PhoneBox", "interrupt": False})
+                         {"behavior": "deny", "message": "Request rejected from NikoDeck", "interrupt": False})
 
     def test_expired_denies_with_the_timeout_message(self):
         FakeAgent.answers["s-ok"] = "expired"

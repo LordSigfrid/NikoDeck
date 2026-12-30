@@ -120,7 +120,7 @@ for (const [error, text] of Object.entries({
   address: 'First type the camera’s address in the address field (like 192.168.1.20), or search the network.',
   notLocal: 'Only a camera on your own network can be asked.',
   login: 'The camera refused the user name or password.',
-  basic: 'This camera only takes a sign-in that sends the password as plain text, so PhoneBox doesn’t use it. Type the stream address by hand.',
+  basic: 'This camera only takes a sign-in that sends the password as plain text, so NikoDeck doesn’t use it. Type the stream address by hand.',
   noAnswer: 'No answer. Check the address, or search the network.',
   badAnswer: 'The camera gave no usable stream address. Type it by hand.',
   tooLarge: 'The camera gave no usable stream address. Type it by hand.',

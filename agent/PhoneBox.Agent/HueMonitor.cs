@@ -198,7 +198,7 @@ public sealed class HueMonitor : BackgroundService
     {
         var trust = new TrueNasRpc.Trust();
         var http = new HttpClient(_handler(g.Fingerprint, trust)) { MaxResponseContentBufferSize = MaxAnswer, Timeout = Timeout.InfiniteTimeSpan }; // each request has its own deadline
-        http.DefaultRequestHeaders.UserAgent.ParseAdd("PhoneBox/" + AppPaths.Version);
+        http.DefaultRequestHeaders.UserAgent.ParseAdd("NikoDeck/" + AppPaths.Version);
         return new(g, http, trust);
     }
 
@@ -208,7 +208,7 @@ public sealed class HueMonitor : BackgroundService
         lock (_lock)
         {
             if (link is null) { if (GrantIsOurs()) File.Delete(GrantPath); }
-            else if (!GrantIsOurs()) throw new IOException("the file for the key is not PhoneBox's");
+            else if (!GrantIsOurs()) throw new IOException("the file for the key is not NikoDeck's");
             else
             {
                 var temp = $"{GrantPath}.{Guid.NewGuid():N}.tmp"; // a name of its own: nothing else is replaced

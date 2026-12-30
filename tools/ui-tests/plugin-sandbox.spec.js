@@ -288,7 +288,7 @@ test('the panel files that draw plugins use no syntax or call newer than Chromiu
 // A plugin can make a child frame: an about:srcdoc child is not subject to frame-src, so the wrapper cannot refuse it. The plugin's
 // window cannot script into it (a sandboxed child gets an origin of its own), but a script the plugin writes into its srcdoc runs
 // there, with the real RTCPeerConnection that the prelude hid from the plugin's own window, and reports back with postMessage.
-// WebRTC is a residual channel that PhoneBox does not close (docs/PLUGINS-DESIGN.md section 7). This spec keeps that finding true
+// WebRTC is a residual channel that NikoDeck does not close (docs/PLUGINS-DESIGN.md section 7). This spec keeps that finding true
 // to the code: if the child is ever refused, or its realm patched, it fails and the wording in PRIVACY.md and the design can be
 // tightened.
 test('known residual channel: a script in a child frame has its own, unpatched RTCPeerConnection', async ({ page }) => {

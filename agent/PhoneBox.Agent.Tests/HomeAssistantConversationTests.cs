@@ -11,7 +11,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 using PhoneBox.Agent;
 using Xunit;
 
-/// <summary>Fake Home Assistant for the PhoneBox tap-to-talk conversation endpoint.</summary>
+/// <summary>Fake Home Assistant for the NikoDeck tap-to-talk conversation endpoint.</summary>
 public sealed class HomeAssistantConversationTests : IDisposable
 {
     private readonly string _dir = Path.Combine(Path.GetTempPath(), "phonebox-ha-voice-" + Guid.NewGuid().ToString("N"));

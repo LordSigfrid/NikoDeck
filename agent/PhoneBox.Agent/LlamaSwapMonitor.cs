@@ -101,7 +101,7 @@ public sealed class LlamaSwapMonitor(ConfigStore config, ILogger<LlamaSwapMonito
         var owner = handler is null ? new SocketsHttpHandler { AllowAutoRedirect = false } : null;
         var http = new HttpClient(handler ?? owner!) { Timeout = infinite ? System.Threading.Timeout.InfiniteTimeSpan : TimeSpan.FromSeconds(8) };
         http.MaxResponseContentBufferSize = MaxBodyBytes;
-        http.DefaultRequestHeaders.UserAgent.ParseAdd("PhoneBox/" + AppPaths.Version);
+        http.DefaultRequestHeaders.UserAgent.ParseAdd("NikoDeck/" + AppPaths.Version);
         return http;
     }
 

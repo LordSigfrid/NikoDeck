@@ -14,7 +14,7 @@ internal static class GrokQuota
 {
     internal const string BillingUrl = "https://cli-chat-proxy.grok.com/v1/billing?format=credits";
     internal const string SettingsUrl = "https://cli-chat-proxy.grok.com/v1/settings";
-    /// <summary>A token this close to <c>expires_at</c> is not sent. PhoneBox does not refresh it.</summary>
+    /// <summary>A token this close to <c>expires_at</c> is not sent. NikoDeck does not refresh it.</summary>
     internal const long TokenMarginMs = 60_000;
 
     internal enum AuthKind { None, Expired, Ready }

@@ -1,6 +1,6 @@
-<p align="center"><img src="agent/PhoneBox.Agent/phonebox.ico" width="72" alt="PhoneBox icon"></p>
+<p align="center"><img src="docs/images/logo-niko.png" width="220" alt="NikoDeck logo: a glowing blue N inside HUD rings"></p>
 
-<h1 align="center">PhoneBox</h1>
+<h1 align="center">NikoDeck</h1>
 
 <p align="center">
   <b>English</b> ·
@@ -32,11 +32,14 @@
 
 <p align="center"><b>Turn an old Android phone into a desk panel for your computer.</b><br>
 PC stats, AI coding sessions, music and touch controls over USB or Wi-Fi.<br>
-Windows, Linux and macOS. No root, PhoneBox account or cloud service required.</p>
+Windows, Linux and macOS. No root, NikoDeck account or cloud service required.</p>
+
+<p align="center"><sub>Based on <a href="https://github.com/ersinkoc/phonebox">PhoneBox by Ersin Koç (ersinkoc/phonebox)</a>, MIT license.
+NikoDeck is this fork: its own name, icons, app id and settings folder, with the same license.</sub></p>
 
 <p align="center">
-  <a href="https://ersinkoc.github.io/phonebox/"><b>Try the live demo</b></a> ·
-  <a href="https://github.com/ersinkoc/phonebox/releases/latest"><b>All downloads</b></a> ·
+  <a href="https://lordsigfrid.github.io/NikoDeck/"><b>Try the live demo</b></a> ·
+  <a href="https://github.com/LordSigfrid/NikoDeck/releases/latest"><b>All downloads</b></a> ·
   <a href="#quick-start"><b>Quick start</b></a>
 </p>
 
@@ -47,17 +50,17 @@ Windows, Linux and macOS. No root, PhoneBox account or cloud service required.</
 </p>
 
 <p align="center">
-  <a href="https://github.com/ersinkoc/phonebox/actions/workflows/build.yml"><img src="https://github.com/ersinkoc/phonebox/actions/workflows/build.yml/badge.svg" alt="Build status"></a>
-  <a href="https://github.com/ersinkoc/phonebox/releases/latest"><img src="https://img.shields.io/github/v/release/ersinkoc/phonebox?label=release" alt="Latest release"></a>
+  <a href="https://github.com/LordSigfrid/NikoDeck/actions/workflows/build.yml"><img src="https://github.com/LordSigfrid/NikoDeck/actions/workflows/build.yml/badge.svg" alt="Build status"></a>
+  <a href="https://github.com/LordSigfrid/NikoDeck/releases/latest"><img src="https://img.shields.io/github/v/release/LordSigfrid/NikoDeck?label=release" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-.NET%2010-512bd4" alt="Windows, Linux, macOS; .NET 10">
   <img src="https://img.shields.io/badge/Android-5%2B-3ddc84" alt="Android 5+">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
 </p>
 
-<p align="center"><img src="docs/hero-0.6.png" width="900" alt="PhoneBox on three phones showing automation, home and planner pages"><br>
+<p align="center"><img src="docs/hero-0.6.png" width="900" alt="NikoDeck on three phones showing automation, home and planner pages"><br>
 <sub>Example layouts with demo data.</sub></p>
 
-PhoneBox pairs a full-screen **Android app** with a small **desktop agent**. Build your panel in a browser-based
+NikoDeck pairs a full-screen **Android app** with a small **desktop agent**. Build your panel in a browser-based
 visual editor: **172 widgets**, **36 templates**, multiple pages and a live preview. Connect several phones with
 their own layouts, or switch one phone between paired computers.
 
@@ -84,7 +87,7 @@ Shell or WorkBuddy permission prompts to answer **Allow**, **Deny** (and **Alway
 answer Claude Code's and OpenCode's questions, or reply to Claude Code when a turn ends. Optional
 [CodexBar integration](docs/GUIDE.md#widgets) adds quota providers and a cost overview.
 
-<p align="center"><a href="docs/tour-0.6.mp4"><img src="docs/tour-0.6.gif" width="780" alt="PhoneBox tour showing notifications, a Claude Code permission prompt and automatic page switching"></a><br>
+<p align="center"><a href="docs/tour-0.6.mp4"><img src="docs/tour-0.6.gif" width="780" alt="NikoDeck tour showing notifications, a Claude Code permission prompt and automatic page switching"></a><br>
 <sub>A tour with demo data: notifications, permission prompts and automatic page switching. <a href="docs/tour-0.6.mp4">Watch the MP4</a></sub></p>
 
 ## Quick start
@@ -98,10 +101,10 @@ works without either. Release agents include .NET, so you do not need to install
 
 For **Windows 10/11 x64**, without a terminal:
 
-1. Open the [latest release](https://github.com/ersinkoc/phonebox/releases/latest) and, under **Assets**, download
-   `PhoneBox-<version>-win-x64-setup.exe`.
-2. Run it. It needs no administrator rights. Leave **Start PhoneBox now** ticked at the end.
-3. Double-click the PhoneBox icon next to the clock to open the settings (by default <http://127.0.0.1:8765>).
+1. Open the [latest release](https://github.com/LordSigfrid/NikoDeck/releases/latest) and, under **Assets**, download
+   `NikoDeck-<version>-win-x64-setup.exe`.
+2. Run it. It needs no administrator rights. Leave **Start NikoDeck now** ticked at the end.
+3. Double-click the NikoDeck icon next to the clock to open the settings (by default <http://127.0.0.1:8765>).
 
 > **Windows may show a warning:** the installer is not code-signed yet, so SmartScreen may say "Windows protected your PC".
 > If you downloaded it from this repository's releases page, choose **More info → Run anyway**. If Smart App Control
@@ -119,7 +122,7 @@ The installer does not install the phone app either: with the phone connected ov
 **Windows 10/11 x64 or Windows 11 ARM64** — paste into a normal PowerShell window:
 
 ```powershell
-irm https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.ps1 | iex
+irm https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.ps1 | iex
 ```
 
 #### Linux
@@ -127,11 +130,11 @@ irm https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.ps1 | iex
 For **x64 and ARM64** with glibc. Paste into a terminal, as your own user and without `sudo`:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.sh | bash
 ```
 
 Or install the `.deb` (Debian, Ubuntu) or `.rpm` (Fedora, openSUSE) from the
-[latest release](https://github.com/ersinkoc/phonebox/releases/latest) with your package manager, then turn PhoneBox on for
+[latest release](https://github.com/LordSigfrid/NikoDeck/releases/latest) with your package manager, then turn NikoDeck on for
 yourself with `systemctl --user enable --now phonebox`. See [Linux packages](docs/GUIDE.md#linux-packages-deb-and-rpm).
 
 #### macOS
@@ -139,14 +142,14 @@ yourself with `systemctl --user enable --now phonebox`. See [Linux packages](doc
 For **Apple silicon and Intel**. Paste into Terminal, as your own user and without `sudo`:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.sh | bash
 ```
 
-Or use the app: download `PhoneBox-<version>-osx-arm64.dmg` (Apple silicon) or `PhoneBox-<version>-osx-x64.dmg` (Intel)
-from the [latest release](https://github.com/ersinkoc/phonebox/releases/latest) and drag `PhoneBox.app` to Applications. It
+Or use the app: download `NikoDeck-<version>-osx-arm64.dmg` (Apple silicon) or `NikoDeck-<version>-osx-x64.dmg` (Intel)
+from the [latest release](https://github.com/LordSigfrid/NikoDeck/releases/latest) and drag `NikoDeck.app` to Applications. It
 is not notarized, so macOS blocks its first start: open it once, then allow it under *System Settings › Privacy &
 Security › Open Anyway*. The app does not include adb, which a **USB** connection needs; [Homebrew](#other-ways) installs both.
-If the setup script has already installed PhoneBox, [stop that agent first](docs/SETUP.md#other-ways-to-install).
+If the setup script has already installed NikoDeck, [stop that agent first](docs/SETUP.md#other-ways-to-install).
 
 #### What the setup script does
 
@@ -154,12 +157,12 @@ The script downloads the latest release, checks its SHA-256 checksum, offers mis
 and opens the settings at <http://127.0.0.1:8765>. It can also install the Android app over USB.
 Run it again to update or repair the installation while keeping settings and pairings.
 
-> **Official downloads only:** PhoneBox is free and is published only on this repository's
-> [releases page](https://github.com/ersinkoc/phonebox/releases) (and by the setup scripts above, which download from it).
-> It has no other website. A copy-cat site has served a modified "PhoneBox" download that, according to a report we
+> **Official downloads only:** NikoDeck is free and is published only on this repository's
+> [releases page](https://github.com/LordSigfrid/NikoDeck/releases) (and by the setup scripts above, which download from it).
+> It has no other website. A copy-cat site has served a modified "NikoDeck" download that, according to a report we
 > received, installs a cryptocurrency miner; if you ran an agent from anywhere else, see [SECURITY.md](SECURITY.md#official-downloads).
 
-> **Windows signing:** release agents are still unsigned: SignPath Foundation accepted PhoneBox and test signing works, and releases are signed once its release certificate is issued.
+> **Windows signing:** release agents are still unsigned: SignPath Foundation accepted NikoDeck and test signing works, and releases are signed once its release certificate is issued.
 > SmartScreen or antivirus software may warn or block them. See the [code signing policy](#code-signing-policy)
 > and [installation warnings](docs/SETUP.md#quick-start). USB debugging should be authorized only on computers you trust.
 
@@ -170,12 +173,12 @@ The [installation guide](docs/SETUP.md) covers options, dependencies, install pa
 
 | USB | Wi-Fi only |
 |---|---|
-| Enable **Developer options → USB debugging**, connect a data cable and accept the phone's authorization prompt. Let setup install the app, or use **Install the phone app** under **Settings → General → Phone connection** (shown when the phone doesn't have it). | Install the APK from the [latest release](https://github.com/ersinkoc/phonebox/releases/latest). Wi-Fi is off by default: open the settings page (tray icon, or `http://127.0.0.1:8765`), turn on **General → Wi-Fi & Tailscale → Let the phone connect without the USB cable**, click **Save**, then **Restart to apply** at the top. Choose **Pair a phone over Wi-Fi**, scan the pairing QR code and confirm the matching check code. |
+| Enable **Developer options → USB debugging**, connect a data cable and accept the phone's authorization prompt. Let setup install the app, or use **Install the phone app** under **Settings → General → Phone connection** (shown when the phone doesn't have it). | Install the APK from the [latest release](https://github.com/LordSigfrid/NikoDeck/releases/latest). Wi-Fi is off by default: open the settings page (tray icon, or `http://127.0.0.1:8765`), turn on **General → Wi-Fi & Tailscale → Let the phone connect without the USB cable**, click **Save**, then **Restart to apply** at the top. Choose **Pair a phone over Wi-Fi**, scan the pairing QR code and confirm the matching check code. |
 | Wakes and opens the panel on connection; supports app updates over adb. | No adb or developer options needed; tap the update notice on the panel to update the app over Wi-Fi. |
 
 The phone app is not in any app store; it comes only from this repository's releases. It runs on Android 5.0 and
 newer. An experimental iOS companion (SwiftUI, built from source with Xcode) is documented in
-[ios/PhoneBox](ios/PhoneBox/README.md); it has no releases and does not implement the Android-only panel features.
+[ios/NikoDeck](ios/NikoDeck/README.md); it has no releases and does not implement the Android-only panel features.
 
 For automatic USB/Wi-Fi fallback, enable Wi-Fi and connect the phone over USB once.
 [Connection details and Tailscale setup →](docs/SETUP.md#wi-fi--tailscale)
@@ -191,25 +194,25 @@ Swipe, tap the page dots or use the phone's volume keys to move between pages.
 <details>
 <summary><b>Other installation methods</b></summary>
 
-- **Manual download:** unzip the agent for your system from the [release page](https://github.com/ersinkoc/phonebox/releases/latest)
+- **Manual download:** unzip the agent for your system from the [release page](https://github.com/LordSigfrid/NikoDeck/releases/latest)
   and run it. Install the APK on the phone. Checksums and build provenance accompany the release assets.
 - **Scoop (Windows):**
 
   ```powershell
-  scoop bucket add phonebox https://github.com/ersinkoc/phonebox
+  scoop bucket add phonebox https://github.com/LordSigfrid/NikoDeck
   scoop install main/adb phonebox/phonebox
   ```
 
-- **Homebrew (macOS):** the same `PhoneBox.app` as the `.dmg`; see the
+- **Homebrew (macOS):** the same `NikoDeck.app` as the `.dmg`; see the
   [installation guide](docs/SETUP.md#other-ways-to-install) for its first start.
 
   ```bash
-  brew tap ersinkoc/phonebox https://github.com/ersinkoc/phonebox
-  brew install --cask ersinkoc/phonebox/phonebox android-platform-tools
+  brew tap LordSigfrid/NikoDeck https://github.com/LordSigfrid/NikoDeck
+  brew install --cask LordSigfrid/NikoDeck/phonebox android-platform-tools
   ```
 
 - **Linux packages:** a `.deb` (Debian, Ubuntu) and an `.rpm` (Fedora, openSUSE) for x64 and ARM64, and a `.tar.gz`
-  that keeps the run bit, on every [release](https://github.com/ersinkoc/phonebox/releases/latest); see
+  that keeps the run bit, on every [release](https://github.com/LordSigfrid/NikoDeck/releases/latest); see
   [Linux packages](docs/GUIDE.md#linux-packages-deb-and-rpm).
 - **From source:** see the [installation guide](docs/SETUP.md#other-ways-to-install) and [development guide](docs/DEVELOPMENT.md).
 - **winget:** manifests are prepared in [packaging/winget](packaging/winget); see the installation guide for details.
@@ -239,7 +242,7 @@ Change fonts, size, spacing, corners and surfaces globally or for one page or wi
 | GPU data | Windows counters; NVIDIA via `nvidia-smi`; extra sensors via [LibreHardwareMonitor](docs/SETUP.md#librehardwaremonitor-on-windows) | NVIDIA / AMD; Intel clock | Apple silicon, when exposed by macOS; discrete AMD GPUs and eGPUs in Intel Macs |
 | Media | System media sessions | `playerctl` | `nowplaying-cli`; Spotify / Music fallback |
 | Volume | Native | `wpctl` / `pactl` | System output; availability varies by device |
-| Agent interface | Tray icon + browser settings | Browser settings | Menu bar icon (PhoneBox.app) + browser settings |
+| Agent interface | Tray icon + browser settings | Browser settings | Menu bar icon (NikoDeck.app) + browser settings |
 
 Widgets depend on the host's hardware, installed tools and permissions. Advanced Control Deck features have
 [their own platform requirements](docs/CONTROL-DECK.md). Windows on ARM requires Windows 11.
@@ -292,7 +295,7 @@ The [UMIDIGI BISON extras](extras/umidigi-bison) contain the reversible, no-root
 
 ## Community add-ons
 
-Add-ons by other people extend PhoneBox: a GNOME top-bar applet, an ESP32 touchscreen, an iPhone app, a homelab
+Add-ons by other people extend NikoDeck: a GNOME top-bar applet, an ESP32 touchscreen, an iPhone app, a homelab
 page, keyboard shortcuts, a plane radar, game pages and more. [See them all, with what each one sends outside your
 computer →](docs/COMMUNITY-ADDONS.md)
 
@@ -305,7 +308,7 @@ Optional Wi-Fi uses HTTPS on port 8766 with a pinned certificate and a paired ke
 stay local. The optional browser panel serves the panel there to browsers you pair with a one-time code, each with a
 revocable key of its own in a secure cookie. The phone requests configured actions by ID; commands and integration credentials stay on the computer.
 
-PhoneBox has no telemetry, analytics or accounts of its own. Optional widgets and integrations contact external
+NikoDeck has no telemetry, analytics or accounts of its own. Optional widgets and integrations contact external
 services for weather, quotas, GitHub and other data, and the agent checks GitHub for updates.
 Supported public feeds can fall back through the agent over USB when the phone has no internet.
 The [privacy policy](PRIVACY.md) lists outbound connections and how to disable them.
@@ -315,7 +318,7 @@ Read the [security details](docs/GUIDE.md#security--privacy). To report a vulner
 
 The agent uses **.NET 10**; the Android app uses **Kotlin and a WebView** with plain JavaScript widgets. The
 optional iOS app is SwiftUI + `WKWebView` and reuses the Android panel assets; see
-[ios/PhoneBox/README.md](ios/PhoneBox/README.md).
+[ios/NikoDeck/README.md](ios/NikoDeck/README.md).
 For Android builds, install **JDK 17** and **Android SDK Platform 36** (the SDK the app is built with; the app itself
 runs on Android 5.0, API 21, and later).
 Preview the panel and editor from source with Python 3, using simulated data (where there is no `python` command, as on
@@ -336,7 +339,7 @@ Free code signing provided by [SignPath.io](https://about.signpath.io/), certifi
 
 - **Windows agent:** SignPath Foundation accepted the project and a test-signed build passed; releases stay unsigned
   until the Foundation's release certificate is issued.
-  The intended signing target is `PhoneBoxAgent.exe` in the `win-x64` and `win-arm64` release zips, built by the
+  The intended signing target is `NikoDeck.exe` in the `win-x64` and `win-arm64` release zips, built by the
   [release workflow](.github/workflows/release.yml). Every signing request requires manual approval.
   Bundled runtime and library notices are in [THIRD-PARTY-NOTICES.txt](agent/PhoneBox.Agent/THIRD-PARTY-NOTICES.txt).
 - **Android app:** release APKs use the project's own signing key, independently of SignPath.
@@ -346,7 +349,7 @@ Free code signing provided by [SignPath.io](https://about.signpath.io/), certifi
 
 ## Thanks
 
-People who tested PhoneBox on their own hardware:
+People who tested NikoDeck on their own hardware:
 
 - [anandyakshit](https://github.com/anandyakshit): Android 7 support, on an Android 7.1.1 phone ([#73](https://github.com/ersinkoc/phonebox/issues/73)).
 
@@ -368,11 +371,11 @@ People who tested PhoneBox on their own hardware:
 
 ## Star History
 
-<a href="https://www.star-history.com/#ersinkoc/phonebox&Date">
+<a href="https://www.star-history.com/#LordSigfrid/NikoDeck&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=ersinkoc/phonebox&type=Date&theme=dark">
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=ersinkoc/phonebox&type=Date">
-    <img alt="Star history of ersinkoc/phonebox" src="https://api.star-history.com/svg?repos=ersinkoc/phonebox&type=Date">
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=LordSigfrid/NikoDeck&type=Date&theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=LordSigfrid/NikoDeck&type=Date">
+    <img alt="Star history of LordSigfrid/NikoDeck" src="https://api.star-history.com/svg?repos=LordSigfrid/NikoDeck&type=Date">
   </picture>
 </a>
 

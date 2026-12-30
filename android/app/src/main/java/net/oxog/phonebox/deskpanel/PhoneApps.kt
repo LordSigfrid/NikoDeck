@@ -178,7 +178,7 @@ class PhoneApps(context: Context, private val onChange: () -> Unit) {
         if (!closed.get()) onChange()
     }
 
-    /** Exported launcher activities of other apps that PhoneBox may start; queryIntentActivities leaves out disabled ones. */
+    /** Exported launcher activities of other apps that NikoDeck may start; queryIntentActivities leaves out disabled ones. */
     private fun launchable(info: ResolveInfo): Boolean {
         val activity = info.activityInfo ?: return false
         val permission = activity.permission
@@ -318,7 +318,7 @@ object PhoneAppRules {
 
     /**
      * The activity to start for [pkg], picked from [entries] (package to activity, from the launcher query): null when
-     * [pkg] is not a package name, is PhoneBox itself or has no launcher entry. With several entries, the same one the
+     * [pkg] is not a package name, is NikoDeck itself or has no launcher entry. With several entries, the same one the
      * list shows (the first by name).
      */
     fun launchActivity(pkg: String, ownPackage: String, entries: List<Pair<String, String>>): String? {

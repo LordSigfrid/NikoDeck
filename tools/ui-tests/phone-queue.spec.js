@@ -15,7 +15,7 @@ const QUEUE = {
   ],
 };
 
-// app: true for the PhoneBox app, 'old' for an app from before this widget (a bridge without its calls), false for a
+// app: true for the NikoDeck app, 'old' for an app from before this widget (a bridge without its calls), false for a
 // browser. queue: what phoneQueue() answers, as an object (null: the switch is off).
 async function open(page, { app = true, queue = QUEUE, pages = null, language = 'en' } = {}) {
   await page.clock.install({ time: new Date('2026-01-01T12:00:00Z') });
@@ -130,12 +130,12 @@ test('an app that publishes no queue', async ({ page }) => {
 
 test('in a browser the widget asks for the Android app', async ({ page }) => {
   await open(page, { app: false });
-  await expect(widget(page).locator('.deck-empty')).toHaveText('Open this page in the PhoneBox app on an Android phone to see its play queue');
+  await expect(widget(page).locator('.deck-empty')).toHaveText('Open this page in the NikoDeck app on an Android phone to see its play queue');
 });
 
 test('an app from before this widget is asked to update', async ({ page }) => {
   await open(page, { app: 'old' });
-  await expect(widget(page).locator('.deck-empty')).toHaveText('Update the PhoneBox app on this phone to see its play queue');
+  await expect(widget(page).locator('.deck-empty')).toHaveText('Update the NikoDeck app on this phone to see its play queue');
 });
 
 test('the messages are translated (Persian)', async ({ page }) => {

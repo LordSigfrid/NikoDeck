@@ -38,7 +38,7 @@ assert re.search(rf'intel:\s+"{"b" * 64}"', sample) and 'B' * 64 not in sample, 
 assert 'auto_updates true' in sample, 'Generated cask must enable auto_updates'
 url_lines = [line for line in sample.splitlines() if line.strip().startswith('url ')]
 assert len(url_lines) == 1, 'Generated cask must contain a single url line'
-assert 'releases/download/v#{version}/PhoneBox-#{version}-osx-#{arch}.dmg' in url_lines[0], (
+assert 'releases/download/v#{version}/NikoDeck-#{version}-osx-#{arch}.dmg' in url_lines[0], (
     'Generated cask url must point to the macOS dmg release asset'
 )
 assert 'arch arm: "arm64", intel: "x64"' in sample, (

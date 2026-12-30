@@ -130,7 +130,7 @@ public class CopilotUiTests
             if (language.Name == "en")
             {
                 Assert.Contains("selected hosts", hint);
-                Assert.Contains("PhoneBox does not read or send the token", hint);
+                Assert.Contains("NikoDeck does not read or send the token", hint);
                 Assert.Contains($"data-i18n=\"s.quotas.copilotHint\">{hint}</span>", Resource("settings.html"));
             }
             else

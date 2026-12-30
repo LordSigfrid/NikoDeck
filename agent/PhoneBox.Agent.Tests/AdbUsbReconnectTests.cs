@@ -343,7 +343,7 @@ public sealed class AdbUsbReconnectTests : IDisposable
     /// A phone and its cable, on a clock that only "sleep" moves. ON: the port gets power. HOST: the computer answers from
     /// then on. GONE: it stops answering. OFF: the port loses power. WALL: a wall charger. LAPTOP: the other side takes the
     /// role. REFUSE: Android refuses to give the role back that many times. ASLEEP: the phone was on a computer until then,
-    /// and sleeps from then until just after ON. APP=0: a PhoneBox app from before its wake receiver. IDLE=1: Android turns
+    /// and sleeps from then until just after ON. APP=0: a NikoDeck app from before its wake receiver. IDLE=1: Android turns
     /// the app's wake lock off (an app idle in the background). CMDLOCK=0: an Android without "cmd power set-wakelock".
     /// REMOVED: the agent deletes the script's file then. KILLED: the script is stopped then. END: the test is over.
     /// ROLE0=source: the phone powers the other side from the start. SHARED=1: another adb shell already holds Android's
@@ -377,8 +377,8 @@ public sealed class AdbUsbReconnectTests : IDisposable
         }
         am() {
           case "$*" in
-            *"USB_RECONNECT_WAKE -n net.oxog.phonebox.deskpanel/.UsbWakeReceiver --ez hold true") APPHELD=1 ;;
-            *"USB_RECONNECT_WAKE -n net.oxog.phonebox.deskpanel/.UsbWakeReceiver --ez hold false") APPHELD=0 ;;
+            *"USB_RECONNECT_WAKE -n com.lordsigfrid.nikodeck/net.oxog.phonebox.deskpanel.UsbWakeReceiver --ez hold true") APPHELD=1 ;;
+            *"USB_RECONNECT_WAKE -n com.lordsigfrid.nikodeck/net.oxog.phonebox.deskpanel.UsbWakeReceiver --ez hold false") APPHELD=0 ;;
             *) APPHELD=wrong ;;
           esac
           if [ $APP = 1 ] || [ $APPHELD = wrong ]; then echo "lock app $APPHELD at $T" >> "$PHONEBOX_DIR/calls"; fi

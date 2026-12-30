@@ -1,4 +1,4 @@
-// PhoneBox interface translations for per-device screen protection overrides (Settings › Phones). See docs/DEVELOPMENT.md for the locale checks.
+// NikoDeck interface translations for per-device screen protection overrides (Settings › Phones). See docs/DEVELOPMENT.md for the locale checks.
 // Loads after locale-zz-night.js and uses its deep merge (check-release.py parses the literal below).
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
   "en": {

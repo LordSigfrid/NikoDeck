@@ -1,16 +1,16 @@
-// PhoneBox interface translations for the Apps (this device) widget (#1201). See docs/DEVELOPMENT.md for the locale checks.
+// NikoDeck interface translations for the Apps (this device) widget (#1201). See docs/DEVELOPMENT.md for the locale checks.
 // Merged deeply into the other packs: a plain top-level assign would replace whole language entries.
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
   "en": {
     "strings": {
-      "phoneapps.needsApp": "Open this page in the PhoneBox app to see the device's apps",
-      "phoneapps.updateApp": "Update the PhoneBox app on this device to see its apps"
+      "phoneapps.needsApp": "Open this page in the NikoDeck app to see the device's apps",
+      "phoneapps.updateApp": "Update the NikoDeck app on this device to see its apps"
     }
   },
   "tr": {
     "strings": {
-      "phoneapps.needsApp": "Cihazın uygulamalarını görmek için bu sayfayı PhoneBox uygulamasında aç",
-      "phoneapps.updateApp": "Uygulamalarını görmek için bu cihazdaki PhoneBox uygulamasını güncelle"
+      "phoneapps.needsApp": "Cihazın uygulamalarını görmek için bu sayfayı NikoDeck uygulamasında aç",
+      "phoneapps.updateApp": "Uygulamalarını görmek için bu cihazdaki NikoDeck uygulamasını güncelle"
     },
     "catalog": {
       "Notification badges": "Bildirim rozetleri",
@@ -31,8 +31,8 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
   },
   "de": {
     "strings": {
-      "phoneapps.needsApp": "Öffne diese Seite in der PhoneBox-App, um die Apps des Geräts zu sehen",
-      "phoneapps.updateApp": "Aktualisiere die PhoneBox-App auf diesem Gerät, um seine Apps zu sehen"
+      "phoneapps.needsApp": "Öffne diese Seite in der NikoDeck-App, um die Apps des Geräts zu sehen",
+      "phoneapps.updateApp": "Aktualisiere die NikoDeck-App auf diesem Gerät, um seine Apps zu sehen"
     },
     "catalog": {
       "Notification badges": "Benachrichtigungsabzeichen",
@@ -53,8 +53,8 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
   },
   "fr": {
     "strings": {
-      "phoneapps.needsApp": "Ouvrez cette page dans l’app PhoneBox pour voir les applications de l’appareil",
-      "phoneapps.updateApp": "Mettez à jour l’app PhoneBox sur cet appareil pour voir ses applications"
+      "phoneapps.needsApp": "Ouvrez cette page dans l’app NikoDeck pour voir les applications de l’appareil",
+      "phoneapps.updateApp": "Mettez à jour l’app NikoDeck sur cet appareil pour voir ses applications"
     },
     "catalog": {
       "Notification badges": "Pastilles de notification",
@@ -75,8 +75,8 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
   },
   "es": {
     "strings": {
-      "phoneapps.needsApp": "Abre esta página en la app PhoneBox para ver las aplicaciones del dispositivo",
-      "phoneapps.updateApp": "Actualiza la app PhoneBox en este dispositivo para ver sus aplicaciones"
+      "phoneapps.needsApp": "Abre esta página en la app NikoDeck para ver las aplicaciones del dispositivo",
+      "phoneapps.updateApp": "Actualiza la app NikoDeck en este dispositivo para ver sus aplicaciones"
     },
     "catalog": {
       "Notification badges": "Distintivos de notificación",
@@ -97,8 +97,8 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
   },
   "it": {
     "strings": {
-      "phoneapps.needsApp": "Apri questa pagina nell’app PhoneBox per vedere le app del dispositivo",
-      "phoneapps.updateApp": "Aggiorna l’app PhoneBox su questo dispositivo per vederne le app"
+      "phoneapps.needsApp": "Apri questa pagina nell’app NikoDeck per vedere le app del dispositivo",
+      "phoneapps.updateApp": "Aggiorna l’app NikoDeck su questo dispositivo per vederne le app"
     },
     "catalog": {
       "Notification badges": "Badge di notifica",
@@ -119,8 +119,8 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
   },
   "pt": {
     "strings": {
-      "phoneapps.needsApp": "Abra esta página na app PhoneBox para ver as aplicações do dispositivo",
-      "phoneapps.updateApp": "Atualize a app PhoneBox neste dispositivo para ver as suas aplicações"
+      "phoneapps.needsApp": "Abra esta página na app NikoDeck para ver as aplicações do dispositivo",
+      "phoneapps.updateApp": "Atualize a app NikoDeck neste dispositivo para ver as suas aplicações"
     },
     "catalog": {
       "Notification badges": "Indicadores de notificação",
@@ -141,8 +141,8 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
   },
   "pt-BR": {
     "strings": {
-      "phoneapps.needsApp": "Abra esta página no app PhoneBox para ver os apps do dispositivo",
-      "phoneapps.updateApp": "Atualize o app PhoneBox neste dispositivo para ver os apps dele"
+      "phoneapps.needsApp": "Abra esta página no app NikoDeck para ver os apps do dispositivo",
+      "phoneapps.updateApp": "Atualize o app NikoDeck neste dispositivo para ver os apps dele"
     },
     "catalog": {
       "Notification badges": "Selos de notificação",
@@ -163,8 +163,8 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
   },
   "ro": {
     "strings": {
-      "phoneapps.needsApp": "Deschide această pagină în aplicația PhoneBox ca să vezi aplicațiile dispozitivului",
-      "phoneapps.updateApp": "Actualizează aplicația PhoneBox de pe acest dispozitiv ca să-i vezi aplicațiile"
+      "phoneapps.needsApp": "Deschide această pagină în aplicația NikoDeck ca să vezi aplicațiile dispozitivului",
+      "phoneapps.updateApp": "Actualizează aplicația NikoDeck de pe acest dispozitiv ca să-i vezi aplicațiile"
     },
     "catalog": {
       "Notification badges": "Insigne de notificare",
@@ -185,8 +185,8 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
   },
   "nl": {
     "strings": {
-      "phoneapps.needsApp": "Open deze pagina in de PhoneBox-app om de apps van het apparaat te zien",
-      "phoneapps.updateApp": "Werk de PhoneBox-app op dit apparaat bij om zijn apps te zien"
+      "phoneapps.needsApp": "Open deze pagina in de NikoDeck-app om de apps van het apparaat te zien",
+      "phoneapps.updateApp": "Werk de NikoDeck-app op dit apparaat bij om zijn apps te zien"
     },
     "catalog": {
       "Notification badges": "Meldingsbadges",
@@ -207,8 +207,8 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
   },
   "pl": {
     "strings": {
-      "phoneapps.needsApp": "Otwórz tę stronę w aplikacji PhoneBox, aby zobaczyć aplikacje urządzenia",
-      "phoneapps.updateApp": "Zaktualizuj aplikację PhoneBox na tym urządzeniu, aby zobaczyć jego aplikacje"
+      "phoneapps.needsApp": "Otwórz tę stronę w aplikacji NikoDeck, aby zobaczyć aplikacje urządzenia",
+      "phoneapps.updateApp": "Zaktualizuj aplikację NikoDeck na tym urządzeniu, aby zobaczyć jego aplikacje"
     },
     "catalog": {
       "Notification badges": "Plakietki powiadomień",
@@ -229,8 +229,8 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
   },
   "ru": {
     "strings": {
-      "phoneapps.needsApp": "Откройте эту страницу в приложении PhoneBox, чтобы увидеть приложения устройства",
-      "phoneapps.updateApp": "Обновите приложение PhoneBox на этом устройстве, чтобы увидеть его приложения"
+      "phoneapps.needsApp": "Откройте эту страницу в приложении NikoDeck, чтобы увидеть приложения устройства",
+      "phoneapps.updateApp": "Обновите приложение NikoDeck на этом устройстве, чтобы увидеть его приложения"
     },
     "catalog": {
       "Notification badges": "Значки уведомлений",
@@ -251,8 +251,8 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
   },
   "el": {
     "strings": {
-      "phoneapps.needsApp": "Άνοιξε αυτή τη σελίδα στην εφαρμογή PhoneBox για να δεις τις εφαρμογές της συσκευής",
-      "phoneapps.updateApp": "Ενημέρωσε την εφαρμογή PhoneBox σε αυτή τη συσκευή για να δεις τις εφαρμογές της"
+      "phoneapps.needsApp": "Άνοιξε αυτή τη σελίδα στην εφαρμογή NikoDeck για να δεις τις εφαρμογές της συσκευής",
+      "phoneapps.updateApp": "Ενημέρωσε την εφαρμογή NikoDeck σε αυτή τη συσκευή για να δεις τις εφαρμογές της"
     },
     "catalog": {
       "Notification badges": "Σήματα ειδοποιήσεων",
@@ -273,8 +273,8 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
   },
   "vi": {
     "strings": {
-      "phoneapps.needsApp": "Mở trang này trong ứng dụng PhoneBox để xem các ứng dụng của thiết bị",
-      "phoneapps.updateApp": "Cập nhật ứng dụng PhoneBox trên thiết bị này để xem các ứng dụng của nó"
+      "phoneapps.needsApp": "Mở trang này trong ứng dụng NikoDeck để xem các ứng dụng của thiết bị",
+      "phoneapps.updateApp": "Cập nhật ứng dụng NikoDeck trên thiết bị này để xem các ứng dụng của nó"
     },
     "catalog": {
       "Notification badges": "Huy hiệu thông báo",
@@ -295,8 +295,8 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
   },
   "zh": {
     "strings": {
-      "phoneapps.needsApp": "在 PhoneBox 应用中打开此页面，即可查看设备上的应用",
-      "phoneapps.updateApp": "在此设备上更新 PhoneBox 应用，即可查看其应用"
+      "phoneapps.needsApp": "在 NikoDeck 应用中打开此页面，即可查看设备上的应用",
+      "phoneapps.updateApp": "在此设备上更新 NikoDeck 应用，即可查看其应用"
     },
     "catalog": {
       "Notification badges": "通知角标",
@@ -317,8 +317,8 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
   },
   "ja": {
     "strings": {
-      "phoneapps.needsApp": "デバイスのアプリを表示するには、このページを PhoneBox アプリで開いてください",
-      "phoneapps.updateApp": "アプリを表示するには、このデバイスの PhoneBox アプリを更新してください"
+      "phoneapps.needsApp": "デバイスのアプリを表示するには、このページを NikoDeck アプリで開いてください",
+      "phoneapps.updateApp": "アプリを表示するには、このデバイスの NikoDeck アプリを更新してください"
     },
     "catalog": {
       "Notification badges": "通知バッジ",
@@ -339,8 +339,8 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
   },
   "ko": {
     "strings": {
-      "phoneapps.needsApp": "기기의 앱을 보려면 PhoneBox 앱에서 이 페이지를 여세요",
-      "phoneapps.updateApp": "앱을 보려면 이 기기의 PhoneBox 앱을 업데이트하세요"
+      "phoneapps.needsApp": "기기의 앱을 보려면 NikoDeck 앱에서 이 페이지를 여세요",
+      "phoneapps.updateApp": "앱을 보려면 이 기기의 NikoDeck 앱을 업데이트하세요"
     },
     "catalog": {
       "Notification badges": "알림 배지",
@@ -361,8 +361,8 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
   },
   "id": {
     "strings": {
-      "phoneapps.needsApp": "Buka halaman ini di aplikasi PhoneBox untuk melihat aplikasi perangkat",
-      "phoneapps.updateApp": "Perbarui aplikasi PhoneBox di perangkat ini untuk melihat aplikasinya"
+      "phoneapps.needsApp": "Buka halaman ini di aplikasi NikoDeck untuk melihat aplikasi perangkat",
+      "phoneapps.updateApp": "Perbarui aplikasi NikoDeck di perangkat ini untuk melihat aplikasinya"
     },
     "catalog": {
       "Notification badges": "Lencana notifikasi",
@@ -383,8 +383,8 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
   },
   "th": {
     "strings": {
-      "phoneapps.needsApp": "เปิดหน้านี้ในแอป PhoneBox เพื่อดูแอปของอุปกรณ์",
-      "phoneapps.updateApp": "อัปเดตแอป PhoneBox บนอุปกรณ์นี้เพื่อดูแอปของอุปกรณ์"
+      "phoneapps.needsApp": "เปิดหน้านี้ในแอป NikoDeck เพื่อดูแอปของอุปกรณ์",
+      "phoneapps.updateApp": "อัปเดตแอป NikoDeck บนอุปกรณ์นี้เพื่อดูแอปของอุปกรณ์"
     },
     "catalog": {
       "Notification badges": "ป้ายการแจ้งเตือน",
@@ -405,8 +405,8 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
   },
   "uk": {
     "strings": {
-      "phoneapps.needsApp": "Відкрийте цю сторінку в застосунку PhoneBox, щоб побачити застосунки пристрою",
-      "phoneapps.updateApp": "Оновіть застосунок PhoneBox на цьому пристрої, щоб побачити його застосунки"
+      "phoneapps.needsApp": "Відкрийте цю сторінку в застосунку NikoDeck, щоб побачити застосунки пристрою",
+      "phoneapps.updateApp": "Оновіть застосунок NikoDeck на цьому пристрої, щоб побачити його застосунки"
     },
     "catalog": {
       "Notification badges": "Значки сповіщень",
@@ -427,8 +427,8 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
   },
   "hi": {
     "strings": {
-      "phoneapps.needsApp": "डिवाइस के ऐप देखने के लिए यह पेज PhoneBox ऐप में खोलें",
-      "phoneapps.updateApp": "इसके ऐप देखने के लिए इस डिवाइस पर PhoneBox ऐप अपडेट करें"
+      "phoneapps.needsApp": "डिवाइस के ऐप देखने के लिए यह पेज NikoDeck ऐप में खोलें",
+      "phoneapps.updateApp": "इसके ऐप देखने के लिए इस डिवाइस पर NikoDeck ऐप अपडेट करें"
     },
     "catalog": {
       "Notification badges": "सूचना बैज",
@@ -449,8 +449,8 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
   },
   "cs": {
     "strings": {
-      "phoneapps.needsApp": "Otevřete tuto stránku v aplikaci PhoneBox, abyste viděli aplikace zařízení",
-      "phoneapps.updateApp": "Aktualizujte aplikaci PhoneBox v tomto zařízení, abyste viděli jeho aplikace"
+      "phoneapps.needsApp": "Otevřete tuto stránku v aplikaci NikoDeck, abyste viděli aplikace zařízení",
+      "phoneapps.updateApp": "Aktualizujte aplikaci NikoDeck v tomto zařízení, abyste viděli jeho aplikace"
     },
     "catalog": {
       "Notification badges": "Odznaky oznámení",
@@ -471,8 +471,8 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
   },
   "ar": {
     "strings": {
-      "phoneapps.needsApp": "افتح هذه الصفحة في تطبيق PhoneBox لرؤية تطبيقات الجهاز",
-      "phoneapps.updateApp": "حدّث تطبيق PhoneBox على هذا الجهاز لرؤية تطبيقاته"
+      "phoneapps.needsApp": "افتح هذه الصفحة في تطبيق NikoDeck لرؤية تطبيقات الجهاز",
+      "phoneapps.updateApp": "حدّث تطبيق NikoDeck على هذا الجهاز لرؤية تطبيقاته"
     },
     "catalog": {
       "Notification badges": "شارات الإشعارات",
@@ -493,8 +493,8 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
   },
   "zh-Hant": {
     "strings": {
-      "phoneapps.needsApp": "在 PhoneBox 應用程式中開啟此頁面，即可查看裝置上的應用程式",
-      "phoneapps.updateApp": "在此裝置上更新 PhoneBox 應用程式，即可查看它的應用程式"
+      "phoneapps.needsApp": "在 NikoDeck 應用程式中開啟此頁面，即可查看裝置上的應用程式",
+      "phoneapps.updateApp": "在此裝置上更新 NikoDeck 應用程式，即可查看它的應用程式"
     },
     "catalog": {
       "Notification badges": "通知標記",
@@ -515,8 +515,8 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
   },
   "fa": {
     "strings": {
-      "phoneapps.needsApp": "برای دیدن برنامه‌های این دستگاه، این صفحه را در برنامه PhoneBox باز کنید",
-      "phoneapps.updateApp": "برای دیدن برنامه‌های این دستگاه، برنامه PhoneBox را به‌روزرسانی کنید"
+      "phoneapps.needsApp": "برای دیدن برنامه‌های این دستگاه، این صفحه را در برنامه NikoDeck باز کنید",
+      "phoneapps.updateApp": "برای دیدن برنامه‌های این دستگاه، برنامه NikoDeck را به‌روزرسانی کنید"
     },
     "catalog": {
       "Notification badges": "نشان‌های اعلان",

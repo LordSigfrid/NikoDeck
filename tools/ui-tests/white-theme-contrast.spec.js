@@ -147,7 +147,7 @@ test('the GitHub stars widget keeps its text readable on the white theme', async
   await page.evaluate(() => localStorage.setItem('pb-demo-config', JSON.stringify({
     night: { enabled: false }, shortcuts: [], display: { theme: 'white' },
     pages: [{ id: 'p', title: 'P', widgets: [{ id: 'gs', type: 'github-stars', x: 0, y: 0, w: 6, h: 6,
-      options: { repos: ['ersinkoc/phonebox', 'someone/missing-repo', 'someone/brand-new'] } }] }],
+      options: { repos: ['LordSigfrid/NikoDeck', 'someone/missing-repo', 'someone/brand-new'] } }] }],
   })));
   await page.goto('/panel/');
   await expect(page.locator('body')).toHaveAttribute('data-theme', 'white');

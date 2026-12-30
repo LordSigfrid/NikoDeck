@@ -1,4 +1,4 @@
-// PhoneBox interface translations for the settings page's Light / Dark color scheme choice. See docs/DEVELOPMENT.md for the locale checks.
+// NikoDeck interface translations for the settings page's Light / Dark color scheme choice. See docs/DEVELOPMENT.md for the locale checks.
 // Loads after locale-zz-night.js and uses its deep merge, for the same reason (check-release.py parses the literal below).
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
   "en": {

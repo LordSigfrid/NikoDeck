@@ -1,5 +1,5 @@
 'use strict';
-// PhoneBox interface translations for the TrueNAS widget and its settings (docs/TRUENAS.md). The settings card shares the
+// NikoDeck interface translations for the TrueNAS widget and its settings (docs/TRUENAS.md). The settings card shares the
 // Klipper printers' field labels and the Bambu Lab printers' certificate strings (locale-zz-klipper.js, locale-zz-bambu.js).
 // See docs/DEVELOPMENT.md for the locale checks.
 // Loads after locale-zz-night.js and uses its deep merge (check-release.py parses the literal below).

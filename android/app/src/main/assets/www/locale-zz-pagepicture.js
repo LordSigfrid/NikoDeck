@@ -1,5 +1,5 @@
 'use strict';
-// PhoneBox interface translations for a page's photo background: its source (the Photo frame's pictures or a picture
+// NikoDeck interface translations for a page's photo background: its source (the Photo frame's pictures or a picture
 // for this page only), its blur and the picture's crop (docs/APPEARANCE.md, #1328). See docs/DEVELOPMENT.md for the locale checks.
 // Loads after locale-zz-night.js and uses its deep merge (check-release.py parses the literal below).
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {

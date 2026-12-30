@@ -11,7 +11,7 @@ namespace PhoneBox.Agent;
 /// the session only. From the session's own process the parents are followed up to the first one with a window: the
 /// terminal, or the editor of an extension session. An editor has one process for all its windows, so the one whose title
 /// names the session's project is taken. On macOS the windows are found and raised through System Events, which needs the
-/// Accessibility permission for PhoneBoxAgent (the same one Press keys needs). On Linux they are found and raised through
+/// Accessibility permission for NikoDeck (the same one Press keys needs). On Linux they are found and raised through
 /// xdotool, under X11 only.
 /// </summary>
 internal static class SessionWindow

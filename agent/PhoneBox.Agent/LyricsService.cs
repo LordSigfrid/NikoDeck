@@ -41,7 +41,7 @@ public sealed partial class LyricsService : IDisposable
     internal const long FirstBackoffMs = 60_000, MaxBackoffMs = 30 * 60_000;
     /// <summary>
     /// The pause after LRCLIB could not be reached at all (a timeout, a lost connection): shorter than after a refusal,
-    /// because nothing asked PhoneBox to slow down and a slow route often works again on the next try (#2111).
+    /// because nothing asked NikoDeck to slow down and a slow route often works again on the next try (#2111).
     /// </summary>
     internal const long FirstNetworkBackoffMs = 15_000, MaxNetworkBackoffMs = 5 * 60_000;
     /// <summary>How long one request may take: a search answer can still be arriving after 10 s on a slow route (#2111).</summary>
@@ -74,7 +74,7 @@ public sealed partial class LyricsService : IDisposable
             MaxResponseContentBufferSize = 2 * 1024 * 1024, // a song's lyrics are a few KB; a search answer is a short list
         };
         // LRCLIB asks clients to say who they are
-        _http.DefaultRequestHeaders.UserAgent.ParseAdd($"PhoneBox/{AppPaths.Version} (+https://github.com/ersinkoc/phonebox)");
+        _http.DefaultRequestHeaders.UserAgent.ParseAdd($"NikoDeck/{AppPaths.Version} (+https://github.com/LordSigfrid/NikoDeck)");
     }
 
     /// <summary>

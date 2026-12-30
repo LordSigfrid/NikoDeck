@@ -1,9 +1,9 @@
 /**
- * PhoneBox bridge for DeepSeek Harness.
+ * NikoDeck bridge for DeepSeek Harness.
  *
  * Registers an `approval/request` answerer that races two surfaces for one decision:
  *   - the computer's own DSH approval UI (the downstream GUI answerer, reached through `next()`), and
- *   - a paired PhoneBox phone (POST /api/hooks/dsh/permission, which shows an Allow / Deny card).
+ *   - a paired NikoDeck phone (POST /api/hooks/dsh/permission, which shows an Allow / Deny card).
  * Whoever answers first wins; the loser's card is withdrawn so it does not linger.
  *
  * DSH's approval seam carries no tool arguments, so the phone card shows the tool and the reason DSH gives for asking.
@@ -20,8 +20,8 @@ import { homedir } from 'node:os'
 import { join } from 'node:path'
 
 const DEFAULT_CONFIG = {
-  // Empty = read the agent's dsh-bridge.json from the PhoneBox config folder before each request, so a changed
-  // PhoneBox port keeps working. A non-empty value pins a fixed address (for development or another machine).
+  // Empty = read the agent's dsh-bridge.json from the NikoDeck config folder before each request, so a changed
+  // NikoDeck port keeps working. A non-empty value pins a fixed address (for development or another machine).
   phoneboxUrl: '',
   timeoutMs: 80000,
   answerTools: [],
@@ -37,9 +37,9 @@ function discoveryFile(cfg) {
   if (typeof cfg.endpointFile === 'string' && cfg.endpointFile.trim()) return cfg.endpointFile.trim()
   const home = homedir()
   let dir
-  if (process.platform === 'win32') dir = join(process.env.APPDATA || join(home, 'AppData', 'Roaming'), 'PhoneBox')
-  else if (process.platform === 'darwin') dir = join(home, 'Library', 'Application Support', 'PhoneBox')
-  else dir = join(process.env.XDG_CONFIG_HOME || join(home, '.config'), 'PhoneBox')
+  if (process.platform === 'win32') dir = join(process.env.APPDATA || join(home, 'AppData', 'Roaming'), 'NikoDeck')
+  else if (process.platform === 'darwin') dir = join(home, 'Library', 'Application Support', 'NikoDeck')
+  else dir = join(process.env.XDG_CONFIG_HOME || join(home, '.config'), 'NikoDeck')
   return join(dir, 'dsh-bridge.json')
 }
 
@@ -81,7 +81,7 @@ export function apply(ctx, config = {}) {
 
   ctx.effect(() => {
     // Phone reachability, owned by this plugin instance rather than module state. While the phone is known unreachable
-    // the phone leg is bypassed, so a stopped PhoneBox costs one socket attempt per cooldown window instead of one per
+    // the phone leg is bypassed, so a stopped NikoDeck costs one socket attempt per cooldown window instead of one per
     // approval; the computer UI alone decides, which is exactly `dualPrompt: false` behaviour for that window.
     let phoneDownUntil = 0
     let phoneDownLogged = false
@@ -98,13 +98,13 @@ export function apply(ctx, config = {}) {
       if (phoneDownLogged) return
       phoneDownLogged = true
       console.warn(
-        `${LOG_PREFIX} PhoneBox at ${base} is unreachable (${describeFailure(error)}); `
+        `${LOG_PREFIX} NikoDeck at ${base} is unreachable (${describeFailure(error)}); `
         + `approvals fall back to the computer UI for the next ${cooldownMs}ms.`,
       )
     }
 
     const notePhoneAnswered = (base) => {
-      if (phoneDownLogged) console.warn(`${LOG_PREFIX} PhoneBox at ${phoneDownBase || base} is reachable again.`)
+      if (phoneDownLogged) console.warn(`${LOG_PREFIX} NikoDeck at ${phoneDownBase || base} is reachable again.`)
       phoneDownUntil = 0
       phoneDownLogged = false
       phoneDownBase = ''

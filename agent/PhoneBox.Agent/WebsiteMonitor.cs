@@ -289,7 +289,7 @@ public sealed class WebsiteMonitor(ConfigStore config, ILogger<WebsiteMonitor> l
             },
         };
         var http = new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(15) };
-        http.DefaultRequestHeaders.UserAgent.ParseAdd("PhoneBox/" + AppPaths.Version);
+        http.DefaultRequestHeaders.UserAgent.ParseAdd("NikoDeck/" + AppPaths.Version);
         return http;
     }
 

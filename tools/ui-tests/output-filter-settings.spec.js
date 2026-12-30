@@ -1,4 +1,4 @@
-// Settings › Control Deck › Audio outputs shown in PhoneBox (#2091): controls.hiddenOutputs leaves outputs out of the audio
+// Settings › Control Deck › Audio outputs shown in NikoDeck (#2091): controls.hiddenOutputs leaves outputs out of the audio
 // widgets' lists; the default output, an application's output and a device picked on a widget keep working.
 const { test, expect } = require('@playwright/test');
 

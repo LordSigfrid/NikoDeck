@@ -1,10 +1,10 @@
 [Desktop Entry]
 Type=Application
-Name=PhoneBox
+Name=NikoDeck
 GenericName=Phone desk panel
-Comment=Open the PhoneBox settings in the browser
-Exec=/usr/bin/phonebox-agent --open-settings
-Icon=phonebox
+Comment=Open the NikoDeck settings in the browser
+Exec=/usr/bin/nikodeck-agent --open-settings
+Icon=nikodeck
 Terminal=false
 Categories=Utility;
 Keywords=Android;phone;panel;adb;

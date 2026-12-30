@@ -1,5 +1,5 @@
 'use strict';
-// PhoneBox interface translations for Display brightness: Follow the room's light (discussion 2703).
+// NikoDeck interface translations for Display brightness: Follow the room's light (discussion 2703).
 // Loads after locale-zz-night.js and uses its deep merge (check-release.py parses the literal below).
 window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData || {}, {
   "tr": {"catalog":{"Follow the room's light (the phone's light sensor)":"Odanın ışığını izle (telefonun ışık sensörü)","Lowest brightness (%)":"En düşük parlaklık (%)","Highest brightness (%)":"En yüksek parlaklık (%)"},"panel":{"Follows the room's light":"Odanın ışığını izliyor","This phone gives no light reading":"Bu telefon ışık ölçümü vermiyor"}},

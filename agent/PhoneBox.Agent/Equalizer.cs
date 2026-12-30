@@ -129,7 +129,7 @@ internal sealed class RealEqualizerSystem : IEqualizerSystem
 
 /// <summary>
 /// A ten-band graphic equalizer for everything the computer plays (Linux with PipeWire). It runs a PipeWire filter chain
-/// of peaking filters as a sound output named "PhoneBox EQ", plays that into the output that was the default before,
+/// of peaking filters as a sound output named "NikoDeck EQ", plays that into the output that was the default before,
 /// and makes it the default; a band's gain is changed while the sound plays (pw-cli), so nothing restarts when a fader
 /// moves. Windows and macOS have no such sound server: the widget says so instead of drawing faders that do nothing.
 /// </summary>
@@ -453,7 +453,7 @@ public sealed class AudioEqualizer
             }
         var tgt = target is null || target.Any(char.IsControl) ? "" : $" target.object = \"{target.Replace("\\", "\\\\").Replace("\"", "\\\"")}\"";
         return $$"""
-            # Written by PhoneBox for its Equalizer widget; it is rewritten whenever the equalizer starts.
+            # Written by NikoDeck for its Equalizer widget; it is rewritten whenever the equalizer starts.
             context.properties = { log.level = 0 }
             context.spa-libs = {
                 audio.convert.* = audioconvert/libspa-audioconvert
@@ -466,8 +466,8 @@ public sealed class AudioEqualizer
                 { name = libpipewire-module-adapter }
                 { name = libpipewire-module-filter-chain
                   args = {
-                    node.description = "PhoneBox EQ"
-                    media.name = "PhoneBox EQ"
+                    node.description = "NikoDeck EQ"
+                    media.name = "NikoDeck EQ"
                     filter.graph = {
                         nodes = [
                             {{string.Join("\n                ", nodes)}}

@@ -18,7 +18,7 @@ object PairingClipboard {
         class Link(val link: AgentLink.PairLink) : Result
         /** Nothing readable on the clipboard. */
         data object Empty : Result
-        /** Text, but not one complete PhoneBox pairing link. */
+        /** Text, but not one complete NikoDeck pairing link. */
         data object NotALink : Result
     }
 
@@ -40,14 +40,14 @@ object PairingClipboard {
     /**
      * The parser ignores what it does not know and lets a later field win, so two links joined with `&` would show only
      * the second computer. Exactly one `://` and no field name twice, checked on the very component the parser reads
-     * (the fragment of the https link, the query of the phonebox link), keeps the text to the one link it looks like.
+     * (the fragment of the https link, the query of the nikodeck link), keeps the text to the one link it looks like.
      */
     private fun isOneLink(text: String): Boolean {
         if (text.indexOf("://") != text.lastIndexOf("://")) return false
         val uri = Uri.parse(text)
         val raw = when (uri.scheme) {
             "https" -> uri.encodedFragment
-            "phonebox" -> uri.encodedQuery
+            "nikodeck" -> uri.encodedQuery
             else -> null
         } ?: return false
         val names = raw.split('&').mapNotNull { part -> part.substringBefore('=', "").takeIf { it.isNotEmpty() } }

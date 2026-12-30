@@ -35,7 +35,7 @@ public sealed record QuotaProvider(string Id, string Name, string Plan, IReadOnl
 ///  - Antigravity: a running local server, or the signed-in agy CLI's structured /usage command.
 ///  - Grok: cli-chat-proxy.grok.com with a live xAI bearer from ~/.grok/auth.json (GROK_HOME overrides that folder).
 ///    A Grok Build cursor::session is not sent there. grok usage --json reads that sign-in only when
-///    Settings turns it on. PhoneBox does not refresh either token.
+///    Settings turns it on. NikoDeck does not refresh either token.
 ///  - Ollama: ollama.com/api/balance with the API key in OLLAMA_API_KEY, only while a page shows Ollama quotas.
 ///  - Z.ai: api.z.ai/api/monitor/usage/quota/limit with the API key in ZAI_API_KEY, only while a page shows Z.ai quotas.
 ///  - MiniMax: the Token Plan usage endpoint of the key's own site (MINIMAX_API_KEY, or MINIMAX_CN_API_KEY for the
@@ -73,7 +73,7 @@ public sealed partial class QuotaMonitor(ConfigStore config, ILogger<QuotaMonito
     private static HttpClient NewHttpClient(HttpMessageHandler handler)
     {
         var http = new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(15) };
-        http.DefaultRequestHeaders.UserAgent.ParseAdd("PhoneBox/" + AppPaths.Version);
+        http.DefaultRequestHeaders.UserAgent.ParseAdd("NikoDeck/" + AppPaths.Version);
         return http;
     }
 
@@ -149,7 +149,7 @@ public sealed partial class QuotaMonitor(ConfigStore config, ILogger<QuotaMonito
     /// Reads a Claude Code Keychain item. Claude Code saves its sign-in under the user's account name, but an item with
     /// the same service can also exist under another account (one saved as "unknown" that holds only MCP sign-ins,
     /// #994), and <c>security</c> without <c>-a</c> returns whichever it finds first. So the user's own item is read
-    /// first; without one, the read is the one PhoneBox always made. Both are the same macOS user's items.
+    /// first; without one, the read is the one NikoDeck always made. Both are the same macOS user's items.
     /// </summary>
     internal static string? ReadKeychainItem(string service, string user, Func<string[], string?> run)
     {

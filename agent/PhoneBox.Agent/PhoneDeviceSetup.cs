@@ -109,7 +109,7 @@ public static class PhoneDeviceSetup
 
         return Save(cfg, version, x => { x.PhoneMic.Enabled = true; x.PhoneMic.ServerPath = serverPath; },
             "Phone mic is on. Connect the phone through adb (USB or Android's wireless debugging); apps pick "
-            + (linuxProblem is null ? "the cable's other end (for VB-CABLE: CABLE Output)" : "\"PhoneBox Mic\"") + " as their microphone.");
+            + (linuxProblem is null ? "the cable's other end (for VB-CABLE: CABLE Output)" : "\"NikoDeck Mic\"") + " as their microphone.");
     }
 
     /// <summary>

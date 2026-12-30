@@ -176,7 +176,7 @@ public sealed class AntigravityHookTests : IDisposable
         Assert.True(approvals.Decide(card.Id, "deny"));
         var reply = JsonSerializer.Serialize(await pending);
         Assert.Contains("\"decision\":\"deny\"", reply);
-        Assert.Contains("Denied from the PhoneBox panel.", reply);
+        Assert.Contains("Denied from the NikoDeck panel.", reply);
     }
 
     [Fact]

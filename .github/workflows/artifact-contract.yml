@@ -25,7 +25,7 @@ jobs:
           for directory in ('apk', 'agents', 'intermediate', 'expected'):
               (root / directory).mkdir()
           # Deliberately invalid APK bytes: this is a CI transfer fixture, never a public release.
-          (root / 'apk/probe.apk').write_bytes(b'PhoneBox artifact transfer fixture\n')
+          (root / 'apk/probe.apk').write_bytes(b'NikoDeck artifact transfer fixture\n')
           for rid in ('win-x64', 'win-arm64', 'linux-x64', 'linux-arm64', 'osx-x64', 'osx-arm64'):
               with zipfile.ZipFile(root / f'agents/probe-{rid}.zip', 'w') as archive:
                   archive.writestr('payload.txt', rid)
@@ -37,7 +37,7 @@ jobs:
                   archive.addfile(payload, io.BytesIO(rid.encode()))
           # the .deb and .rpm (#1935), under their release names' extensions; plain bytes, never installed
           for name in ('probe-linux-x64.deb', 'probe-linux-arm64.deb', 'probe-linux-x86_64.rpm', 'probe-linux-aarch64.rpm'):
-              (root / f'agents/{name}').write_bytes(f'PhoneBox package transfer fixture {name}\n'.encode())
+              (root / f'agents/{name}').write_bytes(f'NikoDeck package transfer fixture {name}\n'.encode())
           (root / 'intermediate/app-debug.apk').write_bytes(b'Must not enter the release directory')
           (root / 'intermediate/config.default.json').write_text('{}')
           files = [*root.glob('apk/*'), *root.glob('agents/*'), root / 'pages/artifact.tar']

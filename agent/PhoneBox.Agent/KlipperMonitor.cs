@@ -277,7 +277,7 @@ public sealed class KlipperMonitor(ConfigStore config, ILogger<KlipperMonitor> l
             },
         };
         var http = new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(6), MaxResponseContentBufferSize = MaxBodyBytes };
-        http.DefaultRequestHeaders.UserAgent.ParseAdd("PhoneBox/" + AppPaths.Version);
+        http.DefaultRequestHeaders.UserAgent.ParseAdd("NikoDeck/" + AppPaths.Version);
         return http;
     }
 

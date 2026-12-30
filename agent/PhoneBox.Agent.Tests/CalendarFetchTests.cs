@@ -258,6 +258,6 @@ public sealed class CalendarFetchTests : IDisposable
         using var monitor = Monitor(handler);
         for (var i = 0; i < 3; i++) Assert.Equal(Ics, await monitor.FetchAsync("https://calendar.example/a.ics", CancellationToken.None));
         Assert.Equal(3, agents.Count);
-        Assert.All(agents, a => Assert.Equal($"PhoneBox/{AppPaths.Version}", a)); // never one more "PhoneBox" per run
+        Assert.All(agents, a => Assert.Equal($"NikoDeck/{AppPaths.Version}", a)); // never one more "NikoDeck" per run
     }
 }
