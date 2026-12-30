@@ -1,6 +1,6 @@
 # Development guide
 
-[Back to PhoneBox](../README.md) · [Installation and connections](SETUP.md) · [User guide](GUIDE.md)
+[Back to NikoDeck](../README.md) · [Installation and connections](SETUP.md) · [User guide](GUIDE.md)
 
 [How it works](#how-it-works) · [Development](#development)
 
@@ -13,7 +13,7 @@ flowchart LR
     UI -->|weather, rates, HN| Web(("Public APIs"))
   end
   subgraph PC["Windows / Linux / macOS"]
-    Agent["PhoneBox agent<br/>(.NET 10)"]
+    Agent["NikoDeck agent<br/>(.NET 10)"]
     Agent --- Mon["System, GPU, media, volume,<br/>processes, sessions, quotas, GitHub"]
     Agent --- Set["Settings page &<br/>layout editor"]
   end
@@ -100,11 +100,11 @@ Or run it in the background, without keeping a terminal open:
 ```
 
 It stops only the agent built in this checkout, never an installed one. Arguments after the action go to the agent; see
-[Isolated agent runs](#isolated-agent-runs) for running it beside an installed PhoneBox. The script doesn't remember them:
+[Isolated agent runs](#isolated-agent-runs) for running it beside an installed NikoDeck. The script doesn't remember them:
 give them again with `restart` and `build`.
 
 
-On macOS or Linux, `./scripts/build.sh` turns a checkout into ready-to-run files in `dist/`: a `.dmg` (PhoneBox.app) on a Mac,
+On macOS or Linux, `./scripts/build.sh` turns a checkout into ready-to-run files in `dist/`: a `.dmg` (NikoDeck.app) on a Mac,
 a `.tar.gz` holding one executable on Linux. Pass a target (`osx-arm64`, `osx-x64`, `linux-x64`, `linux-arm64`) or `all`.
 The Windows `.exe` is built with `build.ps1` on Windows.
 
@@ -162,7 +162,7 @@ when possible, falling back to the top-left corner when no spot fits.
 ### Isolated agent runs
 
 To check a development agent beside an installed one, run it with an isolated settings file and port, for example
-`PhoneBoxAgent.exe --config "D:\test folder\config.json" --port 18765`. Settings and browser checks use
+`NikoDeck.exe --config "D:\test folder\config.json" --port 18765`. Settings and browser checks use
 `http://127.0.0.1:18765/`; restarts preserve these arguments. `--port` wins over the port saved in the settings
 (`"port"`, 8765 by default), gives the agent an instance lock of its own (`--port 8765` too: with the installed agent
 on 8765 it then stops, port taken, so use a free port), and never moves the AI agents' hooks: only the installed agent

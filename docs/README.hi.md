@@ -36,7 +36,7 @@ USB या Wi-Fi से जुड़कर PC की स्थिति, AI क�
 <p align="center">
   <a href="https://ersinkoc.github.io/phonebox/"><b>लाइव डेमो का प्रयास करें</b></a> ·
   <a href="#windows-installer"><b>Windows के लिए डाउनलोड करें</b></a> ·
-  <a href="https://github.com/ersinkoc/phonebox/releases/latest"><b>सभी डाउनलोड</b></a>
+  <a href="https://github.com/LordSigfrid/NikoDeck/releases/latest"><b>सभी डाउनलोड</b></a>
 </p>
 
 <p align="center"><img src="hero-0.6.png" width="900" alt="PhoneBox तीन Android फोनों पर स्वचालन, घर और प्लानर पृष्ठ दिखा रहा है"></p>
@@ -64,7 +64,7 @@ USB या Wi-Fi से जुड़कर PC की स्थिति, AI क�
 
 **Windows 10/11 x64** के लिए, बिना टर्मिनल के:
 
-1. [नवीनतम रिलीज़](https://github.com/ersinkoc/phonebox/releases/latest) खोलें और **Assets** के नीचे `PhoneBox-<version>-win-x64-setup.exe` डाउनलोड करें।
+1. [नवीनतम रिलीज़](https://github.com/LordSigfrid/NikoDeck/releases/latest) खोलें और **Assets** के नीचे `NikoDeck-<version>-win-x64-setup.exe` डाउनलोड करें।
 2. इसे चलाएँ। एडमिनिस्ट्रेटर अधिकारों की ज़रूरत नहीं है। अंत में **Start PhoneBox now** को चुना हुआ रहने दें।
 3. सेटिंग खोलने के लिए घड़ी के पास PhoneBox आइकन पर डबल-क्लिक करें (डिफ़ॉल्ट पता <http://127.0.0.1:8765> है)।
 
@@ -79,18 +79,18 @@ USB या Wi-Fi से जुड़कर PC की स्थिति, AI क�
 Windows 10/11 x64 या Windows 11 ARM64 पर यह कमांड PowerShell में चलाएँ।
 
 ```powershell
-irm https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.ps1 | iex
+irm https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.ps1 | iex
 ```
 
 Linux या macOS पर यह कमांड अपने सामान्य उपयोगकर्ता खाते से चलाएँ।
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.sh | bash
 ```
 
 सेटअप रिलीज़ का चेकसम जाँचता है और सेटिंग पेज खोलता है। यह फ़ोन ऐप को USB से इंस्टॉल भी कर सकता है। सेटिंग और पेयरिंग बनाए रखते हुए अपडेट या मरम्मत के लिए इसे फिर चलाएँ।
 
-> **सिर्फ़ आधिकारिक डाउनलोड:** PhoneBox मुफ़्त है और सिर्फ़ इस रिपॉज़िटरी के [रिलीज़ पेज](https://github.com/ersinkoc/phonebox/releases) पर मिलता है। इसकी कोई दूसरी वेबसाइट नहीं है। एक नकली साइट ने बदला हुआ "PhoneBox" डाउनलोड दिया था। अगर आपने कहीं और से लिया एजेंट चलाया है, तो [SECURITY.md](../SECURITY.md#official-downloads) पढ़ें।
+> **सिर्फ़ आधिकारिक डाउनलोड:** PhoneBox मुफ़्त है और सिर्फ़ इस रिपॉज़िटरी के [रिलीज़ पेज](https://github.com/LordSigfrid/NikoDeck/releases) पर मिलता है। इसकी कोई दूसरी वेबसाइट नहीं है। एक नकली साइट ने बदला हुआ "PhoneBox" डाउनलोड दिया था। अगर आपने कहीं और से लिया एजेंट चलाया है, तो [SECURITY.md](../SECURITY.md#official-downloads) पढ़ें।
 
 ### 2. फोन को जोड़ें
 

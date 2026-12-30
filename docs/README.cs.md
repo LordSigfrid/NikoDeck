@@ -36,7 +36,7 @@ Stav počítače, relace programování s AI, hudba a dotykové ovládání pře
 <p align="center">
   <a href="https://ersinkoc.github.io/phonebox/"><b>Vyzkoušejte živé demo</b></a> ·
   <a href="#windows-installer"><b>Stáhnout pro Windows</b></a> ·
-  <a href="https://github.com/ersinkoc/phonebox/releases/latest"><b>Všechny soubory ke stažení</b></a>
+  <a href="https://github.com/LordSigfrid/NikoDeck/releases/latest"><b>Všechny soubory ke stažení</b></a>
 </p>
 
 <p align="center"><img src="hero-0.6.png" width="900" alt="PhoneBox zobrazující stránky automatizace, domova a plánovače na třech telefonech Android"></p>
@@ -64,7 +64,7 @@ Používejte telefon Android 5.0 nebo novější (doporučeno je Android 6 nebo 
 
 Pro **Windows 10/11 x64**, bez terminálu:
 
-1. Otevřete [nejnovější vydání](https://github.com/ersinkoc/phonebox/releases/latest) a v části **Assets** stáhněte `PhoneBox-<version>-win-x64-setup.exe`.
+1. Otevřete [nejnovější vydání](https://github.com/LordSigfrid/NikoDeck/releases/latest) a v části **Assets** stáhněte `NikoDeck-<version>-win-x64-setup.exe`.
 2. Spusťte ho. Práva správce nejsou potřeba. Na konci nechte zaškrtnuté **Start PhoneBox now**.
 3. Poklepáním na ikonu PhoneBox vedle hodin otevřete nastavení (výchozí adresa je <http://127.0.0.1:8765>).
 
@@ -79,18 +79,18 @@ Instalátor neinstaluje ani aplikaci do telefonu: po připojení telefonu přes 
 Ve Windows 10/11 x64 nebo Windows 11 ARM64 spusťte následující příkaz v PowerShellu.
 
 ```powershell
-irm https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.ps1 | iex
+irm https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.ps1 | iex
 ```
 
 V Linuxu nebo macOS spusťte příkaz pod svým běžným uživatelským účtem.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.sh | bash
 ```
 
 Instalační skript ověří kontrolní součet vydání a otevře nastavení. Umí také nainstalovat mobilní aplikaci přes USB. Opětovným spuštěním aktualizujete nebo opravíte instalaci a zachováte nastavení i spárování.
 
-> **Pouze oficiální soubory:** PhoneBox je zdarma a vydává se jen na [stránce vydání](https://github.com/ersinkoc/phonebox/releases) tohoto repozitáře. Jiný web nemá. Napodobující web nabízel upravený soubor „PhoneBox“. Pokud jste spustili agenta odjinud, přečtěte si [SECURITY.md](../SECURITY.md#official-downloads).
+> **Pouze oficiální soubory:** PhoneBox je zdarma a vydává se jen na [stránce vydání](https://github.com/LordSigfrid/NikoDeck/releases) tohoto repozitáře. Jiný web nemá. Napodobující web nabízel upravený soubor „PhoneBox“. Pokud jste spustili agenta odjinud, přečtěte si [SECURITY.md](../SECURITY.md#official-downloads).
 
 ### 2. Připojení telefonu
 

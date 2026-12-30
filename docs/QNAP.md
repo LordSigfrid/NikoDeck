@@ -1,4 +1,4 @@
-# PhoneBox on a QNAP NAS (Container Station)
+# NikoDeck on a QNAP NAS (Container Station)
 
 [Back to setup](SETUP.md)
 
@@ -20,7 +20,7 @@ The agent is the Linux one (see [What works where](SETUP.md#what-works-where)), 
 
 - A QNAP NAS with Container Station on an x64 or ARM64 CPU. The Linux builds need glibc, so the container is Debian,
   not Alpine.
-- The PhoneBox app on the phone, installed from the [release page](https://github.com/ersinkoc/phonebox/releases/latest).
+- The NikoDeck app on the phone, installed from the [release page](https://github.com/LordSigfrid/NikoDeck/releases/latest).
 - The phone and the NAS on the same network, or both on [Tailscale](https://tailscale.com).
 - SSH on the NAS (**Control Panel › Network & File Services › Telnet / SSH**) with TCP port forwarding allowed, and an
   account that may log in over SSH (an administrator on QTS 5.2): the settings page is reached only through an SSH
@@ -42,8 +42,8 @@ services:
     restart: unless-stopped
     volumes:
       # The parent folder, not .../app: setup.sh renames app to app.old while it installs
-      - /share/Container/phonebox/share:/home/phonebox/.local/share/PhoneBox
-      - /share/Container/phonebox/config:/home/phonebox/.config/PhoneBox
+      - /share/Container/phonebox/share:/home/phonebox/.local/share/NikoDeck
+      - /share/Container/phonebox/config:/home/phonebox/.config/NikoDeck
       # Docker widget only. Gives the agent root-equivalent access to the NAS: read docs/QNAP.md first
       # - /var/run/docker.sock:/var/run/docker.sock
     command:
@@ -58,14 +58,14 @@ services:
         fi
         # setup.sh refuses to run as root, so setup and the agent run as the user phonebox
         id -u phonebox >/dev/null 2>&1 || useradd -m -s /bin/bash phonebox
-        mkdir -p /home/phonebox/.local/share/PhoneBox /home/phonebox/.config/PhoneBox
+        mkdir -p /home/phonebox/.local/share/NikoDeck /home/phonebox/.config/NikoDeck
         chown -R phonebox:phonebox /home/phonebox
-        BIN=/home/phonebox/.local/share/PhoneBox/app/PhoneBoxAgent
+        BIN=/home/phonebox/.local/share/NikoDeck/app/NikoDeck
         if [ ! -x "$$BIN" ]; then
-          su - phonebox -c 'curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash -s -- --yes --no-phone --no-autostart --no-extras --no-start'
+          su - phonebox -c 'curl -fsSL https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.sh | bash -s -- --yes --no-phone --no-autostart --no-extras --no-start'
         fi
         if [ ! -x "$$BIN" ]; then
-          echo "PhoneBoxAgent was not installed in /home/phonebox/.local/share/PhoneBox/app; see the setup output above." >&2
+          echo "NikoDeck was not installed in /home/phonebox/.local/share/NikoDeck/app; see the setup output above." >&2
           exit 1
         fi
         exec su - phonebox -c "exec $$BIN"
@@ -91,13 +91,13 @@ ssh -L 8765:127.0.0.1:8765 <nas-user>@<nas-ip>
 
 Then open <http://127.0.0.1:8765> in a browser on your computer, and close the SSH session when you are done. Keep the
 local port 8765: the agent refuses changes from any other address, so with another port the page loads but cannot
-save. If PhoneBox also runs on your computer it holds that port; quit it while the tunnel is open.
+save. If NikoDeck also runs on your computer it holds that port; quit it while the tunnel is open.
 
 If another program on the NAS has port 8765, setup saves a free port instead on the first start and the container's log
 says which. Use that port, or another one you saved under *Settings › System › Local port*, in all three places: for
 8770, `ssh -L 8770:127.0.0.1:8770 <nas-user>@<nas-ip>` and <http://127.0.0.1:8770>. After **Restart to apply** the open
 tunnel still leads to the old port, so close it and open one to the new port. A port of its own for the NAS also lets
-the tunnel stay open while PhoneBox runs on your computer on 8765. Phones are not affected: they use 8766.
+the tunnel stay open while NikoDeck runs on your computer on 8765. Phones are not affected: they use 8766.
 
 Do not publish port 8765 (or the one you saved) or put a proxy in front of it (an nginx container, for example). That
 gives every device on the network the settings page, and with it a command widget that runs any command on the NAS
@@ -112,7 +112,7 @@ phones have ([Wi-Fi & Tailscale](SETUP.md#wi-fi--tailscale)).
 2. Click **Save**, then **Restart to apply**, wait for the container to start again and reload the page. The line
    next to **Pair a phone over Wi-Fi** says "Listening on port 8766".
 3. Click **Pair a phone over Wi-Fi**, scan the second QR code with the phone's camera, open the link, tap **Open in
-   PhoneBox** and confirm the code the window also shows.
+   NikoDeck** and confirm the code the window also shows.
 
 ### QuFirewall
 
@@ -147,9 +147,9 @@ are listed in [PRIVACY.md](../PRIVACY.md).
 ## Troubleshooting
 
 - **The container stops at once or restarts again and again:** read its log in Container Station. Setup needs the
-  internet on the first start; `PhoneBoxAgent was not installed` means `setup.sh` failed.
+  internet on the first start; `NikoDeck was not installed` means `setup.sh` failed.
 - **`ssh -L` connects, but the page does not load** (`channel … open failed: administratively prohibited`): the NAS's
-  SSH server does not allow port forwarding. Some QTS versions turn it off; the setting belongs to QTS, not PhoneBox.
+  SSH server does not allow port forwarding. Some QTS versions turn it off; the setting belongs to QTS, not NikoDeck.
   Allow TCP forwarding in the NAS's SSH server (`AllowTcpForwarding yes` in its sshd configuration) and restart SSH from
   the Telnet / SSH page. Some QTS versions rewrite that configuration when SSH restarts, so open the tunnel again and
   check that the page loads before pairing. Without forwarding the settings page cannot be reached, and the agent cannot be paired, so

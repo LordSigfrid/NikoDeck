@@ -37,13 +37,13 @@ Windows, Linux et macOS. Sans root, sans compte PhoneBox et sans service cloud.<
 <p align="center">
   <a href="https://ersinkoc.github.io/phonebox/"><b>Essayer la démo</b></a> ·
   <a href="#windows-installer"><b>Télécharger pour Windows</b></a> ·
-  <a href="https://github.com/ersinkoc/phonebox/releases/latest"><b>Tous les téléchargements</b></a> ·
+  <a href="https://github.com/LordSigfrid/NikoDeck/releases/latest"><b>Tous les téléchargements</b></a> ·
   <a href="#démarrage-rapide"><b>Démarrage rapide</b></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/ersinkoc/phonebox/actions/workflows/build.yml"><img src="https://github.com/ersinkoc/phonebox/actions/workflows/build.yml/badge.svg" alt="Statut du build"></a>
-  <a href="https://github.com/ersinkoc/phonebox/releases/latest"><img src="https://img.shields.io/github/v/release/ersinkoc/phonebox?label=release" alt="Dernière version"></a>
+  <a href="https://github.com/LordSigfrid/NikoDeck/releases/latest"><img src="https://img.shields.io/github/v/release/ersinkoc/phonebox?label=release" alt="Dernière version"></a>
   <img src="https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-.NET%2010-512bd4" alt="Windows, Linux, macOS; .NET 10">
   <img src="https://img.shields.io/badge/Android-5%2B-3ddc84" alt="Android 5+">
   <a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="Licence MIT"></a>
@@ -74,7 +74,7 @@ PhoneBox associe une **application Android** plein écran à un léger **agent d
 
 Pour **Windows 10/11 x64**, sans terminal :
 
-1. Ouvrez la [dernière version](https://github.com/ersinkoc/phonebox/releases/latest) et, sous **Assets**, téléchargez `PhoneBox-<version>-win-x64-setup.exe`.
+1. Ouvrez la [dernière version](https://github.com/LordSigfrid/NikoDeck/releases/latest) et, sous **Assets**, téléchargez `NikoDeck-<version>-win-x64-setup.exe`.
 2. Lancez-le. Aucun droit d'administrateur n'est nécessaire. Laissez **Start PhoneBox now** coché à la fin.
 3. Double-cliquez sur l'icône PhoneBox près de l'horloge pour ouvrir les paramètres (par défaut <http://127.0.0.1:8765>).
 
@@ -89,24 +89,24 @@ L'installeur n'installe pas non plus l'app du téléphone : une fois le téléph
 **Windows 10/11 x64 ou Windows 11 ARM64** (PowerShell) :
 
 ```powershell
-irm https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.ps1 | iex
+irm https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.ps1 | iex
 ```
 
 **Linux ou macOS** :
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.sh | bash
 ```
 
 L'installation ouvre les paramètres sur <http://127.0.0.1:8765>. Voir le [guide d'installation](SETUP.md).
 
-> **Téléchargements officiels uniquement :** PhoneBox est gratuit et publié uniquement sur la [page des versions](https://github.com/ersinkoc/phonebox/releases) de ce dépôt. Il n'a pas d'autre site web. Un site imitateur a proposé un téléchargement « PhoneBox » modifié. Si vous avez lancé un agent venant d'ailleurs, consultez [SECURITY.md](../SECURITY.md#official-downloads).
+> **Téléchargements officiels uniquement :** PhoneBox est gratuit et publié uniquement sur la [page des versions](https://github.com/LordSigfrid/NikoDeck/releases) de ce dépôt. Il n'a pas d'autre site web. Un site imitateur a proposé un téléchargement « PhoneBox » modifié. Si vous avez lancé un agent venant d'ailleurs, consultez [SECURITY.md](../SECURITY.md#official-downloads).
 
 ### 2. Connecter le téléphone
 
 | USB | Wi-Fi uniquement |
 |---|---|
-| Activez **Options pour les développeurs → Débogage USB** et branchez le câble. | Installez l'APK depuis la [dernière version](https://github.com/ersinkoc/phonebox/releases/latest), activez **Wi-Fi & Tailscale** et scannez le QR code. |
+| Activez **Options pour les développeurs → Débogage USB** et branchez le câble. | Installez l'APK depuis la [dernière version](https://github.com/LordSigfrid/NikoDeck/releases/latest), activez **Wi-Fi & Tailscale** et scannez le QR code. |
 
 ### 3. Personnaliser
 

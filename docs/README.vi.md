@@ -37,13 +37,13 @@ Windows, Linux và macOS. Không cần root, tài khoản PhoneBox hay dịch v�
 <p align="center">
   <a href="https://ersinkoc.github.io/phonebox/"><b>Dùng thử bản demo trực tiếp</b></a> ·
   <a href="#windows-installer"><b>Tải xuống cho Windows</b></a> ·
-  <a href="https://github.com/ersinkoc/phonebox/releases/latest"><b>Tất cả bản tải xuống</b></a> ·
+  <a href="https://github.com/LordSigfrid/NikoDeck/releases/latest"><b>Tất cả bản tải xuống</b></a> ·
   <a href="#bắt-đầu-nhanh"><b>Bắt đầu nhanh</b></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/ersinkoc/phonebox/actions/workflows/build.yml"><img src="https://github.com/ersinkoc/phonebox/actions/workflows/build.yml/badge.svg" alt="Trạng thái bản dựng"></a>
-  <a href="https://github.com/ersinkoc/phonebox/releases/latest"><img src="https://img.shields.io/github/v/release/ersinkoc/phonebox?label=release" alt="Bản phát hành mới nhất"></a>
+  <a href="https://github.com/LordSigfrid/NikoDeck/releases/latest"><img src="https://img.shields.io/github/v/release/ersinkoc/phonebox?label=release" alt="Bản phát hành mới nhất"></a>
   <img src="https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-.NET%2010-512bd4" alt="Windows, Linux, macOS; .NET 10">
   <img src="https://img.shields.io/badge/Android-5%2B-3ddc84" alt="Android 5+">
   <a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="Giấy phép MIT"></a>
@@ -81,7 +81,7 @@ Bạn cần một chiếc **điện thoại Android 5+** (khuyến nghị Androi
 
 Dành cho **Windows 10/11 x64**, không cần terminal:
 
-1. Mở [bản phát hành mới nhất](https://github.com/ersinkoc/phonebox/releases/latest) và tải `PhoneBox-<version>-win-x64-setup.exe` trong mục **Assets**.
+1. Mở [bản phát hành mới nhất](https://github.com/LordSigfrid/NikoDeck/releases/latest) và tải `NikoDeck-<version>-win-x64-setup.exe` trong mục **Assets**.
 2. Chạy tệp đó. Không cần quyền quản trị viên. Ở bước cuối, giữ nguyên dấu chọn **Start PhoneBox now**.
 3. Nhấp đúp vào biểu tượng PhoneBox cạnh đồng hồ để mở trang cài đặt (mặc định là <http://127.0.0.1:8765>).
 
@@ -96,13 +96,13 @@ Trình cài đặt cũng không cài ứng dụng trên điện thoại: khi đ�
 **Windows 10/11 x64 hoặc Windows 11 ARM64** — dán vào một cửa sổ PowerShell thông thường:
 
 ```powershell
-irm https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.ps1 | iex
+irm https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.ps1 | iex
 ```
 
 **Linux hoặc macOS** — chạy bằng tài khoản người dùng của chính bạn:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.sh | bash
 ```
 
 Trình cài đặt sẽ tải bản phát hành mới nhất, kiểm tra mã băm SHA-256 của nó, đề xuất các thành phần phụ thuộc còn thiếu và tùy chọn khởi động cùng lúc đăng nhập, rồi mở trang cài đặt tại <http://127.0.0.1:8765>. Nó cũng có thể cài ứng dụng Android qua USB.
@@ -115,13 +115,13 @@ Chạy lại trình cài đặt để cập nhật hoặc sửa chữa bản cà
 Hãy đọc các script trước khi chạy chúng: [Windows](../setup.ps1) · [Linux/macOS](../setup.sh).
 [Hướng dẫn cài đặt](SETUP.md) bao gồm các tùy chọn, thành phần phụ thuộc, đường dẫn cài đặt, khắc phục sự cố và gỡ cài đặt.
 
-> **Chỉ tải bản chính thức:** PhoneBox miễn phí và chỉ được phát hành trên [trang phát hành](https://github.com/ersinkoc/phonebox/releases) của kho mã này. PhoneBox không có trang web nào khác. Một trang giả mạo đã đưa ra bản tải "PhoneBox" bị sửa đổi. Nếu bạn đã chạy tác nhân lấy từ nơi khác, hãy đọc [SECURITY.md](../SECURITY.md#official-downloads).
+> **Chỉ tải bản chính thức:** PhoneBox miễn phí và chỉ được phát hành trên [trang phát hành](https://github.com/LordSigfrid/NikoDeck/releases) của kho mã này. PhoneBox không có trang web nào khác. Một trang giả mạo đã đưa ra bản tải "PhoneBox" bị sửa đổi. Nếu bạn đã chạy tác nhân lấy từ nơi khác, hãy đọc [SECURITY.md](../SECURITY.md#official-downloads).
 
 ### 2. Kết nối điện thoại
 
 | USB | Chỉ Wi-Fi |
 |---|---|
-| Bật **Tùy chọn nhà phát triển → Gỡ lỗi USB**, cắm cáp dữ liệu và chấp nhận lời nhắc cấp quyền trên điện thoại. Để trình cài đặt cài ứng dụng, hoặc dùng **Cài ứng dụng điện thoại** trong **Cài đặt → Chung → Kết nối điện thoại** (hiển thị khi điện thoại chưa có ứng dụng). | Cài APK từ [bản phát hành mới nhất](https://github.com/ersinkoc/phonebox/releases/latest). Wi-Fi mặc định đang tắt: mở trang cài đặt (biểu tượng khay hệ thống, hoặc `http://127.0.0.1:8765`), bật **Chung → Wi-Fi & Tailscale → Để điện thoại kết nối mà không cần cáp USB**, bấm **Lưu**, rồi bấm **Khởi động lại để áp dụng** ở phía trên. Chọn **Ghép nối điện thoại qua Wi-Fi**, quét mã QR ghép nối và xác nhận mã kiểm tra trùng khớp. |
+| Bật **Tùy chọn nhà phát triển → Gỡ lỗi USB**, cắm cáp dữ liệu và chấp nhận lời nhắc cấp quyền trên điện thoại. Để trình cài đặt cài ứng dụng, hoặc dùng **Cài ứng dụng điện thoại** trong **Cài đặt → Chung → Kết nối điện thoại** (hiển thị khi điện thoại chưa có ứng dụng). | Cài APK từ [bản phát hành mới nhất](https://github.com/LordSigfrid/NikoDeck/releases/latest). Wi-Fi mặc định đang tắt: mở trang cài đặt (biểu tượng khay hệ thống, hoặc `http://127.0.0.1:8765`), bật **Chung → Wi-Fi & Tailscale → Để điện thoại kết nối mà không cần cáp USB**, bấm **Lưu**, rồi bấm **Khởi động lại để áp dụng** ở phía trên. Chọn **Ghép nối điện thoại qua Wi-Fi**, quét mã QR ghép nối và xác nhận mã kiểm tra trùng khớp. |
 | Đánh thức và mở bảng điều khiển khi kết nối; hỗ trợ cập nhật ứng dụng qua adb. | Không cần adb hay tùy chọn nhà phát triển; chạm vào thông báo cập nhật trên bảng điều khiển để cập nhật ứng dụng qua Wi-Fi. |
 
 Ứng dụng điện thoại không có trên bất kỳ cửa hàng ứng dụng nào; nó chỉ được cung cấp qua các bản phát hành của kho này. Nó chạy trên Android 5.0
@@ -139,7 +139,7 @@ Vuốt, chạm vào các chấm chỉ trang hoặc dùng phím âm lượng củ
 <details>
 <summary><b>Các cách cài đặt khác</b></summary>
 
-- **Tải thủ công:** giải nén agent dành cho hệ điều hành của bạn từ [trang phát hành](https://github.com/ersinkoc/phonebox/releases/latest)
+- **Tải thủ công:** giải nén agent dành cho hệ điều hành của bạn từ [trang phát hành](https://github.com/LordSigfrid/NikoDeck/releases/latest)
   và chạy nó. Cài APK lên điện thoại. Mã kiểm tra và thông tin nguồn gốc bản dựng đi kèm với các tệp của bản phát hành.
 - **Scoop (Windows):**
 

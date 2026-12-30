@@ -44,7 +44,7 @@ case "$mode" in
   <key>CFBundleDisplayName</key><string>NikoDeck</string>
   <key>CFBundleIdentifier</key><string>com.lordsigfrid.nikodeck.agent</string>
   <key>CFBundleExecutable</key><string>NikoDeck</string>
-  <key>CFBundleIconFile</key><string>NikoDeck</string>
+  <key>CFBundleIconFile</key><string>PhoneBox</string>
   <key>CFBundleVersion</key><string>$version</string>
   <key>CFBundleShortVersionString</key><string>$version</string>
   <key>CFBundlePackageType</key><string>APPL</string>

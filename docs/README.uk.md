@@ -36,7 +36,7 @@
 <p align="center">
   <a href="https://ersinkoc.github.io/phonebox/"><b>Спробувати демонстрацію</b></a> ·
   <a href="#windows-installer"><b>Звантажити для Windows</b></a> ·
-  <a href="https://github.com/ersinkoc/phonebox/releases/latest"><b>Усі завантаження</b></a>
+  <a href="https://github.com/LordSigfrid/NikoDeck/releases/latest"><b>Усі завантаження</b></a>
 </p>
 
 <p align="center"><img src="hero-0.6.png" width="900" alt="PhoneBox показує автоматизацію, домашню сторінку та сторінки планувальника на трьох телефонах Android"></p>
@@ -64,7 +64,7 @@
 
 Для **Windows 10/11 x64**, без термінала:
 
-1. Відкрийте [останній випуск](https://github.com/ersinkoc/phonebox/releases/latest) і в розділі **Assets** звантажте `PhoneBox-<version>-win-x64-setup.exe`.
+1. Відкрийте [останній випуск](https://github.com/LordSigfrid/NikoDeck/releases/latest) і в розділі **Assets** звантажте `NikoDeck-<version>-win-x64-setup.exe`.
 2. Запустіть його. Права адміністратора не потрібні. Наприкінці залиште позначку **Start PhoneBox now**.
 3. Двічі клацніть піктограму PhoneBox біля годинника, щоб відкрити налаштування (типово <http://127.0.0.1:8765>).
 
@@ -79,18 +79,18 @@
 У Windows 10/11 x64 або Windows 11 ARM64 виконайте цю команду в PowerShell.
 
 ```powershell
-irm https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.ps1 | iex
+irm https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.ps1 | iex
 ```
 
 У Linux або macOS виконайте команду від імені свого користувача.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.sh | bash
 ```
 
 Сценарій встановлення перевіряє контрольну суму випуску та відкриває налаштування. Він також може встановити застосунок на телефон через USB. Запустіть його ще раз для оновлення або відновлення зі збереженням налаштувань і сполучень.
 
-> **Лише офіційні завантаження:** PhoneBox безкоштовний і публікується лише на [сторінці випусків](https://github.com/ersinkoc/phonebox/releases) цього репозиторію. Іншого сайту він не має. Сайт-підробка пропонував змінений файл «PhoneBox». Якщо ви запускали агент з іншого джерела, прочитайте [SECURITY.md](../SECURITY.md#official-downloads).
+> **Лише офіційні завантаження:** PhoneBox безкоштовний і публікується лише на [сторінці випусків](https://github.com/LordSigfrid/NikoDeck/releases) цього репозиторію. Іншого сайту він не має. Сайт-підробка пропонував змінений файл «PhoneBox». Якщо ви запускали агент з іншого джерела, прочитайте [SECURITY.md](../SECURITY.md#official-downloads).
 
 ### 2. З' єднати телефон
 

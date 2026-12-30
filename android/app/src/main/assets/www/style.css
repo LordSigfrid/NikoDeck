@@ -1746,8 +1746,8 @@ html.beat-3 .sess.busy .st, html.beat-4 .sess.shell .st, html.beat-2 .sess.waiti
 /* the dial: a ring of ticks and the gauge, as large as the widget allows */
 /* Before aspect-ratio and container units (Chrome 83-87) the ring is sized from the screen, and capped by the widget's
    own box so a small Visor is not clipped: the SVG ring keeps its circle inside whatever box is left (its viewBox). */
-.vz-dial { position: relative; z-index: 2; width: 64vmin; height: 64vmin; max-width: 92%; max-height: 88%; pointer-events: none; }
-@supports (aspect-ratio: 1) { .vz-dial { width: auto; height: 88%; aspect-ratio: 1; max-width: 92%; max-height: none; } }
+.vz-dial { position: relative; z-index: 2; pointer-events: none; height: 88%; aspect-ratio: 1; max-width: 92%; }
+@supports not (aspect-ratio: 1) { .vz-dial { width: 64vmin; height: 64vmin; max-width: 92%; max-height: 88%; } }
 @supports (height: 1cqh) { .vz-dial { height: min(88cqh, 92cqw); } }
 .vz-ticks { position: absolute; top: -3%; right: -3%; bottom: -3%; left: -3%; border-radius: 50%; opacity: .35;
   background: repeating-conic-gradient(var(--vz-c) 0 1.2deg, transparent 1.2deg 6deg);

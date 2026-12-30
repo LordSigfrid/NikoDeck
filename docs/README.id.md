@@ -36,7 +36,7 @@ Lihat statistik PC, sesi pemrograman AI, dan musik serta gunakan kontrol sentuh 
 <p align="center">
   <a href="https://ersinkoc.github.io/phonebox/"><b>Coba demo langsung</b></a> ·
   <a href="#windows-installer"><b>Unduh untuk Windows</b></a> ·
-  <a href="https://github.com/ersinkoc/phonebox/releases/latest"><b>Semua unduhan</b></a>
+  <a href="https://github.com/LordSigfrid/NikoDeck/releases/latest"><b>Semua unduhan</b></a>
 </p>
 
 <p align="center"><img src="hero-0.6.png" width="900" alt="PhoneBox menunjukkan otomatisasi, rumah dan halaman perencana pada tiga telepon Android"></p>
@@ -64,7 +64,7 @@ Gunakan telepon Android 5.0 atau lebih baru (Android 6 atau lebih baru direkomen
 
 Untuk **Windows 10/11 x64**, tanpa terminal:
 
-1. Buka [rilis terbaru](https://github.com/ersinkoc/phonebox/releases/latest) dan, di bagian **Assets**, unduh `PhoneBox-<version>-win-x64-setup.exe`.
+1. Buka [rilis terbaru](https://github.com/LordSigfrid/NikoDeck/releases/latest) dan, di bagian **Assets**, unduh `NikoDeck-<version>-win-x64-setup.exe`.
 2. Jalankan berkas itu. Hak administrator tidak diperlukan. Di akhir, biarkan **Start PhoneBox now** tercentang.
 3. Klik dua kali ikon PhoneBox di dekat jam untuk membuka pengaturan (secara bawaan <http://127.0.0.1:8765>).
 
@@ -79,18 +79,18 @@ Penginstal juga tidak memasang aplikasi ponsel: setelah ponsel tersambung melalu
 Di Windows 10/11 x64 atau Windows 11 ARM64, jalankan perintah berikut di PowerShell.
 
 ```powershell
-irm https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.ps1 | iex
+irm https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.ps1 | iex
 ```
 
 Di Linux atau macOS, jalankan perintah berikut sebagai pengguna biasa.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.sh | bash
 ```
 
 Skrip pemasangan memeriksa checksum rilis dan membuka halaman pengaturan. Skrip juga dapat memasang aplikasi ponsel melalui USB. Jalankan lagi untuk memperbarui atau memperbaiki pemasangan sambil mempertahankan pengaturan dan perangkat yang tersanding.
 
-> **Hanya unduhan resmi:** PhoneBox gratis dan hanya diterbitkan di [halaman rilis](https://github.com/ersinkoc/phonebox/releases) repositori ini. Tidak ada situs web lain. Sebuah situs tiruan pernah menawarkan unduhan "PhoneBox" yang sudah diubah. Jika Anda menjalankan agen dari tempat lain, baca [SECURITY.md](../SECURITY.md#official-downloads).
+> **Hanya unduhan resmi:** PhoneBox gratis dan hanya diterbitkan di [halaman rilis](https://github.com/LordSigfrid/NikoDeck/releases) repositori ini. Tidak ada situs web lain. Sebuah situs tiruan pernah menawarkan unduhan "PhoneBox" yang sudah diubah. Jika Anda menjalankan agen dari tempat lain, baca [SECURITY.md](../SECURITY.md#official-downloads).
 
 ### 2. Sambungkan telepon
 

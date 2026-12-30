@@ -36,7 +36,7 @@
 <p align="center">
   <a href="https://ersinkoc.github.io/phonebox/"><b>جرب العرض الحي</b></a> ·
   <a href="#windows-installer"><b>تنزيل لنظام Windows</b></a> ·
-  <a href="https://github.com/ersinkoc/phonebox/releases/latest"><b>كل التنزيلات</b></a>
+  <a href="https://github.com/LordSigfrid/NikoDeck/releases/latest"><b>كل التنزيلات</b></a>
 </p>
 
 <p align="center"><img src="hero-0.6.png" width="900" alt="ثلاثة هواتف Android تعرض صفحات الأتمتة والصفحة الرئيسية والمخطّط في PhoneBox"></p>
@@ -64,7 +64,7 @@
 
 لنظام **Windows 10/11 x64**، من دون سطر أوامر:
 
-1. افتح [أحدث إصدار](https://github.com/ersinkoc/phonebox/releases/latest)، ثم نزّل `PhoneBox-<version>-win-x64-setup.exe` من قسم **Assets**.
+1. افتح [أحدث إصدار](https://github.com/LordSigfrid/NikoDeck/releases/latest)، ثم نزّل `NikoDeck-<version>-win-x64-setup.exe` من قسم **Assets**.
 2. شغّل الملف. لا يحتاج إلى صلاحيات المسؤول. في النهاية، اترك خيار **Start PhoneBox now** محدّدًا.
 3. انقر نقرًا مزدوجًا على أيقونة PhoneBox بجوار الساعة لفتح الإعدادات (العنوان الافتراضي <http://127.0.0.1:8765>).
 
@@ -79,18 +79,18 @@
 في Windows 10 أو 11 بمعمارية x64، أو Windows 11 بمعمارية ARM64، نفّذ الأمر التالي في PowerShell.
 
 ```powershell
-irm https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.ps1 | iex
+irm https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.ps1 | iex
 ```
 
 في Linux أو macOS، نفّذ الأمر التالي من حسابك العادي.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.sh | bash
 ```
 
 يتحقّق برنامج الإعداد من المجموع الاختباري للإصدار ويفتح الإعدادات. يمكنه أيضًا تثبيت تطبيق الهاتف عبر USB. شغّله مجددًا للتحديث أو الإصلاح مع الاحتفاظ بالإعدادات والأجهزة المقترنة.
 
-> **التنزيلات الرسمية فقط:** PhoneBox مجاني ولا يُنشر إلا في [صفحة الإصدارات](https://github.com/ersinkoc/phonebox/releases) الخاصة بهذا المستودع. وليس له أي موقع آخر. وقد عرض موقع مقلَّد نسخة معدَّلة من «PhoneBox». إذا شغّلت وكيلًا من مصدر آخر، فاقرأ [SECURITY.md](../SECURITY.md#official-downloads).
+> **التنزيلات الرسمية فقط:** PhoneBox مجاني ولا يُنشر إلا في [صفحة الإصدارات](https://github.com/LordSigfrid/NikoDeck/releases) الخاصة بهذا المستودع. وليس له أي موقع آخر. وقد عرض موقع مقلَّد نسخة معدَّلة من «PhoneBox». إذا شغّلت وكيلًا من مصدر آخر، فاقرأ [SECURITY.md](../SECURITY.md#official-downloads).
 
 ### 2. توصيل الهاتف
 

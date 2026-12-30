@@ -21,7 +21,7 @@ test('the pull requests come from the agent, with their CI state and the unread 
   await open(page, config());
   const rows = page.locator('.w-gitea .gh-pr');
   await expect(rows).toHaveCount(4);
-  await expect(rows.locator('.rp')).toHaveText(['phonebox#1514', 'phonebox#1523', 'phonebox#1', 'phonebox#2']);
+  await expect(rows.locator('.rp')).toHaveText(['NikoDeck#1514', 'NikoDeck#1523', 'phonebox#1', 'phonebox#2']);
   await expect(rows.locator('.tt')).toHaveText([
     'Stabilize the audio meter browser fixture',
     'Add the Gitea widget',

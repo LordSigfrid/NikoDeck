@@ -37,13 +37,13 @@
 <p align="center">
   <a href="https://ersinkoc.github.io/phonebox/"><b>在线演示</b></a> ·
   <a href="#windows-installer"><b>下载 Windows 版</b></a> ·
-  <a href="https://github.com/ersinkoc/phonebox/releases/latest"><b>所有下载</b></a> ·
+  <a href="https://github.com/LordSigfrid/NikoDeck/releases/latest"><b>所有下载</b></a> ·
   <a href="#快速开始"><b>快速开始</b></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/ersinkoc/phonebox/actions/workflows/build.yml"><img src="https://github.com/ersinkoc/phonebox/actions/workflows/build.yml/badge.svg" alt="构建状态"></a>
-  <a href="https://github.com/ersinkoc/phonebox/releases/latest"><img src="https://img.shields.io/github/v/release/ersinkoc/phonebox?label=release" alt="最新版本"></a>
+  <a href="https://github.com/LordSigfrid/NikoDeck/releases/latest"><img src="https://img.shields.io/github/v/release/ersinkoc/phonebox?label=release" alt="最新版本"></a>
   <img src="https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-.NET%2010-512bd4" alt="Windows, Linux, macOS; .NET 10">
   <img src="https://img.shields.io/badge/Android-5%2B-3ddc84" alt="Android 5+">
   <a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT 许可证"></a>
@@ -74,7 +74,7 @@ PhoneBox 将全屏 **Android 应用**与轻量级**桌面代理**配对。通过
 
 适用于 **Windows 10/11 x64**，无需终端：
 
-1. 打开[最新版本](https://github.com/ersinkoc/phonebox/releases/latest)，在 **Assets** 下下载 `PhoneBox-<version>-win-x64-setup.exe`。
+1. 打开[最新版本](https://github.com/LordSigfrid/NikoDeck/releases/latest)，在 **Assets** 下下载 `NikoDeck-<version>-win-x64-setup.exe`。
 2. 运行该文件，无需管理员权限。最后请保持勾选 **Start PhoneBox now**。
 3. 双击时钟旁的 PhoneBox 图标打开设置（默认地址为 <http://127.0.0.1:8765>）。
 
@@ -89,24 +89,24 @@ PhoneBox 将全屏 **Android 应用**与轻量级**桌面代理**配对。通过
 **Windows 10/11 x64 或 Windows 11 ARM64**（PowerShell）：
 
 ```powershell
-irm https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.ps1 | iex
+irm https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.ps1 | iex
 ```
 
 **Linux 或 macOS**：
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.sh | bash
 ```
 
 安装完成后会自动打开设置页面 <http://127.0.0.1:8765>。详见[安装指南](SETUP.md)。
 
-> **仅限官方下载：** PhoneBox 免费，且只在本仓库的[发布页面](https://github.com/ersinkoc/phonebox/releases)发布，没有其他网站。曾有仿冒网站提供被篡改的“PhoneBox”下载。如果您运行过从其他地方获取的代理程序，请阅读 [SECURITY.md](../SECURITY.md#official-downloads)。
+> **仅限官方下载：** PhoneBox 免费，且只在本仓库的[发布页面](https://github.com/LordSigfrid/NikoDeck/releases)发布，没有其他网站。曾有仿冒网站提供被篡改的“PhoneBox”下载。如果您运行过从其他地方获取的代理程序，请阅读 [SECURITY.md](../SECURITY.md#official-downloads)。
 
 ### 2. 连接手机
 
 | USB | 仅 Wi-Fi |
 |---|---|
-| 开启 **开发者选项 → USB 调试**并连接数据线。 | 从[最新发布](https://github.com/ersinkoc/phonebox/releases/latest)安装 APK，开启 **Wi-Fi & Tailscale**，点击 **保存**，再点击顶部的 **重启以应用**，然后扫描配对二维码。 |
+| 开启 **开发者选项 → USB 调试**并连接数据线。 | 从[最新发布](https://github.com/LordSigfrid/NikoDeck/releases/latest)安装 APK，开启 **Wi-Fi & Tailscale**，点击 **保存**，再点击顶部的 **重启以应用**，然后扫描配对二维码。 |
 
 ### 3. 自定义面板
 

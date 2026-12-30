@@ -36,7 +36,7 @@
 <p align="center">
   <a href="https://ersinkoc.github.io/phonebox/"><b>試試現場演示</b></a> ·
   <a href="#windows-installer"><b>下載 Windows 版</b></a> ·
-  <a href="https://github.com/ersinkoc/phonebox/releases/latest"><b>所有下載</b></a>
+  <a href="https://github.com/LordSigfrid/NikoDeck/releases/latest"><b>所有下載</b></a>
 </p>
 
 <p align="center"><img src="hero-0.6.png" width="900" alt="PhoneBox 顯示自動化、家庭和計劃頁面 Android 電話"></p>
@@ -64,7 +64,7 @@
 
 適用於 **Windows 10/11 x64**，不需要終端機：
 
-1. 開啟[最新版本](https://github.com/ersinkoc/phonebox/releases/latest)，在 **Assets** 下方下載 `PhoneBox-<version>-win-x64-setup.exe`。
+1. 開啟[最新版本](https://github.com/LordSigfrid/NikoDeck/releases/latest)，在 **Assets** 下方下載 `NikoDeck-<version>-win-x64-setup.exe`。
 2. 執行該檔案，不需要系統管理員權限。最後請保持勾選 **Start PhoneBox now**。
 3. 按兩下時鐘旁的 PhoneBox 圖示開啟設定（預設位址為 <http://127.0.0.1:8765>）。
 
@@ -79,18 +79,18 @@
 在 Windows 10/11 x64 或 Windows 11 ARM64 上，請在 PowerShell 執行以下指令。
 
 ```powershell
-irm https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.ps1 | iex
+irm https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.ps1 | iex
 ```
 
 在 Linux 或 macOS 上，請用一般使用者帳號執行以下指令。
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.sh | bash
 ```
 
 安裝指令碼會驗證發行檔的總和檢查碼並開啟設定頁面，也能透過 USB 安裝手機應用程式。再次執行可更新或修復安裝，並保留設定與配對。
 
-> **僅限官方下載：** PhoneBox 免費，且只在本儲存庫的[發行頁面](https://github.com/ersinkoc/phonebox/releases)發布，沒有其他網站。曾有仿冒網站提供遭竄改的「PhoneBox」下載。如果您執行過從其他地方取得的代理程式，請閱讀 [SECURITY.md](../SECURITY.md#official-downloads)。
+> **僅限官方下載：** PhoneBox 免費，且只在本儲存庫的[發行頁面](https://github.com/LordSigfrid/NikoDeck/releases)發布，沒有其他網站。曾有仿冒網站提供遭竄改的「PhoneBox」下載。如果您執行過從其他地方取得的代理程式，請閱讀 [SECURITY.md](../SECURITY.md#official-downloads)。
 
 ### 2. 連接電話
 

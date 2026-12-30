@@ -37,13 +37,13 @@ Windows, Linux и macOS. Без root, без аккаунта PhoneBox и без
 <p align="center">
   <a href="https://ersinkoc.github.io/phonebox/"><b>Живое демо</b></a> ·
   <a href="#windows-installer"><b>Скачать для Windows</b></a> ·
-  <a href="https://github.com/ersinkoc/phonebox/releases/latest"><b>Все загрузки</b></a> ·
+  <a href="https://github.com/LordSigfrid/NikoDeck/releases/latest"><b>Все загрузки</b></a> ·
   <a href="#быстрый-старт"><b>Быстрый старт</b></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/ersinkoc/phonebox/actions/workflows/build.yml"><img src="https://github.com/ersinkoc/phonebox/actions/workflows/build.yml/badge.svg" alt="Статус сборки"></a>
-  <a href="https://github.com/ersinkoc/phonebox/releases/latest"><img src="https://img.shields.io/github/v/release/ersinkoc/phonebox?label=release" alt="Последний релиз"></a>
+  <a href="https://github.com/LordSigfrid/NikoDeck/releases/latest"><img src="https://img.shields.io/github/v/release/ersinkoc/phonebox?label=release" alt="Последний релиз"></a>
   <img src="https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-.NET%2010-512bd4" alt="Windows, Linux, macOS; .NET 10">
   <img src="https://img.shields.io/badge/Android-5%2B-3ddc84" alt="Android 5+">
   <a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="Лицензия MIT"></a>
@@ -74,7 +74,7 @@ PhoneBox объединяет полноэкранное **Android-прилож�
 
 Для **Windows 10/11 x64**, без терминала:
 
-1. Откройте [последний выпуск](https://github.com/ersinkoc/phonebox/releases/latest) и в разделе **Assets** скачайте `PhoneBox-<version>-win-x64-setup.exe`.
+1. Откройте [последний выпуск](https://github.com/LordSigfrid/NikoDeck/releases/latest) и в разделе **Assets** скачайте `NikoDeck-<version>-win-x64-setup.exe`.
 2. Запустите его. Права администратора не нужны. В конце оставьте флажок **Start PhoneBox now**.
 3. Дважды щёлкните значок PhoneBox рядом с часами, чтобы открыть настройки (по умолчанию <http://127.0.0.1:8765>).
 
@@ -89,24 +89,24 @@ PhoneBox объединяет полноэкранное **Android-прилож�
 **Windows 10/11 x64 или Windows 11 ARM64** (PowerShell):
 
 ```powershell
-irm https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.ps1 | iex
+irm https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.ps1 | iex
 ```
 
 **Linux или macOS**:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.sh | bash
 ```
 
 Настройки откроются по адресу <http://127.0.0.1:8765>. Подробнее в [руководстве по установке](SETUP.md).
 
-> **Только официальные загрузки:** PhoneBox бесплатен и публикуется только на [странице выпусков](https://github.com/ersinkoc/phonebox/releases) этого репозитория. Другого сайта у него нет. Сайт-подделка предлагал изменённый файл «PhoneBox». Если вы запускали агент из другого источника, прочитайте [SECURITY.md](../SECURITY.md#official-downloads).
+> **Только официальные загрузки:** PhoneBox бесплатен и публикуется только на [странице выпусков](https://github.com/LordSigfrid/NikoDeck/releases) этого репозитория. Другого сайта у него нет. Сайт-подделка предлагал изменённый файл «PhoneBox». Если вы запускали агент из другого источника, прочитайте [SECURITY.md](../SECURITY.md#official-downloads).
 
 ### 2. Подключите телефон
 
 | USB | Только Wi-Fi |
 |---|---|
-| Включите **Для разработчиков → Отладка по USB** и подключите кабель. | Установите APK из [последнего релиза](https://github.com/ersinkoc/phonebox/releases/latest), включите **Wi-Fi & Tailscale** и отсканируйте QR-код. |
+| Включите **Для разработчиков → Отладка по USB** и подключите кабель. | Установите APK из [последнего релиза](https://github.com/LordSigfrid/NikoDeck/releases/latest), включите **Wi-Fi & Tailscale** и отсканируйте QR-код. |
 
 ### 3. Настройте под себя
 

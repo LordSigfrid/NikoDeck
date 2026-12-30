@@ -1430,7 +1430,7 @@
         if (i >= 8) return { repo, stars: null, today: null, week: null, weekDays: null, error: 'tooMany', updated: null };
         if (/missing/i.test(repo)) return { repo, stars: null, today: null, week: null, weekDays: null, error: 'notFound', updated: now() - 60000 };
         const h = hash(repo.toLowerCase()), fresh = /new/i.test(repo);
-        const stars = repo.toLowerCase() === 'LordSigfrid/NikoDeck' ? 10234 : 50 + h % 40000;
+        const stars = repo.toLowerCase() === 'lordsigfrid/nikodeck' ? 10234 : 50 + h % 40000;
         return { repo, stars, today: fresh ? null : 3 + h % 60, week: fresh ? null : 20 + h % 400, weekDays: fresh ? null : 7, error: null, updated: now() - 120000 };
       }) });
     }

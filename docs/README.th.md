@@ -36,7 +36,7 @@
 <p align="center">
   <a href="https://ersinkoc.github.io/phonebox/"><b>ลองดูตัวอย่างสด</b></a> ·
   <a href="#windows-installer"><b>ดาวน์โหลดสำหรับ Windows</b></a> ·
-  <a href="https://github.com/ersinkoc/phonebox/releases/latest"><b>ดาวน์โหลดทั้งหมด</b></a>
+  <a href="https://github.com/LordSigfrid/NikoDeck/releases/latest"><b>ดาวน์โหลดทั้งหมด</b></a>
 </p>
 
 <p align="center"><img src="hero-0.6.png" width="900" alt="PhoneBox แสดงหน้าอัตโนมัติ, หน้าบ้าน และหน้าวางแผนบนสาม Android โทรศัพท์"></p>
@@ -64,7 +64,7 @@
 
 สำหรับ **Windows 10/11 x64** โดยไม่ต้องใช้เทอร์มินัล
 
-1. เปิด[รุ่นล่าสุด](https://github.com/ersinkoc/phonebox/releases/latest) แล้วดาวน์โหลด `PhoneBox-<version>-win-x64-setup.exe` ในส่วน **Assets**
+1. เปิด[รุ่นล่าสุด](https://github.com/LordSigfrid/NikoDeck/releases/latest) แล้วดาวน์โหลด `NikoDeck-<version>-win-x64-setup.exe` ในส่วน **Assets**
 2. เรียกใช้ไฟล์นั้น ไม่ต้องใช้สิทธิ์ผู้ดูแลระบบ ในขั้นตอนสุดท้ายให้เลือก **Start PhoneBox now** ไว้ตามเดิม
 3. ดับเบิลคลิกไอคอน PhoneBox ข้างนาฬิกาเพื่อเปิดหน้าการตั้งค่า (ค่าเริ่มต้นคือ <http://127.0.0.1:8765>)
 
@@ -79,18 +79,18 @@
 สำหรับ Windows 10/11 x64 หรือ Windows 11 ARM64 ให้รันคำสั่งต่อไปนี้ใน PowerShell
 
 ```powershell
-irm https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.ps1 | iex
+irm https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.ps1 | iex
 ```
 
 สำหรับ Linux หรือ macOS ให้รันคำสั่งต่อไปนี้ด้วยบัญชีผู้ใช้ปกติ
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.sh | bash
 ```
 
 สคริปต์ติดตั้งตรวจสอบเช็กซัมของรุ่นที่ดาวน์โหลดแล้วเปิดหน้าการตั้งค่า คุณยังติดตั้งแอปบนโทรศัพท์ผ่าน USB ได้ด้วย รันสคริปต์ซ้ำเพื่ออัปเดตหรือซ่อมแซมโดยเก็บการตั้งค่าและการจับคู่ไว้
 
-> **ดาวน์โหลดจากแหล่งทางการเท่านั้น:** PhoneBox ใช้ฟรีและเผยแพร่เฉพาะใน[หน้ารุ่นที่เผยแพร่](https://github.com/ersinkoc/phonebox/releases)ของที่เก็บนี้เท่านั้น ไม่มีเว็บไซต์อื่น เคยมีเว็บไซต์เลียนแบบแจกไฟล์ "PhoneBox" ที่ถูกดัดแปลง หากคุณเคยเรียกใช้เอเจนต์จากที่อื่น โปรดอ่าน [SECURITY.md](../SECURITY.md#official-downloads)
+> **ดาวน์โหลดจากแหล่งทางการเท่านั้น:** PhoneBox ใช้ฟรีและเผยแพร่เฉพาะใน[หน้ารุ่นที่เผยแพร่](https://github.com/LordSigfrid/NikoDeck/releases)ของที่เก็บนี้เท่านั้น ไม่มีเว็บไซต์อื่น เคยมีเว็บไซต์เลียนแบบแจกไฟล์ "PhoneBox" ที่ถูกดัดแปลง หากคุณเคยเรียกใช้เอเจนต์จากที่อื่น โปรดอ่าน [SECURITY.md](../SECURITY.md#official-downloads)
 
 ### 2. เชื่อมโทรศัพท์
 

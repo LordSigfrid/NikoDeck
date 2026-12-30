@@ -37,13 +37,13 @@ Windows, Linux und macOS. Kein Root, kein PhoneBox-Konto und kein Cloud-Dienst n
 <p align="center">
   <a href="https://ersinkoc.github.io/phonebox/"><b>Live-Demo testen</b></a> ·
   <a href="#windows-installer"><b>Für Windows herunterladen</b></a> ·
-  <a href="https://github.com/ersinkoc/phonebox/releases/latest"><b>Alle Downloads</b></a> ·
+  <a href="https://github.com/LordSigfrid/NikoDeck/releases/latest"><b>Alle Downloads</b></a> ·
   <a href="#schnellstart"><b>Schnellstart</b></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/ersinkoc/phonebox/actions/workflows/build.yml"><img src="https://github.com/ersinkoc/phonebox/actions/workflows/build.yml/badge.svg" alt="Build-Status"></a>
-  <a href="https://github.com/ersinkoc/phonebox/releases/latest"><img src="https://img.shields.io/github/v/release/ersinkoc/phonebox?label=release" alt="Neueste Version"></a>
+  <a href="https://github.com/LordSigfrid/NikoDeck/releases/latest"><img src="https://img.shields.io/github/v/release/ersinkoc/phonebox?label=release" alt="Neueste Version"></a>
   <img src="https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-.NET%2010-512bd4" alt="Windows, Linux, macOS; .NET 10">
   <img src="https://img.shields.io/badge/Android-5%2B-3ddc84" alt="Android 5+">
   <a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT-Lizenz"></a>
@@ -76,7 +76,7 @@ Du benötigst ein **Android-5+-Smartphone** (Android 6 oder neuer empfohlen) und
 
 Für **Windows 10/11 x64**, ohne Terminal:
 
-1. Öffnen Sie das [neueste Release](https://github.com/ersinkoc/phonebox/releases/latest) und laden Sie unter **Assets** `PhoneBox-<version>-win-x64-setup.exe` herunter.
+1. Öffnen Sie das [neueste Release](https://github.com/LordSigfrid/NikoDeck/releases/latest) und laden Sie unter **Assets** `NikoDeck-<version>-win-x64-setup.exe` herunter.
 2. Starten Sie die Datei. Administratorrechte sind nicht nötig. Lassen Sie am Ende **Start PhoneBox now** angehakt.
 3. Doppelklicken Sie auf das PhoneBox-Symbol neben der Uhr, um die Einstellungen zu öffnen (standardmäßig <http://127.0.0.1:8765>).
 
@@ -91,24 +91,24 @@ Auch die Telefon-App installiert der Installer nicht: Wählen Sie bei per USB an
 **Windows 10/11 x64 oder Windows 11 ARM64** — in ein normales PowerShell-Fenster einfügen:
 
 ```powershell
-irm https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.ps1 | iex
+irm https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.ps1 | iex
 ```
 
 **Linux oder macOS** — als eigener Benutzer ausführen:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.sh | bash
 ```
 
 Das Setup lädt das neueste Release herunter, prüft die SHA-256-Prüfsumme und öffnet die Einstellungen unter <http://127.0.0.1:8765>. Skripte vorab prüfen: [Windows](../setup.ps1) · [Linux/macOS](../setup.sh) · [Installationsanleitung](SETUP.md).
 
-> **Nur offizielle Downloads:** PhoneBox ist kostenlos und erscheint nur auf der [Release-Seite](https://github.com/ersinkoc/phonebox/releases) dieses Repositorys. Eine andere Website gibt es nicht. Eine Nachahmer-Seite hat einen veränderten „PhoneBox“-Download angeboten. Wenn du einen Agenten von anderswo gestartet hast, lies [SECURITY.md](../SECURITY.md#official-downloads).
+> **Nur offizielle Downloads:** PhoneBox ist kostenlos und erscheint nur auf der [Release-Seite](https://github.com/LordSigfrid/NikoDeck/releases) dieses Repositorys. Eine andere Website gibt es nicht. Eine Nachahmer-Seite hat einen veränderten „PhoneBox“-Download angeboten. Wenn du einen Agenten von anderswo gestartet hast, lies [SECURITY.md](../SECURITY.md#official-downloads).
 
 ### 2. Telefon verbinden
 
 | USB | Nur WLAN |
 |---|---|
-| **Entwickleroptionen → USB-Debugging** aktivieren, Datenkabel anschließen und Autorisierung bestätigen. | APK aus dem [neuesten Release](https://github.com/ersinkoc/phonebox/releases/latest) installieren, **Einstellungen → Allgemein → WLAN & Tailscale** aktivieren, auf **Speichern** und dann oben auf **Neustart zum Anwenden** klicken und den QR-Code scannen. |
+| **Entwickleroptionen → USB-Debugging** aktivieren, Datenkabel anschließen und Autorisierung bestätigen. | APK aus dem [neuesten Release](https://github.com/LordSigfrid/NikoDeck/releases/latest) installieren, **Einstellungen → Allgemein → WLAN & Tailscale** aktivieren, auf **Speichern** und dann oben auf **Neustart zum Anwenden** klicken und den QR-Code scannen. |
 
 ### 3. Anpassen
 

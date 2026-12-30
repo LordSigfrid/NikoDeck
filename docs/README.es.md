@@ -37,13 +37,13 @@ Windows, Linux y macOS. Sin root, sin cuenta de PhoneBox ni servicio en la nube.
 <p align="center">
   <a href="https://ersinkoc.github.io/phonebox/"><b>Probar demo en vivo</b></a> ·
   <a href="#windows-installer"><b>Descargar para Windows</b></a> ·
-  <a href="https://github.com/ersinkoc/phonebox/releases/latest"><b>Todas las descargas</b></a> ·
+  <a href="https://github.com/LordSigfrid/NikoDeck/releases/latest"><b>Todas las descargas</b></a> ·
   <a href="#inicio-rápido"><b>Inicio rápido</b></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/ersinkoc/phonebox/actions/workflows/build.yml"><img src="https://github.com/ersinkoc/phonebox/actions/workflows/build.yml/badge.svg" alt="Estado de compilación"></a>
-  <a href="https://github.com/ersinkoc/phonebox/releases/latest"><img src="https://img.shields.io/github/v/release/ersinkoc/phonebox?label=release" alt="Última versión"></a>
+  <a href="https://github.com/LordSigfrid/NikoDeck/releases/latest"><img src="https://img.shields.io/github/v/release/ersinkoc/phonebox?label=release" alt="Última versión"></a>
   <img src="https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-.NET%2010-512bd4" alt="Windows, Linux, macOS; .NET 10">
   <img src="https://img.shields.io/badge/Android-5%2B-3ddc84" alt="Android 5+">
   <a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="Licencia MIT"></a>
@@ -74,7 +74,7 @@ PhoneBox combina una **aplicación Android** a pantalla completa con un ligero *
 
 Para **Windows 10/11 x64**, sin terminal:
 
-1. Abre la [última versión](https://github.com/ersinkoc/phonebox/releases/latest) y, en **Assets**, descarga `PhoneBox-<version>-win-x64-setup.exe`.
+1. Abre la [última versión](https://github.com/LordSigfrid/NikoDeck/releases/latest) y, en **Assets**, descarga `NikoDeck-<version>-win-x64-setup.exe`.
 2. Ejecútalo. No necesita permisos de administrador. Deja marcado **Start PhoneBox now** al final.
 3. Haz doble clic en el icono de PhoneBox junto al reloj para abrir la configuración (por defecto, <http://127.0.0.1:8765>).
 
@@ -89,24 +89,24 @@ El instalador tampoco instala la app del teléfono: con el teléfono conectado p
 **Windows 10/11 x64 o Windows 11 ARM64** (PowerShell):
 
 ```powershell
-irm https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.ps1 | iex
+irm https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.ps1 | iex
 ```
 
 **Linux o macOS**:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.sh | bash
 ```
 
 La configuración se abre en <http://127.0.0.1:8765>. Consulta la [guía de instalación](SETUP.md).
 
-> **Solo descargas oficiales:** PhoneBox es gratuito y se publica únicamente en la [página de versiones](https://github.com/ersinkoc/phonebox/releases) de este repositorio. No tiene ningún otro sitio web. Un sitio imitador ha ofrecido una descarga modificada de «PhoneBox». Si ejecutaste un agente de otro origen, consulta [SECURITY.md](../SECURITY.md#official-downloads).
+> **Solo descargas oficiales:** PhoneBox es gratuito y se publica únicamente en la [página de versiones](https://github.com/LordSigfrid/NikoDeck/releases) de este repositorio. No tiene ningún otro sitio web. Un sitio imitador ha ofrecido una descarga modificada de «PhoneBox». Si ejecutaste un agente de otro origen, consulta [SECURITY.md](../SECURITY.md#official-downloads).
 
 ### 2. Conectar el teléfono
 
 | USB | Solo Wi-Fi |
 |---|---|
-| Activa **Opciones de desarrollador → Depuración USB** y conecta el cable. | Instala el APK de la [última versión](https://github.com/ersinkoc/phonebox/releases/latest), activa **Wi-Fi & Tailscale** y escanea el código QR. |
+| Activa **Opciones de desarrollador → Depuración USB** y conecta el cable. | Instala el APK de la [última versión](https://github.com/LordSigfrid/NikoDeck/releases/latest), activa **Wi-Fi & Tailscale** y escanea el código QR. |
 
 ### 3. Personalizar
 

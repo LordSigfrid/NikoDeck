@@ -23,6 +23,7 @@ const fan = { id: FAN, name: 'CPU Fan', hardware: 'Nuvoton NCT6798D', value: 145
 const temp = { id: TEMP, name: 'Water', hardware: 'Loop', value: 50, unit: '°C' };
 
 test('a tile shows the picked sensor under its own name, with its unit', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' }); // the values are read at once, not while they count (motion.js)
   await show(page, [
     { id: 'a', type: 'stat', x: 0, y: 0, w: 3, h: 2, options: { metric: 'sensor', sensor: FAN } },
     { id: 'b', type: 'stat', x: 3, y: 0, w: 3, h: 2, options: { metric: 'sensor', sensor: TEMP } },

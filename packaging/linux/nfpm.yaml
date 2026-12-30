@@ -7,7 +7,7 @@ platform: linux
 release: "1"
 section: utils
 priority: optional
-maintainer: Ersin KOÇ <ersinkoc@gmail.com>
+maintainer: LordSigfrid <LordSigfrid@users.noreply.github.com>
 vendor: NikoDeck
 homepage: https://github.com/LordSigfrid/NikoDeck
 license: MIT

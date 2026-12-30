@@ -20,7 +20,7 @@ The agent is the Linux one (see [What works where](SETUP.md#what-works-where)), 
 
 - A Synology NAS with **DSM 7.2 or later** (Container Manager, the successor to the Docker package). The Linux builds
   need glibc, so the container is Debian, not Alpine.
-- The PhoneBox app on the phone, installed from the [release page](https://github.com/ersinkoc/phonebox/releases/latest).
+- The PhoneBox app on the phone, installed from the [release page](https://github.com/LordSigfrid/NikoDeck/releases/latest).
 - The phone and the NAS on the same network, or both on [Tailscale](https://tailscale.com).
 - SSH on the NAS (**Control Panel › Terminal & SNMP › Enable SSH service**) with TCP port forwarding allowed, and an
   account that may log in over SSH (an administrator on DSM): the settings page is reached only through an SSH tunnel.
@@ -63,7 +63,7 @@ services:
         chown -R phonebox:phonebox /home/phonebox
         BIN=/home/phonebox/.local/share/PhoneBox/app/PhoneBoxAgent
         if [ ! -x "$$BIN" ]; then
-          su - phonebox -c 'curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash -s -- --yes --no-phone --no-autostart --no-extras --no-start'
+          su - phonebox -c 'curl -fsSL https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.sh | bash -s -- --yes --no-phone --no-autostart --no-extras --no-start'
         fi
         if [ ! -x "$$BIN" ]; then
           echo "PhoneBoxAgent was not installed in /home/phonebox/.local/share/PhoneBox/app; see the setup output above." >&2

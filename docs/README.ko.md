@@ -36,7 +36,7 @@ USB 또는 Wi-Fi로 연결해 PC 상태, AI 코딩 세션, 음악을 확인하�
 <p align="center">
   <a href="https://ersinkoc.github.io/phonebox/"><b>라이브 데모를 시도해 보세요</b></a> ·
   <a href="#windows-installer"><b>Windows용 다운로드</b></a> ·
-  <a href="https://github.com/ersinkoc/phonebox/releases/latest"><b>모든 다운로드</b></a>
+  <a href="https://github.com/LordSigfrid/NikoDeck/releases/latest"><b>모든 다운로드</b></a>
 </p>
 
 <p align="center"><img src="hero-0.6.png" width="900" alt="PhoneBox 3개의 Android 전화기에서 자동화, 홈 및 플래너 페이지를 보여주는 모습"></p>
@@ -64,7 +64,7 @@ Android 5.0 이상의 전화(Android 6 이상이 권장됨)와 지원되는 컴�
 
 **Windows 10/11 x64**용이며 터미널이 필요 없습니다.
 
-1. [최신 릴리스](https://github.com/ersinkoc/phonebox/releases/latest)를 열고 **Assets**에서 `PhoneBox-<version>-win-x64-setup.exe` 파일을 다운로드합니다.
+1. [최신 릴리스](https://github.com/LordSigfrid/NikoDeck/releases/latest)를 열고 **Assets**에서 `NikoDeck-<version>-win-x64-setup.exe` 파일을 다운로드합니다.
 2. 파일을 실행합니다. 관리자 권한은 필요 없습니다. 마지막 화면에서 **Start PhoneBox now**를 선택된 상태로 둡니다.
 3. 시계 옆의 PhoneBox 아이콘을 두 번 클릭해 설정을 엽니다(기본 주소: <http://127.0.0.1:8765>).
 
@@ -79,18 +79,18 @@ Android 5.0 이상의 전화(Android 6 이상이 권장됨)와 지원되는 컴�
 Windows 10/11 x64 또는 Windows 11 ARM64에서는 PowerShell에서 다음 명령을 실행합니다.
 
 ```powershell
-irm https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.ps1 | iex
+irm https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.ps1 | iex
 ```
 
 Linux 또는 macOS에서는 일반 사용자 계정에서 다음 명령을 실행합니다.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.sh | bash
 ```
 
 설치 스크립트는 릴리스 체크섬을 확인하고 설정 페이지를 엽니다. USB로 휴대전화 앱을 설치할 수도 있습니다. 설정과 페어링을 유지하면서 업데이트하거나 복구하려면 스크립트를 다시 실행하세요.
 
-> **공식 다운로드만 사용하세요:** PhoneBox는 무료이며 이 저장소의 [릴리스 페이지](https://github.com/ersinkoc/phonebox/releases)에서만 배포됩니다. 다른 웹사이트는 없습니다. 모방 사이트가 변조된 "PhoneBox" 파일을 제공한 적이 있습니다. 다른 곳에서 받은 에이전트를 실행했다면 [SECURITY.md](../SECURITY.md#official-downloads)를 읽어 보세요.
+> **공식 다운로드만 사용하세요:** PhoneBox는 무료이며 이 저장소의 [릴리스 페이지](https://github.com/LordSigfrid/NikoDeck/releases)에서만 배포됩니다. 다른 웹사이트는 없습니다. 모방 사이트가 변조된 "PhoneBox" 파일을 제공한 적이 있습니다. 다른 곳에서 받은 에이전트를 실행했다면 [SECURITY.md](../SECURITY.md#official-downloads)를 읽어 보세요.
 
 ### 2. 휴대폰 연결
 

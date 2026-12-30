@@ -1,6 +1,6 @@
 # User guide
 
-[Back to PhoneBox](../README.md) · [Installation and connections](SETUP.md) · [Development](DEVELOPMENT.md)
+[Back to NikoDeck](../README.md) · [Installation and connections](SETUP.md) · [Development](DEVELOPMENT.md)
 
 [Appearance](#appearance) · [Control Deck](#control-deck) · [Pages & templates](#pages--templates) · [Widgets](#widgets) · [Layout editor & settings](#layout-editor--settings) · [Power standby](#power-standby) · [AI agent permission prompts](#ai-agent-permission-prompts) · [Webhooks](#webhooks) · [Rules](#rules) · [Security & privacy](#security--privacy)
 
@@ -73,7 +73,7 @@ To show only some apps in **Application mixer**, tick them under **Applications 
 
 In **Application mixer**, turn on **Let the phone choose each app's output**, then tap an app's current output to choose another. The row follows the outputs the app is actually using.
 
-To leave outputs out of the audio widgets' lists, untick them in **Settings › General › Control Deck** under **Audio outputs shown in PhoneBox** on the computer, then save. An output that is not connected now stays listed there, so it can be shown again. Nothing changes on the computer itself: a volume widget that follows the default output keeps working when that output is hidden, a widget the output was picked on still shows it, an app playing on it keeps its name in the **Application mixer**, and emergency mute still mutes every output.
+To leave outputs out of the audio widgets' lists, untick them in **Settings › General › Control Deck** under **Audio outputs shown in NikoDeck** on the computer, then save. An output that is not connected now stays listed there, so it can be shown again. Nothing changes on the computer itself: a volume widget that follows the default output keeps working when that output is hidden, a widget the output was picked on still shows it, an app playing on it keeps its name in the **Application mixer**, and emergency mute still mutes every output.
 
 ## Pages & templates
 
@@ -158,7 +158,7 @@ device, and a device battery that is low is still the one named when both are lo
 |---|---|
 | **Time** | Clock (with status line and weather) · Analog clock (any time zone) · **Word clock** · World clocks · Calendar · **Next up** · Time progress (day / week / month / year) · Countdown · **Prayer times** (offline daily Islamic prayer times with live countdown) · Pomodoro · **Focus history** · Quick timer · Stopwatch · **Next alarm** (the phone's next alarm, the one in the status bar, with a countdown; tap to open it in the app that set it; phone app only) |
 | **Weather & sky** | Weather · **Rain radar** (animated radar for the last two hours around your configured weather location) · Forecast (hourly / 7 days) · Sun & moon (daylight left, UV, moon phase) · **Moon** · Air quality (European AQI, PM2.5, PM10, O₃, NO₂) |
-| **Computer** | **Rules** (which hold, pause) · **Battery care** · On air (microphone / camera / OBS) · OBS Studio (live, recording, scenes) · **Dictation** (speak on the phone, typed on the PC; the app asks for the microphone on first use. With **Show a text field and keys**, type with the phone's keyboard too, with Enter, Backspace, Esc, Tab, the arrows and Ctrl / Alt / Shift for the next key) · **App console** (Windows: keys and a dial for the app in front, set per app in Settings › General; use the focused app's process name from Task Manager's Details tab; packaged Store apps can all show up as `ApplicationFrameHost` and terminal tabs as `WindowsTerminal`, so a profile for those names covers all of them. Every combo is held for 40 ms, which a game polling the keyboard needs to see it; if a game still ignores the keys, turn on **Game mode: send hardware scan codes** there. A game running as administrator blocks input from a normal program (Windows UIPI), so PhoneBox has to run as administrator too for its keys to reach it) · **Numpad** (the 17 keys of a PC keypad for the app in front: spreadsheets, calculators, games with keypad bindings. Off until **Send keypad keys to the computer** is checked in the widget's settings; one tap is one press, nothing is held down or repeated. Alt codes (Alt held on the computer's keyboard, the digits tapped here) don't work: the held Alt key repeats between the taps, which ends the code. Windows, Linux with `xdotool` or `wtype` (ydotool has no keypad keys) and macOS, which has no Num Lock key) · **Steam library** (installed games with covers, most recently played first; starting a game only when the widget allows it) · **Computer time** (Windows: time per app today and over the last 7 days, off until you [turn it on](#computer-time)) · Device batteries (headphones, mice, keyboards) · Docker / Podman (containers, start / stop) · Metric tile (**Show the model and more sensors**, off by default: a CPU or GPU tile names the model in its label and shows temperature and power below it, the GPU tile also the fan, memory and clock; a power with "≈" is an estimate from the load and the power limit, for a card that reports no power itself; the **Disk used** metric shows one drive's used share and used / total GB, the system drive unless **Drive** picks another) · Gauge · Chart (both with Disk too; **Hide widget title**, off by default, hides the chart's header row — including ping/loss on a network chart and battery state on a computer battery chart) · **CPU details** · GPU details · Memory & disks · Top processes · Processes (**Group by app**, off by default: one row per app with its processes summed, by the outermost `.app` on macOS and the product name or program folder on Windows, Linux unchanged; ending stays per process from the sheet. Known limit: the WebView2 hosts (`msedgewebview2.exe`) that many apps use to show web pages all fold into one "Microsoft Edge WebView2" row instead of the app that started them) · Now playing · Radio · Volume · **Spectrum bars** (Windows, and Linux with Show sound levels on Linux (PipeWire): a live spectrum of what the PC is playing, like the classic LED bar visualizers) · Shortcut grid · Big button (optionally filled with the shortcut's uploaded picture) · **Command** (PowerShell / bash / zsh output, refreshed every N seconds) · **Trackpad** (control PC cursor, tap to click, hold to drag, scroll) |
+| **Computer** | **Rules** (which hold, pause) · **Battery care** · On air (microphone / camera / OBS) · OBS Studio (live, recording, scenes) · **Dictation** (speak on the phone, typed on the PC; the app asks for the microphone on first use. With **Show a text field and keys**, type with the phone's keyboard too, with Enter, Backspace, Esc, Tab, the arrows and Ctrl / Alt / Shift for the next key) · **App console** (Windows: keys and a dial for the app in front, set per app in Settings › General; use the focused app's process name from Task Manager's Details tab; packaged Store apps can all show up as `ApplicationFrameHost` and terminal tabs as `WindowsTerminal`, so a profile for those names covers all of them. Every combo is held for 40 ms, which a game polling the keyboard needs to see it; if a game still ignores the keys, turn on **Game mode: send hardware scan codes** there. A game running as administrator blocks input from a normal program (Windows UIPI), so NikoDeck has to run as administrator too for its keys to reach it) · **Numpad** (the 17 keys of a PC keypad for the app in front: spreadsheets, calculators, games with keypad bindings. Off until **Send keypad keys to the computer** is checked in the widget's settings; one tap is one press, nothing is held down or repeated. Alt codes (Alt held on the computer's keyboard, the digits tapped here) don't work: the held Alt key repeats between the taps, which ends the code. Windows, Linux with `xdotool` or `wtype` (ydotool has no keypad keys) and macOS, which has no Num Lock key) · **Steam library** (installed games with covers, most recently played first; starting a game only when the widget allows it) · **Computer time** (Windows: time per app today and over the last 7 days, off until you [turn it on](#computer-time)) · Device batteries (headphones, mice, keyboards) · Docker / Podman (containers, start / stop) · Metric tile (**Show the model and more sensors**, off by default: a CPU or GPU tile names the model in its label and shows temperature and power below it, the GPU tile also the fan, memory and clock; a power with "≈" is an estimate from the load and the power limit, for a card that reports no power itself; the **Disk used** metric shows one drive's used share and used / total GB, the system drive unless **Drive** picks another) · Gauge · Chart (both with Disk too; **Hide widget title**, off by default, hides the chart's header row — including ping/loss on a network chart and battery state on a computer battery chart) · **CPU details** · GPU details · Memory & disks · Top processes · Processes (**Group by app**, off by default: one row per app with its processes summed, by the outermost `.app` on macOS and the product name or program folder on Windows, Linux unchanged; ending stays per process from the sheet. Known limit: the WebView2 hosts (`msedgewebview2.exe`) that many apps use to show web pages all fold into one "Microsoft Edge WebView2" row instead of the app that started them) · Now playing · Radio · Volume · **Spectrum bars** (Windows, and Linux with Show sound levels on Linux (PipeWire): a live spectrum of what the PC is playing, like the classic LED bar visualizers) · Shortcut grid · Big button (optionally filled with the shortcut's uploaded picture) · **Command** (PowerShell / bash / zsh output, refreshed every N seconds) · **Trackpad** (control PC cursor, tap to click, hold to drag, scroll) |
 | **AI & code** | AI quotas · Quota ring · AI sessions (Claude Code, Codex, Cursor, OpenCode, Antigravity, Pi, Gentle Shell, zcode, MiniMax Code, Command Code, Hermes, Cline, Kiro; side by side, or with its **Layout** option set to List, one per row with room for the whole title) · GitHub (with optional review-inbox counters and a Layout choice: Lists / Counters / Counters+lists; the Needs me counter's unanswered-threads part covers the 8 most recently updated open PRs with up to 10 review threads each, while the changes-requested part is an exact global search) · **GitHub stars** (the star counts of public repositories you list, with the change since yesterday and over a week; see [below](#github-stars)) · **Gitea** (the pull requests of your own Gitea server: the ones waiting for your review, your own with their CI state, and the unread notifications; read-only; see [below](#gitea) and [GITEA.md](GITEA.md)) · **llama-swap** (a local LLM router's live state: loaded models, the requests in flight, today's tokens) |
 | **Personal** | **Agenda** (Google / Outlook / iCloud calendars, or on macOS the Calendar app's own) · Note (edit it from the phone) · Checklist (resets daily; ✎ in its header adds, renames and removes items from the phone, for every phone) · Counter · Breathe · Quote · Title · Phone battery (with the time left, or until it is full, worked out from the last hour) · **Apps (this device)** (the apps installed on the phone or tablet that runs the panel, with search, or only the ones named in **Apps to show**; tap one to open it, hold one for its App info; **Notification badges** adds a dot or the count of waiting notifications, once its switch on the phone is on; phone app only) · **Computers** (switch between paired computers) · **Photo frame** (a slideshow from a photo folder on the PC or an Immich album) |
 | **Web & data** | **Custom HTML** (your own widget, sandboxed, or a web page by its address on Android 7 or later) · **Home Assistant** (entities with their own name and icon, tap to switch) · **Home Assistant dashboard** (a dashboard as it is, see [HOME-ASSISTANT.md](HOME-ASSISTANT.md)) · **Pushed value** · **Notifications** (both fed by [webhooks](#webhooks)) · **MQTT** (the connection's state, the values of your subscriptions and, if you allow it, buttons, toggles and sliders for your actions; see [MQTT.md](MQTT.md#the-widget)) · **Bambu Lab printer** (the print's progress, the time left and when it will be done, the layer, the temperatures and the printer's camera of your Bambu Lab printers; see [below](#bambu-lab-printers) and [BAMBU.md](BAMBU.md)) · **Klipper printer** (Klipper printers with Moonraker, such as the Snapmaker U1: the progress, the time left and when it will be done, the layer, each tool head's filament and the temperatures; see [below](#klipper-printers) and [KLIPPER.md](KLIPPER.md)) · **OctoPrint printer** (printers run by OctoPrint, such as OctoPi: the progress, the time left and when it will be done, the file and the temperatures; see [below](#octoprint-printers) and [OCTOPRINT.md](OCTOPRINT.md)) · **NAS** (a TrueNAS, Unraid or Proxmox VE server, read-only: its uptime and whether its pools are healthy, each pool's space, its alerts, or its disks' temperatures; for TrueNAS also its CPU, memory and network and each pool's last scrub, for Unraid its array, parity check and Docker containers, for Proxmox VE its nodes, storages, virtual machines and containers; see [below](#truenas-unraid-and-proxmox-ve) and [TRUENAS.md](TRUENAS.md)) · **Website status** (whether your websites are up, from a plain HTTP check the computer makes; it can hide itself while every site is up; see [below](#website-status) and [WEBSITES.md](WEBSITES.md)) · **Internet box** (your internet provider's box, read-only: the connection, the connected devices, the Ethernet ports, the Wi-Fi, its temperatures or its history; for now the Freebox of Free, France; see [below](#internet-box-freebox) and [FREEBOX.md](FREEBOX.md)) · **Lights** (Elgato lights such as a Key Light and Philips Hue: on or off, brightness and color temperature, with a switch and sliders if you allow it; RGB devices of OpenRGB: on or off and a color; see [below](#lights-elgato-philips-hue-openrgb)) · **Jellyfin** (what is playing on your Jellyfin server, what you can continue watching and what was added last, with posters; see [below](#jellyfin) and [JELLYFIN.md](JELLYFIN.md)) · **Mail** (unread counts of your IMAP accounts, counts only; see [below](#mail) and [MAIL.md](MAIL.md)) · **Task board** (your Trello cards or [Microsoft To Do tasks](MICROSOFT-TODO.md) by due date, or the task lists of your GitHub issues; read-only by default, with optional task completion for GitHub and Microsoft To Do; see [below](#task-board-trello), [TRELLO.md](TRELLO.md) and [GITHUB-TASKS.md](GITHUB-TASKS.md)) · **News feeds** (RSS and Atom feeds with categories, OPML/bulk import, and category filtering; with its "Open articles on the PC" option, a tap opens the article on the PC) · Hacker News · Exchange rates (ECB, with optional CBR rates for RUB, BCRA rates for ARS and Colombian TRM rates for COP) · Crypto prices · Image / webcam · **Camera** (a live picture from an IP camera over RTSP, pulled by ffmpeg on the PC) |
@@ -186,7 +186,7 @@ own player keeps showing no timeline; the add-on's player is picked when nothing
 
 **Kodi in Now playing** (off by default): **Now playing** can also show what a Kodi on your local network plays: a song, a
 film, an episode or a TV channel with its picture, position and length. In Kodi, open **Settings › Services › Control**, turn
-on **Allow remote control via HTTP** and set a user name and a password. In PhoneBox, open **Settings › Now playing**, turn on
+on **Allow remote control via HTTP** and set a user name and a password. In NikoDeck, open **Settings › Now playing**, turn on
 **Show what Kodi plays too** and enter the address (such as `192.168.1.20`), the port (8080 unless you changed it) and the
 same user name and password; **Test** says whether Kodi answers.
 
@@ -194,7 +194,7 @@ same user name and password; **Test** says whether Kodi answers.
 - It is only shown: the widget's buttons are greyed out while Kodi is on it, and rules do not follow Kodi.
 - Synced lyrics follow a song or a music video on Kodi; the title of a film, an episode or a channel is never looked up.
 - Kodi's web server has no encryption by default, so the password is readable on your network: use one you use nowhere else.
-  PhoneBox speaks http only and refuses an address outside your local network.
+  NikoDeck speaks http only and refuses an address outside your local network.
 
 **Sonos in Now playing** (off by default): **Now playing** can also show what a Sonos speaker on your local network plays:
 title, artist, album, cover, position and length, or the station and its current song for a radio. Open **Settings › Now
@@ -206,13 +206,13 @@ router or the Sonos app lists it; **Test** says whether the speaker answers.
 - It is only shown: the widget's buttons are greyed out while Sonos is on it, and rules do not follow Sonos.
 - The cover comes from the speaker itself. When it only names a cover on the internet, none is shown.
 - The TV sound of a soundbar and a line-in have no title, so nothing is shown for them.
-- PhoneBox does not look for speakers on the network; give yours a fixed address in the router if it keeps changing.
+- NikoDeck does not look for speakers on the network; give yours a fixed address in the router if it keeps changing.
 
 **Camera** shows an IP camera that streams over RTSP. Add it in **Settings › General › Cameras** with a name and its
 RTSP address (`rtsp://user:password@192.168.1.20:554/…`; the camera's manual or app has the exact path), then pick it
 in the widget. The agent pulls the stream with [ffmpeg](https://ffmpeg.org), which you install: `winget install
 Gyan.FFmpeg` on Windows, `brew install ffmpeg` on macOS, your distribution's `ffmpeg` package on Linux. Restart
-PhoneBox afterwards so it finds ffmpeg in PATH, or enter ffmpeg's full path in the same card. A camera runs only while
+NikoDeck afterwards so it finds ffmpeg in PATH, or enter ffmpeg's full path in the same card. A camera runs only while
 a Camera widget for it is on the phone's screen, at 5 frames a second by default; pick 1 to 10 next to the camera (smoother costs more CPU on the PC and more data to the phone), and expect a short delay. Choose
 **UDP** for a camera that doesn't stream over TCP. At most 4 cameras play at the same time.
 
@@ -244,7 +244,7 @@ one or all of them. The **browser panel** only shows the screen: mouse, keys and
 
 To show **one browser tab** instead of the whole screen (a video playing behind other windows, for example), press
 **Add a browser tab** in the same card, save, and pick it in the widget. Then press **Share a tab…** on its row: a
-PhoneBox page opens in the browser, where **Choose a tab…** brings up the browser's own sharing prompt (Chrome or Edge,
+NikoDeck page opens in the browser, where **Choose a tab…** brings up the browser's own sharing prompt (Chrome or Edge,
 on any system). Drag over the preview to send only part of the tab, such as the video, or press **Use the whole tab**.
 Keep that page open; it can stay in the background. It sends pictures only while a Camera widget shows the tab (and
 for about 10 seconds after it leaves the phone's screen, like any camera), under the same switches and **Screen** sign
@@ -252,7 +252,7 @@ as the screen, and the tab's sound keeps playing on the computer. Shared tabs ru
 toward the 4 cameras above; up to 4 tabs play at the same time, apart from them.
 
 A browser extension can send a tab's video instead of the **Share a tab** page, with no sharing bar in the browser.
-PhoneBox trusts none by itself: type the extension's ID, as `chrome://extensions` shows it, into **Browser extensions
+NikoDeck trusts none by itself: type the extension's ID, as `chrome://extensions` shows it, into **Browser extensions
 allowed to send a tab** under the screen switch. A listed extension may only send pictures for browser-tab cameras and
 read their list, on this computer; clear the line to shut it out.
 
@@ -274,7 +274,7 @@ is off; or, set to three fingers, between pages), and with four or five fingers 
 for the swipes. Mission Control and Apps are opened as apps. App Exposé and Show Desktop cannot be opened that way, so the
 agent sends the Dock the same notification its own gesture sends (an undocumented one): the default shortcut (Ctrl+Down, F11)
 is pressed only if that call cannot be found on the Mac, and if a later macOS keeps it but the Dock stops reacting, those two
-do nothing. These gestures need the phone app from the same release, and the Mac's Accessibility permission for PhoneBoxAgent
+do nothing. These gestures need the phone app from the same release, and the Mac's Accessibility permission for NikoDeck
 (moving between desktops and pages press keys). Some phones act on three fingers themselves, Samsung's screenshot swipe
 (**Settings › Advanced features › Motions and gestures › Palm swipe to capture** and its three-finger variant) and OnePlus's
 three-finger screenshot and split-screen swipes among them: turn those off if a three-finger swipe takes a screenshot or
@@ -408,13 +408,13 @@ A **Now playing** card has the same choice as **Only while something plays**: it
 on the computer or the phone (whichever its Source shows), holds the rotation, and leaves a minute after it stops, so a
 pause doesn't take the play button away.
 
-**CodexBar** is an optional source: install its `codexbar` CLI on the computer and the agent reads `usage --json` every 3 minutes, only while something reads the quotas: an AI quotas, CodexBar or Quota ring widget, a Clock with its status line, a pet that reacts to quotas or a Custom HTML widget on an enabled page, an enabled quota rule, or a request for `/api/quotas` (the settings page, a script) in the last 10 minutes. A script that asks now and then keeps it running; the first answer after a quiet time may be the last kept reading or empty, and the CLI runs at once (never sooner than 3 minutes after its last run, 1 after a failure). With nothing reading, its last reading is dropped. On Windows, PhoneBox checks `codexbar-cli.exe` on `PATH`, then `%LOCALAPPDATA%\Programs\CodexBar\codexbar-cli.exe` (the default [Win-CodexBar](https://github.com/nesszer/Win-CodexBar) installer location; `codexbar.exe` is the tray app and is not started). PhoneBox asks Win-CodexBar for its enabled providers and reads each one except Claude, whose quota always comes from PhoneBox's own read-only reader.
+**CodexBar** is an optional source: install its `codexbar` CLI on the computer and the agent reads `usage --json` every 3 minutes, only while something reads the quotas: an AI quotas, CodexBar or Quota ring widget, a Clock with its status line, a pet that reacts to quotas or a Custom HTML widget on an enabled page, an enabled quota rule, or a request for `/api/quotas` (the settings page, a script) in the last 10 minutes. A script that asks now and then keeps it running; the first answer after a quiet time may be the last kept reading or empty, and the CLI runs at once (never sooner than 3 minutes after its last run, 1 after a failure). With nothing reading, its last reading is dropped. On Windows, NikoDeck checks `codexbar-cli.exe` on `PATH`, then `%LOCALAPPDATA%\Programs\CodexBar\codexbar-cli.exe` (the default [Win-CodexBar](https://github.com/nesszer/Win-CodexBar) installer location; `codexbar.exe` is the tray app and is not started). NikoDeck asks Win-CodexBar for its enabled providers and reads each one except Claude, whose quota always comes from NikoDeck's own read-only reader.
 The CodexBar template and quota widget can show every provider reported by the CLI, with configurable provider rotation.
 An optional cost overview shows the last 30 days of spend and tokens; it is off by default.
 Local Claude, Codex, Antigravity, Grok and Ollama sources keep refreshing when CodexBar is absent, fails, or reports stale data. General settings
 provide defaults; a widget's own options override them, including an empty provider selection.
 Install a compatible CLI from [CodexBar](https://github.com/steipete/CodexBar) or [Win-CodexBar](https://github.com/nesszer/Win-CodexBar) if available for your system.
-PhoneBox uses native local sources when no compatible CLI is installed.
+NikoDeck uses native local sources when no compatible CLI is installed.
 
 **Which providers show** is set once in **Settings › General › AI quotas & CodexBar › Tracked AI services** (all on by
 default except Ollama, which needs an API key). A Clock status line, an AI quotas widget and a CodexBar widget follow it, including widgets added later and
@@ -442,7 +442,7 @@ still show up in the Sessions widget. A Claude card whose numbers are more than 
 Claude Code CLI again, the sign-in itself has ended: run `claude` and sign in. For an account
 with a folder of its own, run it with `CLAUDE_CONFIG_DIR` set to that folder.
 
-**Grok quotas** need the Grok CLI sign-in (`grok login`). PhoneBox reads `~/.grok/auth.json`
+**Grok quotas** need the Grok CLI sign-in (`grok login`). NikoDeck reads `~/.grok/auth.json`
 (`GROK_HOME` overrides that folder) only while an enabled page shows Grok quotas (a Quotas, CodexBar or Quota ring
 widget, or a Clock status line, that includes Grok). A live SuperGrok (`auth.x.ai`) or legacy
 (`accounts.x.ai`) token is sent to `cli-chat-proxy.grok.com` for the credit window. Grok Build 2.x keeps the live
@@ -451,7 +451,7 @@ off by default. Turn it on in **Settings › General › AI quotas & CodexBar** 
 Grok Build sign-in is live, or when Grok refuses a live xAI token, and show the plan window the CLI prints.
 **Run these command-line tools every (minutes)** sets how often that command runs after a successful reading (3 to 60, default 3). The same interval is used for the Codex CLI. After Grok refuses a live xAI token, the CLI runs only when that interval has ended. A refresh from the phone still reads at once, except while Grok has asked the billing check to wait.
 A live xAI token still uses the billing host every 3 minutes.
-PhoneBox looks for the CLI in `GROK_HOME/bin` or `~/.grok/bin` first, then on PATH. If that file exists but cannot
+NikoDeck looks for the CLI in `GROK_HOME/bin` or `~/.grok/bin` first, then on PATH. If that file exists but cannot
 be started, PATH is not used.
 It does not refresh either token, and it does not send a token to the phone. When the
 file holds several xAI sign-ins, a SuperGrok sign-in comes before a legacy one, and among sign-ins of the same kind
@@ -459,7 +459,7 @@ the one that expires last is used. The bar is the weekly or monthly
 included credits. A prepaid balance is shown in dollars only when the billing reply includes one. The included
 credits stay a percentage.
 
-**Vibe quotas** use the Vibe CLI sign-in on this computer (`vibe --setup` or `MISTRAL_API_KEY`). PhoneBox reads that key from
+**Vibe quotas** use the Vibe CLI sign-in on this computer (`vibe --setup` or `MISTRAL_API_KEY`). NikoDeck reads that key from
 `MISTRAL_API_KEY` env, `$VIBE_HOME/.env` (`~/.vibe/.env` by default), or the OS keyring entry service `ai.mistral.vibe`
 account `MISTRAL_API_KEY`, and asks `api.mistral.ai` for the plan and monthly budget, only while an enabled page shows Vibe quotas
 (a Quotas, CodexBar or Quota ring widget, or a Clock status line, that includes Vibe). It does not refresh the key,
@@ -469,9 +469,9 @@ and whether the plan is pay-as-you-go.
 **Ollama quotas** are off by default. Create an API key at [ollama.com/settings/keys](https://ollama.com/settings/keys),
 tick **Ollama** in **Settings › General › AI quotas & CodexBar** (or pick it in a widget) and paste the key in
 **Ollama API key** below it. The key is write-only: the page never shows it again, and **Remove the saved key** clears
-it. Without a saved key PhoneBox uses the `OLLAMA_API_KEY` environment variable (on Windows, `setx OLLAMA_API_KEY
+it. Without a saved key NikoDeck uses the `OLLAMA_API_KEY` environment variable (on Windows, `setx OLLAMA_API_KEY
 "<key>"` is enough: the agent also reads the variable saved for your user, without a restart, unless the agent itself
-started with `OLLAMA_API_KEY` set; then restart it after changing the key). PhoneBox asks
+started with `OLLAMA_API_KEY` set; then restart it after changing the key). NikoDeck asks
 [`ollama.com/api/balance`](https://docs.ollama.com/api/balance) every 3 minutes, only while an enabled page shows
 Ollama quotas. Current plans show the share of the month's included credits already used, with the reset at the end of
 the billing period, and the dollars left next to the name; legacy plans show their session and weekly limits. A purchased credit balance is shown in dollars
@@ -481,9 +481,9 @@ has no quota and is not asked.
 **Z.ai quotas** are off by default. Create an API key at [z.ai](https://z.ai), tick **Z.ai** in
 **Settings › General › AI quotas & CodexBar** (or pick it in a widget) and paste the key in **Z.ai API key** below it.
 The key is write-only: the page never shows it again, and **Remove the saved key** clears it. Without a saved key
-PhoneBox uses the `ZAI_API_KEY` environment variable (on Windows, `setx ZAI_API_KEY "<key>"` is enough: the agent also
+NikoDeck uses the `ZAI_API_KEY` environment variable (on Windows, `setx ZAI_API_KEY "<key>"` is enough: the agent also
 reads the variable saved for your user, without a restart, unless the agent itself started with `ZAI_API_KEY` set; then
-restart it after changing or removing the key). PhoneBox asks
+restart it after changing or removing the key). NikoDeck asks
 [`api.z.ai/api/monitor/usage/quota/limit`](https://docs.z.ai) every 3 minutes, only while an enabled page shows Z.ai
 quotas. The card shows the plan level and the share of the 5-hour and weekly windows already used, with the reset time.
 The key is never written to the log or sent to the phone.
@@ -491,11 +491,11 @@ The key is never written to the log or sent to the phone.
 **MiniMax Token Plan quotas** are off by default. Create a Token Plan subscription key in the
 [MiniMax console](https://platform.minimax.io), tick **MiniMax** in **Settings › General › AI quotas & CodexBar** (or
 pick it in a widget) and paste the key in **MiniMax API key** below it. The key is write-only: the page never shows it
-again, and **Remove the saved key** clears it. Without a saved key PhoneBox uses the `MINIMAX_API_KEY` environment
+again, and **Remove the saved key** clears it. Without a saved key NikoDeck uses the `MINIMAX_API_KEY` environment
 variable (on Windows, `setx MINIMAX_API_KEY "<key>"` is enough: the agent also reads the variable saved for your user,
 without a restart, unless the agent itself started with `MINIMAX_API_KEY` set; then restart it after changing or removing the key).
 For the China site, set `MINIMAX_CN_API_KEY` instead: its key comes from that variable, and the China hosts are used.
-PhoneBox asks `minimax.io/v1/token_plan/remains` (`minimaxi.com` for a `MINIMAX_CN_API_KEY` key) every 3 minutes after a
+NikoDeck asks `minimax.io/v1/token_plan/remains` (`minimaxi.com` for a `MINIMAX_CN_API_KEY` key) every 3 minutes after a
 successful check, sooner after a failed one (see PRIVACY.md), and only while an enabled page shows MiniMax quotas. The
 card shows the plan name, the model and the share of the 5-hour (or the model's own interval) and weekly windows already
 used, with the reset time.
@@ -508,15 +508,15 @@ endpoint refuses it.
 unless the agent itself started with `OPENCODE_GO_API_KEY` set; then restart it after changing or removing the key).
 Then tick **OpenCode Go** in **Settings > General > AI quotas & CodexBar** (or pick it in a widget): a saved key alone
 does not show the card. The key is write-only: the page never shows it again, and **Remove the saved key** clears it.
-PhoneBox asks `opencode.ai/inference/go/v1/usage` every 3 minutes, only while an enabled page shows OpenCode Go quotas. The
+NikoDeck asks `opencode.ai/inference/go/v1/usage` every 3 minutes, only while an enabled page shows OpenCode Go quotas. The
 card shows the share of the rolling (5-hour), weekly and monthly windows already used, with the reset time. The key is
 never written to the log or sent to the phone.
 
-**Kimi for Coding quotas** are off by default. Paste the API key of your Kimi for Coding plan in **Kimi for Coding API key** below **Settings > General > AI quotas & CodexBar**, or set the `KIMI_CODE_API_KEY` environment variable (on Windows, `setx KIMI_CODE_API_KEY "<key>"` is enough: the agent also reads the variable saved for your user, without a restart, unless the agent itself started with `KIMI_CODE_API_KEY` set; then restart it after changing or removing the key). Then tick **Kimi for Coding** in that list (or pick it in a widget): a saved key alone does not show the card. The key is write-only: the page never shows it again, and **Remove the saved key** clears it. PhoneBox asks `api.kimi.com/coding/v1/usages` every 3 minutes, only while an enabled page shows Kimi quotas. The card shows the 5-hour, weekly and monthly windows already used, with the reset time. The key is never written to the log or sent to the phone.
+**Kimi for Coding quotas** are off by default. Paste the API key of your Kimi for Coding plan in **Kimi for Coding API key** below **Settings > General > AI quotas & CodexBar**, or set the `KIMI_CODE_API_KEY` environment variable (on Windows, `setx KIMI_CODE_API_KEY "<key>"` is enough: the agent also reads the variable saved for your user, without a restart, unless the agent itself started with `KIMI_CODE_API_KEY` set; then restart it after changing or removing the key). Then tick **Kimi for Coding** in that list (or pick it in a widget): a saved key alone does not show the card. The key is write-only: the page never shows it again, and **Remove the saved key** clears it. NikoDeck asks `api.kimi.com/coding/v1/usages` every 3 minutes, only while an enabled page shows Kimi quotas. The card shows the 5-hour, weekly and monthly windows already used, with the reset time. The key is never written to the log or sent to the phone.
 
-**StepFun quotas** are off by default. Paste the API key of your StepFun Step Plan in **StepFun API key** below **Settings > General > AI quotas & CodexBar**, or set the `STEP_API_KEY` environment variable (on Windows, `setx STEP_API_KEY "<key>"` is enough: the agent also reads the variable saved for your user, without a restart, unless the agent itself started with `STEP_API_KEY` set; then restart it after changing or removing the key). Then tick **StepFun** in that list (or pick it in a widget): a saved key alone does not show the card. The key is write-only: the page never shows it again, and **Remove the saved key** clears it. PhoneBox asks `api.stepfun.com/step_plan/v1/usage` every 3 minutes, only while an enabled page shows StepFun quotas. The card shows the plan name and the share of each credit bucket already used. A single usable bucket shows the credits left only when it also supplies a valid remaining count; with several buckets no single credit count is shown. For a single bucket, the "until ..." date uses that bucket's expiry when present and falls back to the plan subscription expiry only when the bucket has none. With several buckets, the plan subscription expiry is used. Neither date is a reset time. The key is never written to the log or sent to the phone.
+**StepFun quotas** are off by default. Paste the API key of your StepFun Step Plan in **StepFun API key** below **Settings > General > AI quotas & CodexBar**, or set the `STEP_API_KEY` environment variable (on Windows, `setx STEP_API_KEY "<key>"` is enough: the agent also reads the variable saved for your user, without a restart, unless the agent itself started with `STEP_API_KEY` set; then restart it after changing or removing the key). Then tick **StepFun** in that list (or pick it in a widget): a saved key alone does not show the card. The key is write-only: the page never shows it again, and **Remove the saved key** clears it. NikoDeck asks `api.stepfun.com/step_plan/v1/usage` every 3 minutes, only while an enabled page shows StepFun quotas. The card shows the plan name and the share of each credit bucket already used. A single usable bucket shows the credits left only when it also supplies a valid remaining count; with several buckets no single credit count is shown. For a single bucket, the "until ..." date uses that bucket's expiry when present and falls back to the plan subscription expiry only when the bucket has none. With several buckets, the plan subscription expiry is used. Neither date is a reset time. The key is never written to the log or sent to the phone.
 
-**NaN Builders quotas** are off by default. Paste the API key of your NaN Builders plan in **NaN Builders API key** below **Settings > General > AI quotas & CodexBar**, or set the `NAN_API_KEY` environment variable (on Windows, `setx NAN_API_KEY "<key>"` is enough: the agent also reads the variable saved for your user, without a restart, unless the agent itself started with `NAN_API_KEY` set; then restart it after changing or removing the key). Then tick **NaN Builders** in that list (or pick it in a widget): a saved key alone does not show the card. The key is write-only: the page never shows it again, and **Remove the saved key** clears it. PhoneBox asks `api.nan.builders/v1/usage` every 3 minutes, only while an enabled page shows NaN Builders quotas. The card shows the share of the plan credits already used, the credits left and when the period ends. The key is never written to the log or sent to the phone.
+**NaN Builders quotas** are off by default. Paste the API key of your NaN Builders plan in **NaN Builders API key** below **Settings > General > AI quotas & CodexBar**, or set the `NAN_API_KEY` environment variable (on Windows, `setx NAN_API_KEY "<key>"` is enough: the agent also reads the variable saved for your user, without a restart, unless the agent itself started with `NAN_API_KEY` set; then restart it after changing or removing the key). Then tick **NaN Builders** in that list (or pick it in a widget): a saved key alone does not show the card. The key is write-only: the page never shows it again, and **Remove the saved key** clears it. NikoDeck asks `api.nan.builders/v1/usage` every 3 minutes, only while an enabled page shows NaN Builders quotas. The card shows the share of the plan credits already used, the credits left and when the period ends. The key is never written to the log or sent to the phone.
 
 **Other accounts** keep more than one account of a provider. Add them in **Settings › General › AI quotas & CodexBar ›
 Other accounts**: pick the provider, name the account (the card reads "Z.ai · work") and either paste that account's
@@ -545,7 +545,7 @@ ticked under **Tracked AI services**. An app version that doesn't know `hiddenAc
 the agent still reads it, that is while another widget shows it.
 
 **Command Code quotas** are off by default: tick **Command Code** in **Settings › General › AI quotas & CodexBar** (or pick
-it in a widget). PhoneBox reads the account summary the Command Code app keeps on this computer
+it in a widget). NikoDeck reads the account summary the Command Code app keeps on this computer
 (`%APPDATA%\Command Code\app-state.json` on Windows, `~/Library/Application Support/Command Code/app-state.json` on
 macOS) as the app wrote it: the 5-hour and weekly windows, the credits left in the
 month, the plan and the end of the paid period. Nothing is requested from the network, and the API key in the app's `auth.json` is
@@ -553,15 +553,15 @@ never touched. Both files stay on this computer; the phone gets only the parsed 
 and the end of the paid period), over the local link, for the quota card. The card shows when the app last fetched the account, so a reading
 that is out of date is visible.
 
-**Cline quotas** are off by default. They use the sign-in of the Cline CLI on this computer (`cline auth`), so sign in with the CLI first; PhoneBox reads the token from the CLI's own settings file (`~/.cline/data/settings/providers.json` by default; `CLINE_PROVIDER_SETTINGS_PATH` names the file itself, `CLINE_DATA_DIR` the data folder and `CLINE_DIR` its parent, `~/.cline`) without refreshing it. Tick **Cline** in **Settings › General › AI quotas & CodexBar** (or pick it in a widget) to ask `api.cline.bot` for the balance every 5 minutes, only while an enabled page shows Cline quotas. Cline has no limits, so it shows on no quota ring and on no clock's status line: only the card of an AI quotas or CodexBar widget shows it, with the dollars left and the name of the plan. The token is never written to the log or sent to the phone.
+**Cline quotas** are off by default. They use the sign-in of the Cline CLI on this computer (`cline auth`), so sign in with the CLI first; NikoDeck reads the token from the CLI's own settings file (`~/.cline/data/settings/providers.json` by default; `CLINE_PROVIDER_SETTINGS_PATH` names the file itself, `CLINE_DATA_DIR` the data folder and `CLINE_DIR` its parent, `~/.cline`) without refreshing it. Tick **Cline** in **Settings › General › AI quotas & CodexBar** (or pick it in a widget) to ask `api.cline.bot` for the balance every 5 minutes, only while an enabled page shows Cline quotas. Cline has no limits, so it shows on no quota ring and on no clock's status line: only the card of an AI quotas or CodexBar widget shows it, with the dollars left and the name of the plan. The token is never written to the log or sent to the phone.
 
-**GitHub Copilot quotas** are off by default. Sign in with `gh auth login`, then tick **Copilot** in **Settings › General › AI quotas & CodexBar**. Use `gh` 2.81.0 or later for multiple hosts, and check the hosts you want in **Settings › General › GitHub**. PhoneBox runs `gh api --hostname <host> copilot_internal/user` in parallel for the discovered, checked hosts matching `github.com` or `*.ghe.com`. GitHub Enterprise Server (GHES) hosts are ignored for quotas. `gh` chooses the API endpoint and supplies the token; PhoneBox never reads it.
+**GitHub Copilot quotas** are off by default. Sign in with `gh auth login`, then tick **Copilot** in **Settings › General › AI quotas & CodexBar**. Use `gh` 2.81.0 or later for multiple hosts, and check the hosts you want in **Settings › General › GitHub**. NikoDeck runs `gh api --hostname <host> copilot_internal/user` in parallel for the discovered, checked hosts matching `github.com` or `*.ghe.com`. GitHub Enterprise Server (GHES) hosts are ignored for quotas. `gh` chooses the API endpoint and supplies the token; NikoDeck never reads it.
 
-Native polling runs at most every 5 minutes per host and only while an enabled page has an AI quotas, CodexBar, Quota ring or Clock status widget set to show Copilot. The quota card shows the share of premium requests used, the reset date, and limits for chat and completions when the plan has them. A `404`, a `403` indicating no Copilot seat, or a `200` whose `access_type_sku` is `no_access` produces no card or error for that host. PhoneBox checks that host again after 24 hours or after the agent restarts. Other refusals, network failures and unusable responses show an error for the affected host. On macOS, a fresh CodexBar reading can still take priority for `github.com` only. Untick **Copilot** to stop native polling, even if a widget has Copilot selected.
+Native polling runs at most every 5 minutes per host and only while an enabled page has an AI quotas, CodexBar, Quota ring or Clock status widget set to show Copilot. The quota card shows the share of premium requests used, the reset date, and limits for chat and completions when the plan has them. A `404`, a `403` indicating no Copilot seat, or a `200` whose `access_type_sku` is `no_access` produces no card or error for that host. NikoDeck checks that host again after 24 hours or after the agent restarts. Other refusals, network failures and unusable responses show an error for the affected host. On macOS, a fresh CodexBar reading can still take priority for `github.com` only. Untick **Copilot** to stop native polling, even if a widget has Copilot selected.
 
-**Kiro quotas** are off by default. Tick **Kiro** in **Settings › General › AI quotas & CodexBar** (or pick it in an AI quotas, CodexBar or Quota ring widget, or a Clock's status line) to show the plan's credits: the share used of the month's limit, the credits used and the limit, the reset date and the plan's name. PhoneBox asks nothing of the network for it: while the Kiro IDE runs it checks the account's usage about once an hour and writes the answer to its own client log (`q-client.log` under `%APPDATA%\Kiro\logs` on Windows, `~/Library/Application Support/Kiro/logs` on macOS, `~/.config/Kiro/logs` on Linux), and the agent reads the last complete answer there once a minute, only while an enabled page shows Kiro quotas. Kiro's sign-in and tokens are never opened. The reading is as fresh as the IDE's last check, so with the IDE closed the card keeps the last one, and when the reset date passes the window starts over at zero.
+**Kiro quotas** are off by default. Tick **Kiro** in **Settings › General › AI quotas & CodexBar** (or pick it in an AI quotas, CodexBar or Quota ring widget, or a Clock's status line) to show the plan's credits: the share used of the month's limit, the credits used and the limit, the reset date and the plan's name. NikoDeck asks nothing of the network for it: while the Kiro IDE runs it checks the account's usage about once an hour and writes the answer to its own client log (`q-client.log` under `%APPDATA%\Kiro\logs` on Windows, `~/Library/Application Support/Kiro/logs` on macOS, `~/.config/Kiro/logs` on Linux), and the agent reads the last complete answer there once a minute, only while an enabled page shows Kiro quotas. Kiro's sign-in and tokens are never opened. The reading is as fresh as the IDE's last check, so with the IDE closed the card keeps the last one, and when the reset date passes the window starts over at zero.
 
-**Codex live quotas** are off by default (normally PhoneBox reads Codex's local session logs without running `codex`).
+**Codex live quotas** are off by default (normally NikoDeck reads Codex's local session logs without running `codex`).
 Turn on **Read live Codex quotas with the Codex CLI** in **Settings › General › AI quotas & CodexBar** to query
 account-wide limits through `codex app-server` even when no Codex session is active. **Run these command-line tools every (minutes)**
 sets how often it runs after a successful reading (3 to 60, default 3) while Codex is selected in the provider list
@@ -606,7 +606,7 @@ is marked as personal data when you install it). Each reading is passed whole: `
 and `pc` every CPU, GPU, memory, disk, network and uptime reading with the device names. The rest of the panel, the settings
 and the other widgets stay out of reach. A plugin that is switched off, removed or changed since you approved it delivers
 nothing: its widget says *Plugin … is off or not installed* in place of the widget, and a Smart Stack card does the same. A
-plugin that needs a newer plugin API than the panel knows says *Update the PhoneBox app to show this widget*.
+plugin that needs a newer plugin API than the panel knows says *Update the NikoDeck app to show this widget*.
 
 A plugin whose frame tries to leave its sandbox (a link tapped in it counts) is paused on that phone until its files change
 or you switch it off and on again (keep the phone's panel connected, switch the plugin off, wait until its widget says it is
@@ -850,7 +850,7 @@ every minute by default. The phone never gets the addresses. A self-signed site 
 The **Internet box** widget shows your internet provider's box, read-only. **Show** picks one view: an overview with the live
 rates, the connection in detail, the connected devices and what each uses, the Ethernet ports, the Wi-Fi, the system or the
 history. For now it reads a Freebox (Free, France). Turn it on and connect it in **Settings › Connections › Internet box**;
-the box asks once, on its own front, to accept PhoneBox. More in [FREEBOX.md](FREEBOX.md).
+the box asks once, on its own front, to accept NikoDeck. More in [FREEBOX.md](FREEBOX.md).
 
 ### Lights (Elgato, Philips Hue, OpenRGB)
 
@@ -867,24 +867,24 @@ For **Philips Hue**, enter the IP address of the bridge in the same card, press 
 Hue app: a white lamp has its own range of color temperatures, and a lamp that shows a color has none until it is white
 again. A lamp whose wall switch is off can still look on, since the bridge keeps its last state. One bridge can be connected.
 
-How the bridge is trusted: when you connect it, PhoneBox reads its certificate and keeps the certificate's fingerprint with
+How the bridge is trusted: when you connect it, NikoDeck reads its certificate and keeps the certificate's fingerprint with
 the key. From then on the key goes only to that certificate, so another device at the same address never gets it. If the
 certificate changes, for example after a reset of the bridge, the widget says so and you connect the bridge again. The key is in `config.json.hue-bridge.json`
 next to your settings, readable by your user only; it is never shown and never sent to the phone. **Forget this bridge**
-deletes it here; the bridge itself keeps PhoneBox in its own list of apps. A **Connect** that fails after the press of the
+deletes it here; the bridge itself keeps NikoDeck in its own list of apps. A **Connect** that fails after the press of the
 button, or connecting another bridge, can leave an entry there too; you can remove them in the Hue app.
 
 Color lamps, and RGB devices of OpenRGB (below) with a Direct, Custom or Static mode, also have a row of **colors** when the
 control option is on: a tap gives the whole light that color and switches it on. **White** on a Hue lamp that has its own white
 uses that one, at 4000 K. A light that shows any other color has no mark in the row.
 
-For the **RGB devices of this computer** (keyboard, memory, fans...), PhoneBox uses [OpenRGB](https://openrgb.org) 0.9 or newer:
+For the **RGB devices of this computer** (keyboard, memory, fans...), NikoDeck uses [OpenRGB](https://openrgb.org) 0.9 or newer:
 start its SDK server (**SDK Server** tab), then turn on **Read OpenRGB on this computer** in the same card. The port is 6742
-unless you changed it in OpenRGB. PhoneBox connects to this computer only, and only while an enabled page shows a Lights
+unless you changed it in OpenRGB. NikoDeck connects to this computer only, and only while an enabled page shows a Lights
 widget. Each device is a light with the name it has in OpenRGB.
 
 - **Off** makes the device dark: black in its Direct, Custom or Static mode, or its own Off mode when it has none of them.
-  **On** brings back the mode and the colors it had. They are kept in memory, so after a restart of PhoneBox, or for a device
+  **On** brings back the mode and the colors it had. They are kept in memory, so after a restart of NikoDeck, or for a device
   that was dark already, the row says that it can't be switched on; choose a color, load a profile or set it in OpenRGB.
 - **Profiles**: a widget with the control option on and **Light name** empty also has a button for each profile you saved in
   OpenRGB. A profile sets every device it was saved with.
@@ -919,11 +919,11 @@ counts as missed. Today only breaks a streak once it is over.
 ### GitHub tasks
 
 The **GitHub** widget shows your pull requests, review requests and unread notifications. With `gh` 2.81.0 or later,
-PhoneBox discovers signed-in hosts with `gh auth status --json hosts --no-refresh`, retrying without `--no-refresh`
+NikoDeck discovers signed-in hosts with `gh auth status --json hosts --no-refresh`, retrying without `--no-refresh`
 if `gh` rejects the flag. During discovery, `gh` may check authentication against any host it knows, including
 unchecked hosts. In **Settings › General › GitHub**, tick the discovered hosts you want to read. Task requests use
 `gh api --hostname` and go only to those checked hosts. Only `github.com` is selected by default, and older versions
-of `gh` only support `github.com` for this widget. PhoneBox does not read, store or send GitHub tokens for this widget.
+of `gh` only support `github.com` for this widget. NikoDeck does not read, store or send GitHub tokens for this widget.
 The widget combines results and labels rows by host when more than one is selected. Pull request links open on their
 own host. When no enabled page widget or rule uses GitHub, **Settings › General › GitHub** shows **Find hosts** to
 discover or refresh hosts on demand.
@@ -1025,7 +1025,7 @@ corrected.
 
 Songs without timed lyrics show their plain lyrics, unless you turn that off. A player that reports no position (no
 timeline in Now playing) gets the words as a page, with a note that the lines can't follow the song. Apple Music in Chrome on
-Windows reports the length of the whole listening session instead of the song's: PhoneBox notices that after about half a minute, shows
+Windows reports the length of the whole listening session instead of the song's: NikoDeck notices that after about half a minute, shows
 no progress bar for it, and lets the lines follow from the next song on. *Timing offset*
 moves the lines earlier (positive) or later when a song's timing is off.
 *Timing offset per player* does the same for one player only, one `Name=ms` per line, where the name is the one **Now playing** shows for that player (for example `Spotify=-200` or `Apple Music=1000`): a song from that player uses its own value instead of the general offset, so a player that needs a lead does not shift the others. Names are not case sensitive; a player with no line, or a line without a number, uses the general offset. Values are held to ±5000 ms, like the general offset.
@@ -1058,7 +1058,7 @@ Select an area heading to collapse or expand its rows. The browser remembers whi
 matches inside those areas, and opening a setting by its link expands its area. Save still applies changes across every
 section.
 
-- **Setup guide**: on a computer with no phone connected yet and the shipped pages, a **Set up PhoneBox** card sits above
+- **Setup guide**: on a computer with no phone connected yet and the shipped pages, a **Set up NikoDeck** card sits above
   the page tabs: connect the phone (the USB state live, or **Turn on Wi-Fi pairing**, which asks first, then switches
   Wi-Fi on, saves, restarts the agent and opens the pairing codes), pick a **look** and your city, then **Save and open
   on phone**. A look is a short list of the templates below: it switches on its pages, adds the ones you do not have yet
@@ -1093,7 +1093,7 @@ section.
   widgets that do not fit are listed below the canvas and remain available to place by hand.
   **General → Display → Orientation** controls whether the phone stays in landscape or portrait, or switches layouts as
   its display rotates. Each phone follows its own screen, keeping the current page when it rotates.
-  Older PhoneBox apps ignore the new visibility setting and can show an orientation-only widget on both screens.
+  Older NikoDeck apps ignore the new visibility setting and can show an orientation-only widget on both screens.
   **Live preview** swaps the canvas for the real panel with your unsaved changes and live data.
 - **Rules**: automations, see [Rules](#rules).
 - **Shortcuts**: add, edit, reorder and test keys (label, emoji, colour). A key runs a program, presses a key
@@ -1119,7 +1119,7 @@ section.
   `page:` step, which switches them all. **Back** in the place of the page dots, Android's Back and the volume keys
   return to the page you came from, and a sub page can have keys that open other sub pages. A sub page is left out of
   swiping, the dots, the overview, page rotation and the pages chosen per phone under **Phones**; rules, webhooks, a
-  macro's `page:` step and a Page buttons widget that has it ticked can still open it. PhoneBox apps from before this
+  macro's `page:` step and a Page buttons widget that has it ticked can still open it. NikoDeck apps from before this
   show a sub page as an ordinary page.
   In the **Pages** list, sub pages sit together under **Sub pages**, each with the key that opens it or a warning when none
   does. Click the heading to fold or unfold them; with more than three they start folded.
@@ -1138,13 +1138,13 @@ section.
   whenever the room is dark (light sensor), when the computer is unreachable, and a hand near the phone to wake it; theme and accent colour, the album art tint (*Off*, *Subtle*, *Vivid* or *Immersive*, see [Appearance](APPEARANCE.md#album-art-tint); a page can have its own in **Page appearance**), orientation (landscape, portrait or follow the phone; how a page looks upright is set in **Pages**), clock seconds,
   vibration, including the **Completion vibration pattern** and **Completion vibration strength** in Display.
   Android phones can play the selected pattern at their normal strength, with adjustable strength on compatible models.
-  Display also controls the message when a session finishes and how long it stays (3 to 30 seconds, or until tapped), whether a tap on it brings the session's window (its terminal or editor) to the front on a Windows computer, a Mac or a Linux desktop under X11 (off by default; on a Mac it needs the Accessibility permission for PhoneBoxAgent, macOS asks once whether it may control System Events, and a window on another desktop (Space) or in full screen is not seen: another window of the app comes up instead, or, with none, the tap says the window was not found; on Linux it needs xdotool, as Press keys does there, brings a minimized window or one on another workspace back too, and doesn't work under Wayland yet; not for Codex, whose sessions don't tell their process, nor inside WSL or tmux), volume-key paging and brightness that follows the room (light sensor); [OLED burn-in protection](#appearance); [page switching](#rules) (home page, countdown, back home after);
+  Display also controls the message when a session finishes and how long it stays (3 to 30 seconds, or until tapped), whether a tap on it brings the session's window (its terminal or editor) to the front on a Windows computer, a Mac or a Linux desktop under X11 (off by default; on a Mac it needs the Accessibility permission for NikoDeck, macOS asks once whether it may control System Events, and a window on another desktop (Space) or in full screen is not seen: another window of the app comes up instead, or, with none, the tap says the window was not found; on Linux it needs xdotool, as Press keys does there, brings a minimized window or one on another workspace back too, and doesn't work under Wayland yet; not for Codex, whose sessions don't tell their process, nor inside WSL or tmux), volume-key paging and brightness that follows the room (light sensor); [OLED burn-in protection](#appearance); [page switching](#rules) (home page, countdown, back home after);
   kiosk options (screen pinning, the panel as the phone's home screen so it starts after a reboot, open an app's call screen
   when it rings over the panel (internet calls such as Telegram or WhatsApp; needs Notification access on the phone), keep the phone
   awake on the charger (or let it sleep when the computer is gone: [power standby](#power-standby)), open the
   panel when the phone is plugged in, which you can turn off for a phone you also
   use for app testing; no root needed); on macOS and Linux, optionally follow the computer lock (sleep the phone on lock,
-  wake it and open PhoneBox on unlock, with an ADB connection; phones secured by a PIN or password must be unlocked
+  wake it and open NikoDeck on unlock, with an ADB connection; phones secured by a PIN or password must be unlocked
   manually). On macOS lock sync needs the agent to run in the GUI session; on Linux it reads `org.freedesktop.login1`
   (`LockedHint`) and, where the compositor reports it (such as Hyprland `hyprctl monitors -j` or Sway
   `swaymsg -t get_outputs`), monitor power-off (DPMS), acting only on the chosen USB phone (nothing when unplugged); on
@@ -1176,7 +1176,7 @@ section.
   extension (Immich: the original file name), in one line at the bottom of the photo.
 - **Advanced**: the raw JSON.
 
-Settings live in `%APPDATA%\PhoneBox\config.json` (Linux: `~/.config/PhoneBox`, macOS: `~/Library/Application Support/PhoneBox`);
+Settings live in `%APPDATA%\NikoDeck\config.json` (Linux: `~/.config/NikoDeck`, macOS: `~/Library/Application Support/NikoDeck`);
 the phone picks up changes within a few seconds.
 Each save keeps the previous file as `config.json.bak` next to it. A key, token or password you remove or replace
 (write-only ones too, such as the AI quota keys) stays in that copy until the next successful save, or until you delete
@@ -1264,8 +1264,8 @@ panel wired to one computer sleep once that computer is gone, and light up again
   charge-capped port, or a board that keeps 5 V alive after shutdown. While another app is in front or the screen is
   off, the panel asks the agent nothing, so that quiet does not count: the wait starts when the panel is back in front.
 
-**Standby grace (s)** (3 to 600, default 30) is how long PhoneBox waits first, so a reboot or a network hiccup does
-not put the phone to sleep. Android's own screen-off timeout does the sleeping; PhoneBox only stops holding the
+**Standby grace (s)** (3 to 600, default 30) is how long NikoDeck waits first, so a reboot or a network hiccup does
+not put the phone to sleep. Android's own screen-off timeout does the sleeping; NikoDeck only stops holding the
 screen.
 
 When the computer is back, the agent wakes the phone and opens the panel. A swipe-only lock screen is dismissed, but
@@ -1274,9 +1274,9 @@ once. If the phone is protected by a PIN, password or pattern, you still unlock 
 yourself.
 
 Standby only acts on the USB phone you chose under **Phone connection**. While it is on,
-PhoneBox turns off Android's *stay awake while charging* setting (`stay_on_while_plugged_in`), because that system
+NikoDeck turns off Android's *stay awake while charging* setting (`stay_on_while_plugged_in`), because that system
 setting would keep the screen on anyway. It saves the phone's original value and puts it back when you turn standby
-off or choose another phone. If **Keep awake** is enabled, PhoneBox then applies its normal charging setting to
+off or choose another phone. If **Keep awake** is enabled, NikoDeck then applies its normal charging setting to
 the selected phone.
 
 The phone app never wakes the screen itself (its `WAKE_LOCK` permission is only for the Wi-Fi lock that keeps the
@@ -1307,10 +1307,10 @@ to use** only; with no phone chosen it does nothing.
 
 - **Lock** puts the phone to sleep; **unlock** wakes it and brings the panel forward. A swipe-only lock screen is
   stepped over; a PIN, pattern or password lock screen is never passed, and still asks you.
-- **Sleep:** when the computer suspends, PhoneBox sends one best-effort sleep key to the phone. When it resumes, the phone
+- **Sleep:** when the computer suspends, NikoDeck sends one best-effort sleep key to the phone. When it resumes, the phone
   is woken again, after the unlock if Windows locks the session on resume. A USB phone that is still reconnecting then
   is tried again for about a minute.
-- Only a phone PhoneBox put to sleep itself is woken. A phone that connects while the session is locked goes to sleep
+- Only a phone NikoDeck put to sleep itself is woken. A phone that connects while the session is locked goes to sleep
   instead of lighting up.
 - **Shutdown, restart and sign-out** stay with [Power standby](#power-standby) (*Sleep when the agent stops
   answering*): once Windows starts ending the session no process may start (adb would fail with 0xc0000142, #179), so
@@ -1322,17 +1322,17 @@ to use** only; with no phone chosen it does nothing.
 
 ## Linux packages (.deb and .rpm)
 
-Each [release](https://github.com/ersinkoc/phonebox/releases/latest) has the agent as a `.deb` for Debian and Ubuntu and
+Each [release](https://github.com/LordSigfrid/NikoDeck/releases/latest) has the agent as a `.deb` for Debian and Ubuntu and
 an `.rpm` for Fedora and openSUSE, for x64 and ARM64, as an alternative to `setup.sh`. Download the one for your system and
 install it with your package manager, which also pulls in adb:
 
 ```sh
-sudo apt install ./PhoneBox-<version>-linux-x64.deb          # Debian, Ubuntu (linux-arm64.deb on ARM)
-sudo dnf install ./PhoneBox-<version>-linux-x86_64.rpm       # Fedora (linux-aarch64.rpm on ARM); openSUSE: sudo zypper install
+sudo apt install ./NikoDeck-<version>-linux-x64.deb          # Debian, Ubuntu (linux-arm64.deb on ARM)
+sudo dnf install ./NikoDeck-<version>-linux-x86_64.rpm       # Fedora (linux-aarch64.rpm on ARM); openSUSE: sudo zypper install
 ```
 
-The agent goes into `/usr/lib/phonebox` (`phonebox-agent` on your `PATH`), with a systemd user service and a PhoneBox
-launcher in the applications menu. The service is not turned on for anyone by the package: each person who uses PhoneBox
+The agent goes into `/usr/lib/phonebox` (`phonebox-agent` on your `PATH`), with a systemd user service and a NikoDeck
+launcher in the applications menu. The service is not turned on for anyone by the package: each person who uses NikoDeck
 turns it on for themselves, without sudo, and it then starts at every login:
 
 ```sh
@@ -1340,29 +1340,29 @@ systemctl --user enable --now phonebox
 ```
 
 The settings are at http://127.0.0.1:8765 (the default port; a port saved in Settings takes over after the agent's next
-restart, so use that one from then on). The PhoneBox launcher opens them too, at whatever port the agent uses: while the
+restart, so use that one from then on). The NikoDeck launcher opens them too, at whatever port the agent uses: while the
 service runs it opens the running agent's settings, and with the service off it starts the agent and then opens them. The phone app comes from the same release
-(see [Installation](SETUP.md)). Settings and data stay where `setup.sh` puts them, in `~/.config/PhoneBox` and
-`~/.local/share/PhoneBox`.
+(see [Installation](SETUP.md)). Settings and data stay where `setup.sh` puts them, in `~/.config/NikoDeck` and
+`~/.local/share/NikoDeck`.
 
-PhoneBox does not update an agent installed this way: when a new release is out, Settings › Updates says so in place of
+NikoDeck does not update an agent installed this way: when a new release is out, Settings › Updates says so in place of
 the update button. There is no package repository, so `apt upgrade` or `dnf upgrade` will not offer it: download the
 new release's package and install it the same way as above, then restart the agent, which otherwise keeps running the old
-version until your next login. PhoneBox still updates the phone app.
+version until your next login. NikoDeck still updates the phone app.
 
 ```sh
 systemctl --user try-restart phonebox   # the service, if it runs (it stays off if you never turned it on)
 ```
 
-If you started the agent from the launcher instead, quit it with `pkill -u "$USER" -x 'phonebox-agent|PhoneBoxAgent'` (it runs as
-`phonebox-agent` from the launcher, and as `PhoneBoxAgent` after a restart from Settings), wait until
-`pgrep -u "$USER" -x 'phonebox-agent|PhoneBoxAgent'` prints nothing (it takes a few seconds to close its connections), and open the
+If you started the agent from the launcher instead, quit it with `pkill -u "$USER" -x 'phonebox-agent|NikoDeck'` (it runs as
+`phonebox-agent` from the launcher, and as `NikoDeck` after a restart from Settings), wait until
+`pgrep -u "$USER" -x 'phonebox-agent|NikoDeck'` prints nothing (it takes a few seconds to close its connections), and open the
 launcher again: opened sooner, the launcher finds the old agent still running and only opens its settings.
 
 If you installed with `setup.sh` before, run the uninstall script first (without `--purge`, so your settings stay): its
 service in `~/.config/systemd/user` would otherwise start the old agent in place of the package's.
 
-To remove PhoneBox, turn the service off, then remove the package. Your settings stay; delete the two folders above to
+To remove NikoDeck, turn the service off, then remove the package. Your settings stay; delete the two folders above to
 remove them too.
 
 ```sh
@@ -1423,8 +1423,8 @@ Look up the command in that tool's own documentation and put it in a key the sam
 
 The **phone mic** (Settings › General › Phone mic, off by default) makes the phone's microphone one of the computer's, over
 adb (USB or Wi-Fi). The phone needs Android 11 or later. On Windows it plays into a virtual cable such as VB-CABLE, and apps pick the cable's other end. On Linux it needs
-PipeWire and no cable: while it is on, apps list a microphone called **PhoneBox Mic**. PhoneBox doesn't
-change your default microphone; pick PhoneBox Mic in the app, or in the system's sound settings to use it everywhere. On a
+PipeWire and no cable: while it is on, apps list a microphone called **NikoDeck Mic**. NikoDeck doesn't
+change your default microphone; pick NikoDeck Mic in the app, or in the system's sound settings to use it everywhere. On a
 computer without any other microphone the system may use it by itself. It goes away when the phone mic is turned off. macOS is not supported.
 
 **Use the phone's call filter** (off by default) records with the filter Android uses in calls, against noise and echo. How
@@ -1441,11 +1441,11 @@ to be set up once in Settings first.
 
 ## Saving the last seconds of a game or the screen
 
-A recorder that keeps the last seconds in memory can write them to a file when something good has just happened. PhoneBox
+A recorder that keeps the last seconds in memory can write them to a file when something good has just happened. NikoDeck
 doesn't record anything itself: you start the recorder, and a key on the phone tells it to save.
 
 **Windows, with the Xbox Game Bar.** Turn on its background recording in the Windows settings (*Gaming › Captures*, the
-option to record what happened). Then add a **Press keys** key in PhoneBox with `win+alt+g`, the Game Bar's own
+option to record what happened). Then add a **Press keys** key in NikoDeck with `win+alt+g`, the Game Bar's own
 shortcut for the last 30 seconds. The length is set in the Game Bar. It records games and apps, but not the desktop or the
 File Explorer.
 
@@ -1469,7 +1469,7 @@ before it is ready ends it. For other lengths, see `man gpu-screen-recorder`.
 
 **OBS, on every system.** The **OBS replay buffer** widget starts and stops OBS's own replay buffer and saves it. In OBS,
 turn on the replay buffer (*Settings › Output*) and the WebSocket server (*Tools › WebSocket Server Settings*), then enter
-the address and password in PhoneBox's OBS settings and turn on *Allow OBS controls from the phone* in the widget's own
+the address and password in NikoDeck's OBS settings and turn on *Allow OBS controls from the phone* in the widget's own
 options (off by default). See [Control Deck](CONTROL-DECK.md).
 
 ## Wake-on-LAN
@@ -1545,17 +1545,17 @@ Share what you copy between the Mac and the phone. It starts with the clipboard.
 - **On the phone:** open the page overview (long-press the page dots) and tap **Phone bridge**, then turn on **Share
   the clipboard with the Mac**. Both switches, this one and the Mac's, must be on; the screen says whether it is
   connected, the Mac's switch is off, the computer has no bridge, the phone must be paired again (the Mac was paired
-  again or got a new key), or Android stopped the service (opening the screen starts it again). Android 13 and later asks to show notifications. On Samsung phones set PhoneBox's battery use to
-  **Unrestricted** (Settings › Apps › PhoneBox › Battery), or the system may stop the service.
+  again or got a new key), or Android stopped the service (opening the screen starts it again). Android 13 and later asks to show notifications. On Samsung phones set NikoDeck's battery use to
+  **Unrestricted** (Settings › Apps › NikoDeck › Battery), or the system may stop the service.
 - **Notifications on the Mac:** turn on **Settings › Phone bridge › Show phone notifications on this Mac**. Calls (who is
   calling), messages and the apps you allow on the phone then appear as macOS notifications, with the text of the
-  message. They carry the PhoneBox icon, with the phone app's own icon (Facebook, Messages) as the picture. The first time, the agent builds
+  message. They carry the NikoDeck icon, with the phone app's own icon (Facebook, Messages) as the picture. The first time, the agent builds
   a small program for that on your Mac (about 20 seconds, needs Xcode or the command line tools, nothing is downloaded) and
-  macOS asks whether PhoneBox may show notifications: allow it. Until then, or if it cannot be built, the notifications carry
+  macOS asks whether NikoDeck may show notifications: allow it. Until then, or if it cannot be built, the notifications carry
   Script Editor's icon, which is how macOS labels a notification from a program that has no app of its own. A banner stays for about five seconds and then waits in **Notification Center** (click the clock). **Send a
   test notification** shows one right away; save the settings first.
 - **Notifications from the phone:** on the Phone bridge screen turn on **Show notifications on the Mac**, then tap **Allow
-  notification access** and switch PhoneBox on in the list (on Android 13 and later the switch is greyed out until you
+  notification access** and switch NikoDeck on in the list (on Android 13 and later the switch is greyed out until you
   open **App info**, tap ⋮ and choose **Allow restricted settings**; the screen says so). The **Apps shown on the Mac** card below lists
   your apps with a switch each and a search box: only the ones you turn on are sent. At first only the phone's own dialer and messaging app are on.
   **All apps** sends every app instead (banking and other private notifications too), so it is off until you turn it
@@ -1577,14 +1577,14 @@ Share what you copy between the Mac and the phone. It starts with the clipboard.
   number (one lookup of that number, nothing is read in bulk or kept), and a name that arrives a moment later replaces
   the first notification. The app from Google Play does not ask for Contacts: it shows what
   Android's own notification shows, the number when there is no name.
-- The text goes only to your own paired phones over the PhoneBox link (USB or paired Wi-Fi / Tailscale), with the
+- The text goes only to your own paired phones over the NikoDeck link (USB or paired Wi-Fi / Tailscale), with the
   phone's key. Enable the bridge only on a computer where users and software with access to the local agent API are
-  trusted. The text is kept in memory and never stored or logged by PhoneBox (macOS itself keeps a notification in
+  trusted. The text is kept in memory and never stored or logged by NikoDeck (macOS itself keeps a notification in
   Notification Center until you clear it). A phone whose connection drops for a moment is sent what it missed when it
   reconnects (at most the last 20 copies, and only those from the last two minutes). See [PRIVACY.md](../PRIVACY.md).
 - **macOS asking before an app reads the clipboard:** newer macOS versions can ask whether an app may paste from other
-  apps (System Settings › Privacy & Security). If macOS asks about PhoneBox, choose Allow there, or it asks again at each
-  copy. If PhoneBox is denied, macOS gives it no text, nothing you copy reaches the phone, and the Phone bridge card says
+  apps (System Settings › Privacy & Security). If macOS asks about NikoDeck, choose Allow there, or it asks again at each
+  copy. If NikoDeck is denied, macOS gives it no text, nothing you copy reaches the phone, and the Phone bridge card says
   so (the log gets one line too, without the text).
 - Needs macOS: on Windows and Linux the card is hidden and the agent answers the phone with 501.
 - **The phone's music in Now playing (Android):** open the page overview (long-press the page dots) and tap **Phone
@@ -1598,10 +1598,10 @@ Share what you copy between the Mac and the phone. It starts with the clipboard.
   not sent to the computer and Custom HTML widgets never see it. It also works while the computer is off.
   - **Switching phone players:** while the widget is on the phone side, icons for the media players installed on the phone
     appear beside the switch (music apps alphabetically, video apps after them). Tap an icon to pin that player, pause
-    any other phone app that is playing, and start playback—PhoneBox resumes it in the background and only opens the app
+    any other phone app that is playing, and start playback—NikoDeck resumes it in the background and only opens the app
     briefly if it does not respond within a couple of seconds, returning to the panel once music starts. Tap the pinned
     icon again to unpin it and go back to following whichever phone player is active automatically. Tap the album cover
-    to open the active player and browse playlists; PhoneBox returns to the panel as soon as a track you picked starts
+    to open the active player and browse playlists; NikoDeck returns to the panel as soon as a track you picked starts
     playing within a minute and a half, not when the old one just runs on to the next (a pick in a song's last seconds
     counts as its end; returning automatically from another app may need a tap on Android 10 and later). To reorder
     the icons, hold and
@@ -1631,9 +1631,9 @@ banner and the countdown stay, and the switch covers every agent.
 
 When Codex asks for permission (run a command, edit a file, use an MCP tool…), the phone shows the project, tool and
 operation with **Allow** and **Deny**. Turn it on in **Settings › General › AI coding agent permission prompts** and
-install the Codex hook. PhoneBox adds a `PermissionRequest` command hook to `~/.codex/hooks.json`, preserving other
+install the Codex hook. NikoDeck adds a `PermissionRequest` command hook to `~/.codex/hooks.json`, preserving other
 hooks and keeping a backup next to the file. Codex requires new or changed hooks to be reviewed once: start a new
-Codex session and trust the PhoneBox hook from `/hooks` (CLI) or **Settings › Hooks** (desktop app). Requires a Codex
+Codex session and trust the NikoDeck hook from `/hooks` (CLI) or **Settings › Hooks** (desktop app). Requires a Codex
 release with `PermissionRequest` command hooks (tested with Codex 0.170.0; on older builds that gate hooks behind a
 feature flag, enable `codex_hooks = true` under `[features]` in `~/.codex/config.toml`).
 
@@ -1644,10 +1644,10 @@ MCP client ask one question on the paired phone. It works independently of the C
    ask_on_phone**. To allow answers outside the choices, also enable typed replies. Save your settings.
 2. **Codex CLI 0.174.0 or later.** Older versions can rewrite unrelated MCP entries, so use manual
    setup with those versions. Expand **Manage Codex MCP** to check the `phonebox` entry in your local
-   CLI profile. Click **Install MCP**. PhoneBox creates the key beside its config if needed and
+   CLI profile. Click **Install MCP**. NikoDeck creates the key beside its config if needed and
    runs `codex mcp add` with the settings port and `--bearer-token-env-var PHONEBOX_MCP_KEY`.
    Only the variable name goes into the profile. This keeps the key out of process arguments, the
-   URL and `codex mcp list`. If you set `CODEX_HOME`, use the same **absolute path** for PhoneBox
+   URL and `codex mcp list`. If you set `CODEX_HOME`, use the same **absolute path** for NikoDeck
    and Codex. They can start in different working directories, so a relative path can select
    different profiles.
 
@@ -1663,15 +1663,15 @@ MCP client ask one question on the paired phone. It works independently of the C
    ```
 
 3. **Start Codex.** For either bearer setup, load the key in a new PowerShell window and launch Codex
-   there. Repeat this in each new shell. If you start PhoneBox with `--config`, read the key beside
+   there. Repeat this in each new shell. If you start NikoDeck with `--config`, read the key beside
    that config instead. Programs started from this window can inherit the key.
 
    ```powershell
-   $env:PHONEBOX_MCP_KEY = Get-Content -Raw -LiteralPath "$env:APPDATA\PhoneBox\codex-mcp.key"
+   $env:PHONEBOX_MCP_KEY = Get-Content -Raw -LiteralPath "$env:APPDATA\NikoDeck\codex-mcp.key"
    codex
    ```
 
-   PhoneBox accepts either `Authorization: Bearer <key>` or the copied URL with `?key=`. Requests
+   NikoDeck accepts either `Authorization: Bearer <key>` or the copied URL with `?key=`. Requests
    with both are rejected. After changing the settings port, copy the address again and update the
    client URL. For bearer authentication, keep only the part before `?key=`.
 
@@ -1686,26 +1686,26 @@ MCP client ask one question on the paired phone. It works independently of the C
 **Remove MCP** runs `codex mcp remove phonebox` after confirmation, even with questions off. It removes
 the matching entry and its settings, including options such as `required` that the CLI may not show.
 Review any manual changes before confirming. The key stays in place
-for other clients. PhoneBox leaves disabled or conflicting entries alone. If you changed the port, used
+for other clients. NikoDeck leaves disabled or conflicting entries alone. If you changed the port, used
 a private URL, or customized the entry, check your Codex profile manually. Avoid editing it during setup.
 
 Treat the key and the full copied address like passwords. The client gets the reply and may save or forward it.
 Never enter secrets. To stop new requests, switch off MCP questions and save. If the key leaked,
-remove `codex-mcp.key` beside your PhoneBox config while questions are off. If Windows says the file
+remove `codex-mcp.key` beside your NikoDeck config while questions are off. If Windows says the file
 is in use, keep questions off and retry the deletion. Once the file is gone, turn MCP questions back
 on and **save** before clicking **Copy private MCP address**. Update the client with the new address
 or reload the environment variable and start a new Codex session.
-PhoneBox needs no restart. It checks the key again before showing the question and before returning
+NikoDeck needs no restart. It checks the key again before showing the question and before returning
 the answer. If a card is already open, you can dismiss it. The old address won't receive the answer.
 Linux and macOS agents do not expose these routes.
 
 When Claude Code asks for permission (run a command, edit a file, use an MCP tool…), the phone shows the request —
 project, tool and the command or file — with **Allow** and **Deny**. Turn it on in **Settings › General › Claude Code
-permission prompts** and press *Install hook*: PhoneBox adds a `PermissionRequest` hook to `~/.claude/settings.json`
+permission prompts** and press *Install hook*: NikoDeck adds a `PermissionRequest` hook to `~/.claude/settings.json`
 (and keeps a backup next to it as `settings.json.phonebox.bak`). If the phone is not connected or nobody answers in
 time, the hook returns no decision and Claude Code asks in the terminal as usual. Answering in Claude Code's own
 window removes the card from the phone too: *Install hook* also adds short `PostToolUse`, `Stop` and
-`UserPromptSubmit` hooks that tell PhoneBox Claude Code went on, and *Remove hook* takes them out again. Optionally only when you have been
+`UserPromptSubmit` hooks that tell NikoDeck Claude Code went on, and *Remove hook* takes them out again. Optionally only when you have been
 away from the keyboard for a minute. Each hook (Claude Code, Codex and Cursor) keeps the seconds to answer it was
 installed with. A shorter time applies to the phone card at once; for a longer one, remove the hook and install it
 again, or the hook gives up before the phone does. To have a reinstalled Cursor hook cover WSL as well, turn on **Also
@@ -1718,7 +1718,7 @@ so the Pet can show whether Claude Code is reading, searching, editing, running 
 failed tool. The agent reads the call on this computer only to pick one of those fixed states and keeps nothing of it;
 the phone gets the state on the session's row. Each hook gives up after a few seconds and never holds Claude Code up.
 *Remove hook* takes them out, and while they are not installed the agent ignores anything sent to that address. The
-same row shows whether they are installed, so a hook from an older PhoneBox is easy to spot. Codex, Antigravity and
+same row shows whether they are installed, so a hook from an older NikoDeck is easy to spot. Codex, Antigravity and
 the other tools need no hook: the Pet reads their last tool from the sessions the agent already watches.
 
 **Keep prompts waiting while the phone is away** (Settings › General, next to the Claude Code options; off by
@@ -1764,7 +1764,7 @@ Claude Code session files.
 Claude Code inside WSL reads its hooks from the distro's own `~/.claude/settings.json`. With **Also watch Claude Code in
 WSL** on, *Install hook* writes the same hooks there too (with `curl` instead of `curl.exe`), in each running distro
 where Claude Code has been used (its home has a `~/.claude` folder); the settings list those files under the button
-before you press it. PhoneBox remembers the distros it installed to, so *Remove hook* still takes the hooks off there
+before you press it. NikoDeck remembers the distros it installed to, so *Remove hook* still takes the hooks off there
 after WSL watching is turned off (once the distro runs: a stopped distro is never started for it). With WSL watching
 off and no hook installed in a distro, the settings page does not look into WSL at all. The hooks reach the agent on
 `127.0.0.1`, which works when WSL shares the loopback with Windows (`networkingMode=mirrored` in `.wslconfig`; the
@@ -1775,18 +1775,18 @@ on Windows when you turn WSL watching on, the button shows *Remove hook*: press 
 distro gets the hooks too.
 
 Writing into a distro goes through `\\wsl.localhost`, which leaves a replaced file readable by every user in the
-distro, so PhoneBox sets `settings.json` and its `.phonebox.bak` back to `600` right after, with `chmod` run in the
+distro, so NikoDeck sets `settings.json` and its `.phonebox.bak` back to `600` right after, with `chmod` run in the
 distro through `wsl.exe`. If that fails, the distro stays listed with the hook and *Remove hook* tries again. A
 `settings.json` that is a symlink (dotfiles managed with stow or home-manager) can't be followed from Windows:
-PhoneBox leaves it, and the file it points to, alone and says so, and the hooks then have to be added inside the
-distro. *Remove hook* rewrites only a file that has PhoneBox's hooks; any other file, an empty one too, stays exactly
+NikoDeck leaves it, and the file it points to, alone and says so, and the hooks then have to be added inside the
+distro. *Remove hook* rewrites only a file that has NikoDeck's hooks; any other file, an empty one too, stays exactly
 as it is.
 
 ### Claude Code on other machines
 
 Claude Code running on another machine (a server, a NAS, a VM; Linux or macOS with `curl`) can ask on the phone too.
 Turn on **Wi-Fi & Tailscale** in General, then **Also take permission prompts and replies from Claude Code on other
-machines** under the Claude Code options (off by default). Add a machine, give it a name and save: PhoneBox makes a key
+machines** under the Claude Code options (off by default). Add a machine, give it a name and save: NikoDeck makes a key
 for that machine alone. Each machine has its own key, so you can remove one, or give it a **New key**, without touching
 the others.
 
@@ -1816,7 +1816,7 @@ and Claude Code asks on that machine.
 
 Removing a machine, giving it a new key or turning the switch off makes this computer refuse its requests. It does not
 stop them: the hooks on that machine keep sending the key and what they carry (a Write's file content, Claude's last
-reply) each time Claude Code runs them. To stop that, delete the PhoneBox hook entries from `~/.claude/settings.json`
+reply) each time Claude Code runs them. To stop that, delete the NikoDeck hook entries from `~/.claude/settings.json`
 on that machine, and `~/.claude/phonebox-hook.key` with them. Sessions on another machine are not listed in the AI sessions widget, and the reply card's project is
 the folder's name.
 
@@ -1834,7 +1834,7 @@ section. The installer uses the saved timeout and writes a `PermissionRequest` h
 settings file: the 中国版's `~/.workbuddy/settings.json`, and the 国际版's `~/.workbuddy-ai/settings.json`
 when that edition's folder is there — it keeps the existing settings either way. Restart WorkBuddy after
 installation and use its default permission mode to see prompts.
-To avoid duplicate prompts, remove any old PhoneBox entry you copied manually before installing this one.
+To avoid duplicate prompts, remove any old NikoDeck entry you copied manually before installing this one.
 The event provides the session ID, working directory, tool name and tool input. The phone returns Allow or Deny.
 If the phone does not answer, WorkBuddy keeps its own approval flow.
 [Tencent hook reference](https://cloud.tencent.com/document/product/1831/137030#permissionrequest).
@@ -1857,7 +1857,7 @@ The AI sessions widget then also offers a **WorkBuddy history** fold-out listing
 
 Pi and Gentle Shell ask through a Pi extension, not another session source: they share one session format and one
 reader, so a machine with both shows one entry each, and the approval options sit in the same permission-prompt card
-under **Pi**. Press *Install hook* and PhoneBox writes `phonebox-approvals.ts` into the extensions folder of each
+under **Pi**. Press *Install hook* and NikoDeck writes `phonebox-approvals.ts` into the extensions folder of each
 agent folder that exists — `~/.pi/agent/extensions` (or `PI_CODING_AGENT_DIR/extensions`) and
 `~/.gentle-shell/agent/extensions` — and *Remove hook* deletes it. A folder that is not there is never created. When
 `PI_CODING_AGENT_DIR` points at Gentle Shell's own folder there is one folder only: it is listed once, as Gentle
@@ -1866,7 +1866,7 @@ an error naming both folders instead of claiming success; *Remove hook* needs no
 delete. Every `bash` call reaches the phone, a read-only command such as `pwd` included, and so does every file `write`
 and every `edit`; reading and the rest run without asking. The card shows the tool and the command or file, with
 **Allow** and **Deny**. Deny blocks the call and tells Pi why. Everything else — Allow, no
-phone, no answer before the card's time runs out, or PhoneBox not running — leaves the call alone, so an unreachable
+phone, no answer before the card's time runs out, or NikoDeck not running — leaves the call alone, so an unreachable
 phone can never wedge the agent. Turn on **Ask on the phone for Pi** and **Ask on the phone for Gentle Shell** separately:
 each switch only decides whether that agent's prompts are offered to the phone. Restart the agent, or run `/reload` in
 Pi, after installing. The card waits for Claude's answer time as it is now, but never longer than it was when the
@@ -1876,11 +1876,11 @@ the agent or run `/reload` again.
 **DeepSeek Harness (DSH)** has no hook file to install: a DSH plugin posts each `PermissionRequest` directly to the
 agent over loopback. Open **Settings › General › DeepSeek Harness** (under **AI agents**), switch on **Ask on the
 phone**, choose the DSH profile and press **Install plugin**; restart DeepSeek Harness afterwards. The button writes
-PhoneBox's bundled `dsh-plugin` to PhoneBox's data folder and lets DSH's CLI add it to the chosen profile's dependency
+NikoDeck's bundled `dsh-plugin` to NikoDeck's data folder and lets DSH's CLI add it to the chosen profile's dependency
 and bundle lists. The phone
 shows the same Allow / Deny card, labelled `DSH`, with the tool and the reason DSH gives for asking — no command, file
 or project, because DSH's approval seam carries neither the tool arguments nor the session's workspace. Allow and Deny
-travel back to DSH's approval seam; no phone, no answer within the card's time, or PhoneBox
+travel back to DSH's approval seam; no phone, no answer within the card's time, or NikoDeck
 not running leaves DSH's own approval answerers in place, so an unreachable phone never grants permission. DSH has no
 "always allow" outcome, so the phone's card offers Allow / Deny only, and it names no command: DSH's approval request
 carries none, so an Allow on the phone approves without showing what will run. Only tool calls that the DSH plugin
@@ -1889,7 +1889,7 @@ chooses to forward reach the phone, and the approval bridge reads no DSH files. 
 Cursor has no permission-prompt hook; its `beforeShellExecution` and `beforeMCPExecution` hooks run before **every**
 shell command and MCP tool call of the agent, also the ones Cursor would run by itself. So Cursor prompts are off until
 you turn on **Ask on the phone for Cursor** and press *Install hook* next to Cursor in **Settings › General › AI coding
-agent permission prompts**: PhoneBox adds both hooks to `~/.cursor/hooks.json` (keeping your own hooks and a backup as
+agent permission prompts**: NikoDeck adds both hooks to `~/.cursor/hooks.json` (keeping your own hooks and a backup as
 `hooks.json.phonebox.bak`). This switch is Cursor's own: Claude Code's *Ask on the phone* and *Only when I am away*
 do not apply to it, while the seconds to answer are shared. While a phone is connected, each command then waits for
 **Allow** or **Deny** on it; Allow
@@ -1897,7 +1897,7 @@ runs it without Cursor's own prompt, Deny blocks it and tells the agent so. With
 the timeout, or with the agent not running, the hook prints nothing and Cursor goes on as it would without it.
 Projects opened over Remote - WSL run their hooks inside the distro, from its own `~/.cursor/hooks.json`: with **Also
 watch Cursor in WSL** on, *Install hook* writes there too (in each running distro where Cursor's server has been used);
-PhoneBox remembers the distros it installed to, so *Remove hook* still takes it off there after WSL watching is
+NikoDeck remembers the distros it installed to, so *Remove hook* still takes it off there after WSL watching is
 turned off (once the distro runs: a stopped distro is never started for it). With WSL watching off and no hook
 installed in a distro, the settings page does not look into WSL at all. That hook reaches the agent on `127.0.0.1`,
 which works when WSL shares the loopback with Windows
@@ -1906,19 +1906,19 @@ which works when WSL shares the loopback with Windows
 Antigravity uses its documented `PreToolUse` hook in `~/.gemini/config/hooks.json`
 ([Antigravity Hooks](https://antigravity.google/docs/hooks)). Prompts are off until you turn on **Ask on the phone for
 Antigravity** and press *Install hook* next to Antigravity in **Settings › General › AI coding agent permission
-prompts**: PhoneBox merges one `phonebox-approvals` entry into `~/.gemini/config/hooks.json` (preserving all other hooks
+prompts**: NikoDeck merges one `phonebox-approvals` entry into `~/.gemini/config/hooks.json` (preserving all other hooks
 and writing `hooks.json.phonebox.bak` first), and *Remove hook* removes only that entry. The default matcher covers
 mutating and external tools (`run_command`, `write_file`, `edit_file`, `call_mcp_tool`, `mcp_*`, `browser_*`,
 `manage_task`, `schedule`); read-only tools pass through to Antigravity untouched. While a phone is connected, each
 matched call waits for **Allow** or **Deny** on the phone; Allow returns `{"decision":"auto_approve"}` and Deny blocks
-execution with a reason. Without a phone, with the switch off, on timeout, or with PhoneBox closed, the hook prints
+execution with a reason. Without a phone, with the switch off, on timeout, or with NikoDeck closed, the hook prints
 nothing and fails open to Antigravity's own prompt. Start a new Antigravity session after installing or removing the
 hook so it reloads `hooks.json`.
 
 OpenCode needs no hook: prompts are off until you turn them on — press the **Ask on the phone** switch under
 **Settings › General › AI coding agent permission prompts** (or set `"phoneApprovals": true` in the `opencode` section
 of `config.json`). While it is on, when OpenCode's background service (`opencode serve --service`, which the desktop
-app and the CLI keep running) asks for permission — run a command, edit a file, fetch a page — PhoneBox reads it from
+app and the CLI keep running) asks for permission — run a command, edit a file, fetch a page — NikoDeck reads it from
 `~/.local/state/opencode/service.json`'s local API and shows the same card, with **Allow**, **Always allow** and
 **Deny**. Allow answers once, Always allow also saves OpenCode's proposed pattern for the project (its own "saved
 approval") — the card shows which pattern that would be before the countdown ends — and Deny rejects. If nobody answers
@@ -2109,9 +2109,9 @@ While it is off, `speak` and `audio` do nothing and the notification only shows.
 ones in the phone's settings), a string reads that text instead of the one shown, and `lang` picks the language
 (`en-US`; the phone's own without it). To use a voice made on the computer, save it as `<id>.mp3`, `.ogg` or `.wav` (up
 to 8 MB; the id is 32 hex characters, a UUID without its dashes) in the `voice/out` folder next to `agent.log` (Windows:
-`%LOCALAPPDATA%\PhoneBox\voice\out`, Linux: `~/.local/share/PhoneBox/voice/out`, macOS:
-`~/Library/Application Support/PhoneBox/voice/out`), and send that id as `audio`. With `speak` in the same notification,
-the phone's voice takes over when the clip can't be played. PhoneBox makes no clips and deletes none: whatever writes
+`%LOCALAPPDATA%\NikoDeck\voice\out`, Linux: `~/.local/share/NikoDeck/voice/out`, macOS:
+`~/Library/Application Support/NikoDeck/voice/out`), and send that id as `audio`. With `speak` in the same notification,
+the phone's voice takes over when the clip can't be played. NikoDeck makes no clips and deletes none: whatever writes
 them cleans them up.
 
 A clip plays at the volume of the finish sound, **Sound volume** in the same settings; the phone's own voice follows the
@@ -2188,10 +2188,10 @@ The steps between `repeat:` and `endrepeat` run that many times, from 1 to 50. A
 - **Once at a time:** pressing its key again while it runs does nothing. Battery care tries again when
   it needs it meanwhile, and so does a rule that has to switch it back off. A rule that would start it does not.
 - **Not in a `repeat:`:** keys and shortcuts that switch power, lock the computer or put it to sleep: the built-in ones,
-  battery care's two shortcuts, Win + L, and commands such as `shutdown` or `systemctl suspend`. PhoneBox can't look into
+  battery care's two shortcuts, Win + L, and commands such as `shutdown` or `systemctl suspend`. NikoDeck can't look into
   a script of your own, so don't repeat one that does this.
 
-PhoneBox versions before this one don't know `repeat:`: after going back to one, such a macro stops at that step.
+NikoDeck versions before this one don't know `repeat:`: after going back to one, such a macro stops at that step.
 
 A mistake is refused when you save, with the number of the step.
 
@@ -2236,7 +2236,7 @@ rule ends 4 s after its condition), **rest** for a while before acting again, an
 **Night screen, and the phone's screen off.** *Show the night screen* lasts as long as the rule holds, for example while you
 are away from the keyboard for 5 minutes. **Also turn the phone's screen off** (off by default) sends the phone chosen in
 **Phone to use** to sleep too, over USB only: over Wi-Fi a sleeping phone may drop its connection, so there it keeps the night
-screen. When the rule ends, PhoneBox wakes the phone with the panel in front, but only if it put the phone to sleep itself
+screen. When the rule ends, NikoDeck wakes the phone with the panel in front, but only if it put the phone to sleep itself
 and it is still asleep; a PIN, pattern or password still asks. While the computer is locked and the phone
 follows its lock, it is woken after the unlock.
 
@@ -2329,7 +2329,7 @@ rule is active, such as after five minutes away from the PC. A tap temporarily w
 normal night schedule applies independently.
 
 **Battery care** (Settings › General) keeps the phone's battery between two levels, 50–80 % by default, so a panel
-that is always plugged in lasts longer. Phones cannot stop charging without root, so PhoneBox switches the power
+that is always plugged in lasts longer. Phones cannot stop charging without root, so NikoDeck switches the power
 where it comes from: a smart plug in Home Assistant, or two shortcuts (for example `uhubctl` for a USB hub with
 switchable ports). A shortcut that locks the computer or switches its screens or sound cannot be a power shortcut, nor one that reaches such a shortcut through a macro or a cycle: the pickers leave it out, the settings refuse to save it, and one already saved is refused instead of running. The panel keeps running over Wi-Fi while the USB power is off.
 When the agent quits while the power is off, it switches it back on first (or, when it can't then, at its next start), always on the plug or shortcut it switched off.
@@ -2360,24 +2360,24 @@ or reinstall without the original battery ID key, select the device again. Devic
 registry entry may need to be selected again after reconnecting or restarting the agent.
 
 **Device batteries** (Settings › General, Windows) can also show Corsair wireless headsets, mice and keyboards on
-the Device batteries widget. This is off by default: while it is on, PhoneBox asks their USB receiver, or the device
+the Device batteries widget. This is off by default: while it is on, NikoDeck asks their USB receiver, or the device
 on its cable, for the battery level and charging state. Nothing is changed on the device, and iCUE keeps working.
 Only listed receivers and devices are asked. A device on a receiver is first asked which product it is, and only a
 listed one is asked for its battery. A device behind a receiver that does not answer is left alone until it has
 disconnected and come back, or the receiver has been plugged in again.
 
 AULA and AJAZZ wireless keyboards (the AULA F108 Pro, the AJAZZ AK820 MAX) can be shown there as well (a second switch
-in the same place, also off by default). Their 2.4 GHz dongle answers on a vendor HID collection: PhoneBox asks it for
+in the same place, also off by default). Their 2.4 GHz dongle answers on a vendor HID collection: NikoDeck asks it for
 the battery level. Nothing is changed on the keyboard, and it answers only while it is switched to 2.4 GHz mode.
 Logitech wireless mice, keyboards and headsets can be shown there as well (a third switch in the same place, also
-off by default). They answer on their own HID++ 2.0 collection: PhoneBox asks the receiver, or the device on its
+off by default). They answer on their own HID++ 2.0 collection: NikoDeck asks the receiver, or the device on its
 cable, for the battery level and the charging state. Nothing is changed on the device, and G HUB keeps working. A
 mouse that reports only its battery voltage gets a level computed from it, the way the other open-source readers do.
 Headsets such as the G535 and the G733 report a voltage as well, so their level can differ a little from G HUB's.
 A device that sleeps or is switched off doesn't answer: its last level stays for up to 12 hours while the receiver
 is plugged in, and for 10 minutes otherwise.
 SteelSeries wireless mice, keyboards and headsets can be shown there too (a switch in the same place, off by default).
-PhoneBox asks SteelSeries GG on this computer, so GG has to be running; without it, and while a mouse sleeps, the device
+NikoDeck asks SteelSeries GG on this computer, so GG has to be running; without it, and while a mouse sleeps, the device
 is not in the list. It is written from the answers GG gives for an Aerox 3 Wireless. SteelSeries doesn't document this
 way of reading, so an update of GG can break it.
 A gauge follows the model and device type reported for a Logitech receiver slot. Two units of the same model
@@ -2385,7 +2385,7 @@ paired to that slot at different times can look identical. Devices on a receiver
 only in the list.
 
 VGN wireless mice (the Dragonfly 3 and F1 V5 families, the 3 MINI and the 3 RT+) can be shown there as well (a fourth
-switch in the same place, also off by default). Their 2.4 GHz dongle answers on a vendor HID collection: PhoneBox asks
+switch in the same place, also off by default). Their 2.4 GHz dongle answers on a vendor HID collection: NikoDeck asks
 it for the device info, and the answer carries the battery level. Nothing is changed on the mouse, and it answers only
 while it is switched on; the level comes with no charging state. The widget names a mouse by its English model name
 (VGN Dragonfly 3 Turbo+, VGN Dragonfly F1 V5 Turbo+…).
@@ -2393,7 +2393,7 @@ while it is switched on; the level comes with no charging state. The widget name
 **Device batteries on Linux.** UPower continues to work without USB access. To also query 2.4 GHz receivers,
 turn on **Settings › General › Device batteries › Read battery levels from Linux USB receivers**. This is
 off by default. Wake the mouse and keyboard. If a receiver stops answering, or holds up a request for longer
-than an answer takes, PhoneBox waits one minute before trying again, increasing to five minutes. A successful
+than an answer takes, NikoDeck waits one minute before trying again, increasing to five minutes. A successful
 reply resets the delay. Turning the switch off removes the receivers from the widget on its next refresh;
 turned on again, they come back with a new reading, not the one from before.
 
@@ -2420,7 +2420,7 @@ ENV{.phonebox_interface}=="1", KERNELS=="0003:3537:100B.*", MODE="0600", TAG+="u
 ```
 
 Run `sudo udevadm control --reload-rules` and reconnect the receivers. Turning off the switch stops
-PhoneBox queries. To revoke the OS permission, remove the rule, reload the rules and reconnect.
+NikoDeck queries. To revoke the OS permission, remove the rule, reload the rules and reconnect.
 
 **Status requests.** The following layouts come from the linked public protocol implementations.
 Bytes are hexadecimal, offsets start at zero and unspecified bytes are zero.
@@ -2434,7 +2434,7 @@ Bytes are hexadecimal, offsets start at zero and unspecified bytes are zero.
 - [Cyclone 2](https://github.com/vdemonchy/cyclone2-linux/blob/3ea3249cb79cff8914e9cbc666a653529a567d5e/internal/protocol/protocol.go)
   uses `0F 03` followed by 62 zero bytes to wake the state stream. The state reply itself indicates
   presence. There is no separate link query. The request leaves the target and payload zero, so it
-  does not select the LED register writer (target `20`) or send settings. PhoneBox accepts only 64-byte
+  does not select the LED register writer (target `20`) or send settings. NikoDeck accepts only 64-byte
   `12` reports with a binary cable flag at byte 35, a percentage at 36 and zero at 37.
 
 ## Security & privacy
@@ -2468,7 +2468,7 @@ Bytes are hexadecimal, offsets start at zero and unspecified bytes are zero.
 - **AI agent permission prompts** are opt-in. The Codex and Claude Code hooks installed on this computer only post the
   request to the agent on `127.0.0.1` (Claude Code on other machines, below, posts over the Wi-Fi port); the phone can
   only answer allow or deny for that one request.
-- **Claude Code on other machines** (opt-in, off by default) uses one key per machine, made by PhoneBox. That key opens
+- **Claude Code on other machines** (opt-in, off by default) uses one key per machine, made by NikoDeck. That key opens
   only Claude Code's three hook addresses on the Wi-Fi port, only as an `Authorization: Bearer` header (never in the
   URL, never from a browser), and only while the switch is on. The phone key and the webhook key never open those
   addresses, and nothing opens them without a key. The card's machine name comes from the key that matched. Turning
@@ -2481,17 +2481,17 @@ Bytes are hexadecimal, offsets start at zero and unspecified bytes are zero.
   prompt at a time (allow, always allow or deny) and sees the command, any message and the pattern an always allow
   would save; nothing else about the session is sent.
 - **Claude quota:** read with the OAuth token Claude Code stores in `~/.claude/.credentials.json`, sent only to
-  `api.anthropic.com/api/oauth/usage` (the endpoint behind Claude Code's `/usage`). The token is read-only: PhoneBox
+  `api.anthropic.com/api/oauth/usage` (the endpoint behind Claude Code's `/usage`). The token is read-only: NikoDeck
   never refreshes it, so it can't interfere with Claude Code. This endpoint is undocumented and may change.
-  It is rate limited per account and shared with Claude Code, so PhoneBox asks at most every 3 minutes, and waits
+  It is rate limited per account and shared with Claude Code, so NikoDeck asks at most every 3 minutes, and waits
   longer after errors and as long as a `429` asks for, across restarts too. An expired or refused token is not sent:
-  PhoneBox waits until Claude Code renews it. It is asked only while something reads Claude's quota: a widget that
+  NikoDeck waits until Claude Code renews it. It is asked only while something reads Claude's quota: a widget that
   shows Claude, a pet that reacts to quotas, a Custom HTML widget, a quota rule that can match Claude, or a request
   for `/api/quotas` from the settings page or a script in the last 10 minutes (the panel's own requests count only for
   what it shows). Coming back never asks sooner than the wait above allows, and neither does the **↻** on a Claude card.
 - **Codex quota and sessions** are read from local files in `~/.codex/sessions`. With the opt-in
   **Read live Codex quotas with the Codex CLI** setting (**Settings › General › AI quotas & CodexBar**, off by
-  default), PhoneBox also queries `codex app-server` at the **Run these command-line tools every (minutes)** interval (3 to 60, default 3;
+  default), NikoDeck also queries `codex app-server` at the **Run these command-line tools every (minutes)** interval (3 to 60, default 3;
   after a failure it waits the greater of that interval and a back-off of up to 30 minutes) while Codex is selected in the provider list and fresh CodexBar data is unavailable. No coding session or inference prompt is
   required, and local session quota stays as fallback. Claude Code sessions come from
   `~/.claude/sessions`. Grok sessions come from local files under `~/.grok/sessions` (or `GROK_HOME`): the project
@@ -2538,7 +2538,7 @@ Bytes are hexadecimal, offsets start at zero and unspecified bytes are zero.
 - **Native Antigravity quota:** the agent reads the running Antigravity server's port and CSRF token from its
   process arguments and queries its loopback quota/status API, or invokes the signed-in CLI's structured usage
   command. Only measured quota fields reach the panel; CLI conversation identifiers and token counters are omitted.
-  PhoneBox does not manage Google OAuth credentials; the CLI uses its own authentication. CLI auto-updates are
+  NikoDeck does not manage Google OAuth credentials; the CLI uses its own authentication. CLI auto-updates are
   disabled for these probes.
 - **No telemetry**: no accounts, no analytics, no crash reports. The [privacy policy](../PRIVACY.md) lists every
   connection the agent and the app make (update check, weather, the widgets that use public APIs) and how to turn

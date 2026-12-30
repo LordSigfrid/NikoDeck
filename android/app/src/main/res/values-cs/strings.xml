@@ -7,13 +7,13 @@
     <string name="pair_progress">Párování s %1$s…</string>
     <string name="pair_done">Spárováno s %1$s</string>
     <string name="pair_failed_title">Párování se nezdařilo</string>
-    <string name="pair_failed_unreachable">Nelze se připojit k %1$s na adrese %2$s. Telefon a počítač musí být ve stejné síti nebo oba připojené přes Tailscale. Brána firewall počítače musí povolit připojení PhoneBoxu.</string>
+    <string name="pair_failed_unreachable">Nelze se připojit k %1$s na adrese %2$s. Telefon a počítač musí být ve stejné síti nebo oba připojené přes Tailscale. Brána firewall počítače musí povolit připojení NikoDecku.</string>
     <string name="pair_failed_code">%1$s kód nepřijal. Kód platí 5 minut a lze ho použít jen jednou. Spusťte párování znovu na počítači.</string>
     <string name="pair_failed_answer">%1$s vrátil kód odpovědi %2$d.</string>
     <string name="pair_failed_certificate">Certifikát počítače se liší od certifikátu v QR kódu. Spusťte párování znovu.</string>
     <string name="pair_paste">Vložit párovací odkaz</string>
     <string name="pair_paste_empty">Ve schránce není žádný párovací odkaz. V počítači zvolte „Zkopírujte párovací odkaz“, pošlete odkaz do tohoto telefonu, zkopírujte ho zde a zkuste to znovu.</string>
-    <string name="pair_paste_invalid">Schránka neobsahuje úplný párovací odkaz PhoneBoxu. Zkopírujte celý odkaz znovu a zkuste to ještě jednou.</string>
+    <string name="pair_paste_invalid">Schránka neobsahuje úplný párovací odkaz NikoDecku. Zkopírujte celý odkaz znovu a zkuste to ještě jednou.</string>
     <string name="ok">OK</string>
     <string name="webview_failed">Panel na tomto telefonu nepoběží: Android nedokázal spustit WebView. Některé telefony s Androidem 5 nezvládnou verze WebView, které NikoDeck potřebuje.</string>
     <string name="bridge_title">Most k telefonu</string>
@@ -56,7 +56,7 @@
     <string name="bridge_last_ok">Poslední oznámení dorazilo do Macu</string>
     <string name="bridge_last_off">Poslední oznámení: přepínač oznámení v Macu je vypnutý</string>
     <string name="bridge_last_failed">Poslední oznámení se do Macu nedostalo; uchovává se dvě minuty</string>
-    <string name="bridge_access_idle">Přístup k oznámením je povolen, ale Android ještě nespustil naslouchání. Otevřete tuto obrazovku znovu nebo zkontrolujte nastavení baterie PhoneBoxu.</string>
+    <string name="bridge_access_idle">Přístup k oznámením je povolen, ale Android ještě nespustil naslouchání. Otevřete tuto obrazovku znovu nebo zkontrolujte nastavení baterie NikoDecku.</string>
     <string name="no_clock_app">Nenašla se žádná aplikace hodin</string>
     <string name="safe_graphics_on">NikoDeck spadl dvakrát během 15 minut, pravděpodobně kvůli grafickému ovladači tohoto telefonu. Nyní používá bezpečnou grafiku (bez rozostření a efektů skla). Změnit to můžete v přehledu stránek v části Grafika.</string>
     <string name="safe_graphics_software">NikoDeck nyní vykresluje panel softwarově, což může být pomalejší: znovu spadl s vypnutými efekty, pravděpodobně kvůli grafickému ovladači tohoto telefonu. Změnit to můžete v přehledu stránek v části Grafika.</string>

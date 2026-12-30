@@ -36,7 +36,7 @@ USB または Wi-Fi で接続し、PC の状態や AI コーディングセッ�
 <p align="center">
   <a href="https://ersinkoc.github.io/phonebox/"><b>ライブデモを試してみる</b></a> ·
   <a href="#windows-installer"><b>Windows 版をダウンロード</b></a> ·
-  <a href="https://github.com/ersinkoc/phonebox/releases/latest"><b>すべてのダウンロード</b></a>
+  <a href="https://github.com/LordSigfrid/NikoDeck/releases/latest"><b>すべてのダウンロード</b></a>
 </p>
 
 <p align="center"><img src="hero-0.6.png" width="900" alt="3 台の Android スマートフォンに自動化、ホーム、プランナーを表示した PhoneBox"></p>
@@ -64,7 +64,7 @@ Android 5.0 以降のスマートフォン（Android 6 以降を推奨）と、�
 
 **Windows 10/11 x64** 向けで、ターミナルは不要です。
 
-1. [最新リリース](https://github.com/ersinkoc/phonebox/releases/latest)を開き、**Assets** から `PhoneBox-<version>-win-x64-setup.exe` をダウンロードします。
+1. [最新リリース](https://github.com/LordSigfrid/NikoDeck/releases/latest)を開き、**Assets** から `NikoDeck-<version>-win-x64-setup.exe` をダウンロードします。
 2. ダウンロードしたファイルを実行します。管理者権限は不要です。最後の画面では **Start PhoneBox now** のチェックを付けたままにします。
 3. 時計の横にある PhoneBox アイコンをダブルクリックして設定画面を開きます（既定のアドレスは <http://127.0.0.1:8765>）。
 
@@ -79,18 +79,18 @@ Android 5.0 以降のスマートフォン（Android 6 以降を推奨）と、�
 Windows 10/11 x64 または Windows 11 ARM64 では、PowerShell で次のコマンドを実行します。
 
 ```powershell
-irm https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.ps1 | iex
+irm https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.ps1 | iex
 ```
 
 Linux または macOS では、自分のユーザーアカウントで次のコマンドを実行します。
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.sh | bash
 ```
 
 セットアップは配布ファイルのチェックサムを検証して設定画面を開きます。USB 経由でスマートフォンアプリをインストールすることもできます。再実行すると、設定やペアリング情報を保持したまま更新や修復ができます。
 
-> **公式のダウンロードのみ:** PhoneBox は無料で、このリポジトリの[リリースページ](https://github.com/ersinkoc/phonebox/releases)でのみ公開しています。ほかに Web サイトはありません。偽サイトが改変された「PhoneBox」を配布していたことがあります。別の場所から入手したエージェントを実行した場合は、[SECURITY.md](../SECURITY.md#official-downloads) をお読みください。
+> **公式のダウンロードのみ:** PhoneBox は無料で、このリポジトリの[リリースページ](https://github.com/LordSigfrid/NikoDeck/releases)でのみ公開しています。ほかに Web サイトはありません。偽サイトが改変された「PhoneBox」を配布していたことがあります。別の場所から入手したエージェントを実行した場合は、[SECURITY.md](../SECURITY.md#official-downloads) をお読みください。
 
 ### 2. スマートフォンを接続する
 

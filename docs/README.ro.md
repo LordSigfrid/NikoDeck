@@ -37,13 +37,13 @@ Windows, Linux și macOS. Fără root, fără cont PhoneBox și fără serviciu 
 <p align="center">
   <a href="https://ersinkoc.github.io/phonebox/"><b>Încearcă demo-ul interactiv</b></a> ·
   <a href="#windows-installer"><b>Descarcă pentru Windows</b></a> ·
-  <a href="https://github.com/ersinkoc/phonebox/releases/latest"><b>Toate descărcările</b></a> ·
+  <a href="https://github.com/LordSigfrid/NikoDeck/releases/latest"><b>Toate descărcările</b></a> ·
   <a href="#pornire-rapidă"><b>Pornire rapidă</b></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/ersinkoc/phonebox/actions/workflows/build.yml"><img src="https://github.com/ersinkoc/phonebox/actions/workflows/build.yml/badge.svg" alt="Build status"></a>
-  <a href="https://github.com/ersinkoc/phonebox/releases/latest"><img src="https://img.shields.io/github/v/release/ersinkoc/phonebox?label=release" alt="Latest release"></a>
+  <a href="https://github.com/LordSigfrid/NikoDeck/releases/latest"><img src="https://img.shields.io/github/v/release/ersinkoc/phonebox?label=release" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-.NET%2010-512bd4" alt="Windows, Linux, macOS; .NET 10">
   <img src="https://img.shields.io/badge/Android-5%2B-3ddc84" alt="Android 5+">
   <a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
@@ -89,7 +89,7 @@ să instalezi mediul de rulare.
 
 Pentru **Windows 10/11 x64**, fără terminal:
 
-1. Deschide [ultima versiune](https://github.com/ersinkoc/phonebox/releases/latest) și, la **Assets**, descarcă `PhoneBox-<version>-win-x64-setup.exe`.
+1. Deschide [ultima versiune](https://github.com/LordSigfrid/NikoDeck/releases/latest) și, la **Assets**, descarcă `NikoDeck-<version>-win-x64-setup.exe`.
 2. Rulează-l. Nu are nevoie de drepturi de administrator. La final, lasă bifat **Start PhoneBox now**.
 3. Dă dublu clic pe pictograma PhoneBox de lângă ceas pentru a deschide setările (implicit <http://127.0.0.1:8765>).
 
@@ -104,13 +104,13 @@ Programul de instalare nu instalează nici aplicația pe telefon: cu telefonul c
 **Windows 10/11 x64 sau Windows 11 ARM64** — lipește într-o fereastră PowerShell obișnuită:
 
 ```powershell
-irm https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.ps1 | iex
+irm https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.ps1 | iex
 ```
 
 **Linux sau macOS** — rulează cu propriul utilizator:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/LordSigfrid/NikoDeck/main/setup.sh | bash
 ```
 
 Instalarea descarcă ultima versiune, îi verifică suma de control SHA-256, oferă dependențele lipsă și pornirea la autentificare,
@@ -124,13 +124,13 @@ Rulează din nou instalarea pentru a actualiza sau repara instalarea; setările 
 Citește scripturile înainte să le rulezi: [Windows](../setup.ps1) · [Linux/macOS](../setup.sh).
 [Ghidul de instalare](SETUP.md) acoperă opțiunile, dependențele, căile de instalare, depanarea și dezinstalarea.
 
-> **Doar descărcări oficiale:** PhoneBox este gratuit și se publică numai pe [pagina de versiuni](https://github.com/ersinkoc/phonebox/releases) a acestui depozit. Nu are alt site web. Un site imitator a oferit o descărcare „PhoneBox” modificată. Dacă ai rulat un agent din altă parte, citește [SECURITY.md](../SECURITY.md#official-downloads).
+> **Doar descărcări oficiale:** PhoneBox este gratuit și se publică numai pe [pagina de versiuni](https://github.com/LordSigfrid/NikoDeck/releases) a acestui depozit. Nu are alt site web. Un site imitator a oferit o descărcare „PhoneBox” modificată. Dacă ai rulat un agent din altă parte, citește [SECURITY.md](../SECURITY.md#official-downloads).
 
 ### 2. Conectează telefonul
 
 | USB                                                                                                                                                                                                                                | Doar Wi-Fi                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Activează **Opțiuni pentru dezvoltatori → Depanare prin USB** (Developer options → USB debugging), conectează un cablu de date și acceptă solicitarea de autorizare de pe telefon. Lasă instalarea să pună aplicația sau folosește **Install the phone app** din **Settings → General → Phone connection** (apare când telefonul nu are aplicația). | Instalează APK-ul din [ultima versiune](https://github.com/ersinkoc/phonebox/releases/latest). Wi-Fi este dezactivat implicit: deschide pagina de setări (pictograma din bara de sistem sau `http://127.0.0.1:8765`), activează **General → Wi-Fi & Tailscale → Let the phone connect without the USB cable**, apasă **Save**, apoi **Restart to apply** din partea de sus. Alege **Pair a phone over Wi-Fi**, scanează codul QR de asociere și confirmă codul de verificare identic. |
+| Activează **Opțiuni pentru dezvoltatori → Depanare prin USB** (Developer options → USB debugging), conectează un cablu de date și acceptă solicitarea de autorizare de pe telefon. Lasă instalarea să pună aplicația sau folosește **Install the phone app** din **Settings → General → Phone connection** (apare când telefonul nu are aplicația). | Instalează APK-ul din [ultima versiune](https://github.com/LordSigfrid/NikoDeck/releases/latest). Wi-Fi este dezactivat implicit: deschide pagina de setări (pictograma din bara de sistem sau `http://127.0.0.1:8765`), activează **General → Wi-Fi & Tailscale → Let the phone connect without the USB cable**, apasă **Save**, apoi **Restart to apply** din partea de sus. Alege **Pair a phone over Wi-Fi**, scanează codul QR de asociere și confirmă codul de verificare identic. |
 | Trezește telefonul și deschide panoul la conectare; permite actualizarea aplicației prin adb.                                                                                                                                     | Nu necesită adb sau opțiuni pentru dezvoltatori; actualizările aplicației se instalează manual, dacă nu configurezi ulterior USB.                                                                                                                                                                                                                                                                                                                                                         |
 
 Aplicația pentru telefon nu se află în niciun magazin de aplicații; este disponibilă doar în versiunile publicate din acest depozit. Rulează pe
@@ -149,7 +149,7 @@ Glisează, atinge punctele de pagină sau folosește tastele de volum ale telefo
 <details>
 <summary><b>Alte metode de instalare</b></summary>
 
-- **Descărcare manuală:** dezarhivează agentul pentru sistemul tău de pe [pagina versiunilor](https://github.com/ersinkoc/phonebox/releases/latest)
+- **Descărcare manuală:** dezarhivează agentul pentru sistemul tău de pe [pagina versiunilor](https://github.com/LordSigfrid/NikoDeck/releases/latest)
   și rulează-l. Instalează APK-ul pe telefon. Sumele de control și proveniența build-ului însoțesc fișierele versiunii.
 - **Scoop (Windows):**
 
