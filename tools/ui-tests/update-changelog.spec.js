@@ -29,7 +29,7 @@ test('the dialog lists the releases newest first, with the version linking to it
   await expect(first).toHaveText(/^0\.\d+\.\d+$/);
   const [a, b] = await versions.allTextContents();
   expect(a.localeCompare(b, undefined, { numeric: true })).toBe(1);
-  await expect(first).toHaveAttribute('href', /^https:\/\/github\.com\/ersinkoc\/phonebox\/releases\/tag\/v/);
+  await expect(first).toHaveAttribute('href', /^https:\/\/github\.com\/LordSigfrid\/NikoDeck\/releases\/tag\/v/);
   await expect(first).toHaveAttribute('target', '_blank');
   await expect(first).toHaveAttribute('rel', 'noopener noreferrer');
   // Markdown: bold, code and an https link are elements

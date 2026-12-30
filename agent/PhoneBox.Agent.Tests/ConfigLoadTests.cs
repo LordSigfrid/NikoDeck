@@ -636,7 +636,6 @@ public sealed class ConfigLoadTests : IDisposable
         ["DisplayConfig.VolumeKeys"] = "the phone's keys",
         ["JiraConfig.Scoped"] = "which of Atlassian's own addresses the token goes to",
         ["MqttConfig.CleanSession"] = "the broker's session, not who may connect",
-        ["NightConfig.Enabled"] = "the panel's look",
     };
 
     private static readonly System.Text.RegularExpressions.Regex CarefulOn =
