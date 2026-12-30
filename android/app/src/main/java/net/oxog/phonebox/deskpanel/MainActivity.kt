@@ -723,6 +723,7 @@ class MainActivity : Activity(), SensorEventListener {
         with(panel.settings) {
             javaScriptEnabled = true
             domStorageEnabled = true
+            // also lets a muted video, such as the Visor widget's background, start playing without a tap first
             mediaPlaybackRequiresUserGesture = false
             // LOAD_DEFAULT: the WebView may keep the panel's files in its cache, which is what lets V8 reuse its
             // compiled code cache instead of recompiling ~8 MB of script at every launch (#1652). A stale file can

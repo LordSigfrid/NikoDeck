@@ -1,4 +1,4 @@
-import { boxKind, h, haptic, t, tp } from '../main.js';
+import { boxKind, h, haptic, shownChanged, t, tp } from '../main.js';
 import { W, widgetDef, isPluginType, typeClass } from '../registry.js';
 
 // Only a Custom HTML card with its own page code, or a plugin's card, can ask for attention: one that shows a web address
@@ -193,6 +193,7 @@ W.stack = {
 
       currentIndex = nextChild ? target : -1;
       syncDots();
+      shownChanged(); // a Visor card that left (or came in) stops or starts its background
 
       if (nextChild) {
         for (const need of nextChild.needs) {

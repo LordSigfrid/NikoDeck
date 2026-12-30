@@ -10,6 +10,8 @@ const still = () => !!reduceQuery?.matches || eInkSet || document.body.classList
 // the widgets are built, and draw, before the display settings put e-ink on <body>: main.js passes the setting first
 let eInkSet = false;
 export const setEInk = (on) => { eInkSet = !!on; };
+/** For a widget that runs its own loops (Visor): true while nothing should move. */
+export const reducedMotion = still;
 
 // The state polls every second and its values change on almost every poll, so only what the user can see moves: the
 // page main.js shows (the neighbours it keeps updated are off screen), and nothing while the panel is hidden.

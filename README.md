@@ -61,7 +61,7 @@ NikoDeck is this fork: its own name, icons, app id and settings folder, with the
 <sub>Example layouts with demo data.</sub></p>
 
 NikoDeck pairs a full-screen **Android app** with a small **desktop agent**. Build your panel in a browser-based
-visual editor: **172 widgets**, **36 templates**, multiple pages and a live preview. Connect several phones with
+visual editor: **173 widgets**, **37 templates**, multiple pages and a live preview. Connect several phones with
 their own layouts, or switch one phone between paired computers.
 
 ## What you can do

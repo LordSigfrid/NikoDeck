@@ -126,6 +126,7 @@ builder.Services.AddSingleton(_ => new OutputIcons(Path.Combine(configDir, "icon
 builder.Services.AddSingleton(_ => new SoundUploads(Path.Combine(configDir, "sounds")));
 builder.Services.AddSingleton(_ => new VoiceClips());
 builder.Services.AddSingleton(_ => new WallpaperStore(configDir));
+builder.Services.AddSingleton(_ => new VisorMediaStore(configDir));
 builder.Services.AddSingleton(_ => new FontStore(configDir));
 // installed plugins (#40, stage 1): <config dir>/plugins, approvals in config.json; a bad folder never stops the agent
 builder.Services.AddSingleton(sp => new PluginStore(configDir, sp.GetRequiredService<ConfigStore>(), sp.GetRequiredService<ILogger<PluginStore>>()));
@@ -2323,7 +2324,7 @@ app.MapGet("/api/spectrum", (SpectrumAnalyzer spectrum) =>
 // Output of a command widget (the command itself stays here).
 app.MapGet("/api/widget/{page}/{widget}", CommandRunner.Answer);
 
-app.MapGet("/api/config", (ConfigStore cfg, HttpRequest req, ShortcutIconUploads icons, SoundUploads sounds, WallpaperStore wallpaper, PagePictures pagePictures, FontStore font, PluginStore pluginStore) =>
+app.MapGet("/api/config", (ConfigStore cfg, HttpRequest req, ShortcutIconUploads icons, SoundUploads sounds, WallpaperStore wallpaper, PagePictures pagePictures, FontStore font, PluginStore pluginStore, VisorMediaStore visorMedia) =>
 {
     var (settings, version) = cfg.GetLive();
     // the phone the request came from (its tunnel key) is the one "Phone to use" names, also by a remembered phone's
@@ -2337,7 +2338,8 @@ app.MapGet("/api/config", (ConfigStore cfg, HttpRequest req, ShortcutIconUploads
         config = settings.ToPublic(device,
             s => icons.Revision(s.Id) is { } up ? (up, true) : (ShortcutIcons.Revision(s), false), wallpaper.Revision(), standby,
             pagePicture: pagePictures.Revision, soundRev: sounds.Revision, customFont: font.Info(),
-            plugins: pluginStore.Announce(settings, device), minSize: t => pluginStore.MinSize(settings, t))
+            plugins: pluginStore.Announce(settings, device), minSize: t => pluginStore.MinSize(settings, t),
+            visorMediaRev: visorMedia.Revision())
     });
 });
 
@@ -2381,6 +2383,21 @@ app.MapDelete("/api/settings/wallpaper", (HttpRequest req, ConfigStore cfg, Wall
         if (page is not null && !cfg.GetLive().Config.Pages.Any(p => p.Id == page)) return Results.NotFound(new { error = UnknownPage });
         if (cfg.VersionConflict(req.Headers["X-Config-Version"])) return Results.Json(new { error = ConfigStore.Conflict }, statusCode: StatusCodes.Status409Conflict);
         var error = page is null ? wallpaper.Remove() : pagePictures.Remove(page);
+        cfg.Touch(); // also when a file stayed: the panel must load whatever is there now
+        return error is null ? Results.Ok(new { version = cfg.VersionText })
+            : Results.Json(new { error, version = cfg.VersionText }, statusCode: StatusCodes.Status409Conflict);
+    }
+});
+
+// The Visor widget's background media: read like the wallpaper (Lan.AllowedOverLan), changed only under /api/settings.
+app.MapGet("/api/visor-media", (VisorMediaStore media, HttpResponse res, string? v) => VisorMediaFile(media, res, v));
+app.MapPost("/api/settings/visor-media", (HttpRequest req, ConfigStore cfg, VisorMediaStore media) => UploadVisorMediaAsync(req, cfg, media));
+app.MapDelete("/api/settings/visor-media", (HttpRequest req, ConfigStore cfg, VisorMediaStore media) =>
+{
+    lock (IconCommit)
+    {
+        if (cfg.VersionConflict(req.Headers["X-Config-Version"])) return Results.Json(new { error = ConfigStore.Conflict }, statusCode: StatusCodes.Status409Conflict);
+        var error = media.Remove();
         cfg.Touch(); // also when a file stayed: the panel must load whatever is there now
         return error is null ? Results.Ok(new { version = cfg.VersionText })
             : Results.Json(new { error, version = cfg.VersionText }, statusCode: StatusCodes.Status409Conflict);
@@ -3081,6 +3098,41 @@ public partial class Program
             {
                 // a save that failed halfway can still have changed the picture served: the panels must hear of it
                 if (Revision() == before) return Results.BadRequest(new { error = err });
+                cfg.Touch();
+                return Results.Json(new { error = err, version = cfg.VersionText }, statusCode: StatusCodes.Status409Conflict);
+            }
+            cfg.Touch();
+            return Results.Ok(new { version = cfg.VersionText });
+        }
+    }
+
+    /// <summary>GET /api/visor-media: like <see cref="WallpaperFile"/>.</summary>
+    internal static IResult VisorMediaFile(VisorMediaStore media, HttpResponse res, string? v)
+    {
+        if (media.Read() is not { } found)
+            return media.Exists() ? Results.StatusCode(StatusCodes.Status503ServiceUnavailable) : Results.NotFound();
+        res.Headers.CacheControl = v == MediaStore.ContentRevision(found.Bytes).ToString(System.Globalization.CultureInfo.InvariantCulture)
+            ? "private, max-age=31536000, immutable" : "no-store";
+        res.Headers.XContentTypeOptions = "nosniff";
+        return Results.File(found.Bytes, found.ContentType);
+    }
+
+    /// <summary>The Visor media upload, like <see cref="UploadWallpaperAsync"/>: the body is the file.</summary>
+    internal static async Task<IResult> UploadVisorMediaAsync(HttpRequest req, ConfigStore cfg, VisorMediaStore media)
+    {
+        var configVersion = req.Headers["X-Config-Version"].ToString();
+        if (cfg.VersionConflict(configVersion)) return Results.Json(new { error = ConfigStore.Conflict }, statusCode: StatusCodes.Status409Conflict);
+        // a body known to be too large is refused before it is read, with the message a save would give
+        if (req.ContentLength > media.Limit) return Results.BadRequest(new { error = media.TooLargeMessage });
+        var bytes = await MediaStore.ReadBounded(req.Body, media.Limit);
+        lock (IconCommit)
+        {
+            if (cfg.VersionConflict(configVersion)) return Results.Json(new { error = ConfigStore.Conflict }, statusCode: StatusCodes.Status409Conflict);
+            var before = media.Revision();
+            if (media.Save(bytes) is { } err)
+            {
+                // a save that failed halfway can still have changed the file served: the panels must hear of it
+                if (media.Revision() == before) return Results.BadRequest(new { error = err });
                 cfg.Touch();
                 return Results.Json(new { error = err, version = cfg.VersionText }, statusCode: StatusCodes.Status409Conflict);
             }
