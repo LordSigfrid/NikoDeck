@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+PackageIdentifier: LordSigfrid.NikoDeck
+PackageVersion: 1.1.0
+InstallerType: zip
+NestedInstallerType: portable
+NestedInstallerFiles:
+- RelativeFilePath: NikoDeck.exe
+  PortableCommandAlias: nikodeck
+Dependencies:
+  PackageDependencies:
+  - PackageIdentifier: Google.PlatformTools
+Installers:
+- Architecture: x64
+  InstallerUrl: https://github.com/LordSigfrid/NikoDeck/releases/download/v1.1.0/NikoDeckAgent-1.1.0-win-x64.zip
+  InstallerSha256: F56D8FAC5F663B9607D8037D13C5937FFFE6C1B000793BA875B30385391AD1DA
+ManifestType: installer
+ManifestVersion: 1.6.0
